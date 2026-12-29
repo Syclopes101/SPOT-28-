@@ -4,19 +4,15 @@
 
 @layer base {
   html {
-    background-color: #050705;
-    color: #F7FAF7;
+    background-color: #070A08;
+    color: #FFFFFF;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #050705;
-    background-image:
-      radial-gradient(circle at 12% 18%, rgba(34, 197, 94, 0.08), transparent 36%),
-      radial-gradient(circle at 88% 12%, rgba(255, 107, 26, 0.09), transparent 34%),
-      radial-gradient(circle at 50% 80%, rgba(163, 230, 53, 0.05), transparent 42%);
+    background-color: #070A08;
   }
 
   ::-webkit-scrollbar {
@@ -24,70 +20,35 @@
     height: 8px;
   }
   ::-webkit-scrollbar-track {
-    background: #050705;
+    background: #070A08;
   }
   ::-webkit-scrollbar-thumb {
-    background: linear-gradient(180deg, #A3E635, #22C55E, #FF6B1A);
+    background: #1F6E37;
     border-radius: 9999px;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: #22C55E;
   }
 }
 
-/* 2027 Subtle Futuristic Architectural Grid Overlay */
-.bg-2027-grid {
-  background-size: 44px 44px;
+/* Crisp Architectural Grid */
+.bg-dank-grid {
+  background-size: 48px 48px;
   background-image:
-    linear-gradient(to right, rgba(163, 230, 53, 0.045) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 107, 26, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(34, 197, 94, 0.035) 1px, transparent 1px);
 }
 
-/* 2027 Liquid Specular Glass Bento Pod */
-.glass-pod-2027 {
-  background: linear-gradient(
-    155deg,
-    rgba(19, 28, 22, 0.88) 0%,
-    rgba(9, 13, 10, 0.95) 55%,
-    rgba(22, 13, 8, 0.88) 100%
-  );
-  backdrop-filter: blur(22px);
-  -webkit-backdrop-filter: blur(22px);
+/* Clean Architectural Card Elevation */
+.dank-card {
+  background: linear-gradient(165deg, rgba(16, 23, 18, 0.96) 0%, rgba(8, 12, 9, 0.98) 100%);
   box-shadow:
-    inset 0 1px 0 0 rgba(255, 255, 255, 0.14),
-    inset 0 -1px 0 0 rgba(34, 197, 94, 0.12),
-    0 24px 54px -14px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.08),
+    0 20px 44px -14px rgba(0, 0, 0, 0.85);
 }
 
-/* Glossy 3D Resin / Terpene Bubble Shine */
-.terp-bubble {
-  box-shadow:
-    inset 0 3px 10px rgba(255, 255, 255, 0.32),
-    inset 0 -7px 16px rgba(0, 0, 0, 0.42),
-    0 12px 28px -6px rgba(0, 0, 0, 0.65);
-}
-
-.ember-glow {
-  box-shadow:
-    0 0 28px -4px rgba(255, 107, 26, 0.55),
-    inset 0 2px 8px rgba(255, 255, 255, 0.35);
-}
-
-.kush-glow {
-  box-shadow:
-    0 0 28px -4px rgba(34, 197, 94, 0.5),
-    inset 0 2px 8px rgba(255, 255, 255, 0.32);
-}
-
-.bubble-card {
-  box-shadow:
-    inset 0 1px 1px rgba(255, 255, 255, 0.13),
-    0 20px 44px -12px rgba(0, 0, 0, 0.82);
-}
-
-/* Spot 28 Logo Wordmark Gradient (Lime-Yellow -> Kush Green -> Ember Orange) */
-.text-logo-gradient {
-  background: linear-gradient(95deg, #D9F99D 0%, #A3E635 28%, #22C55E 58%, #FF6B1A 96%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
+.dank-white-badge {
+  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -98,36 +59,33 @@
   scrollbar-width: none;
 }
 
-/* 2027 Tactile Kush-to-Ember Bubble Slider */
-input[type='range'].spot-slider {
+/* Clean Botanical Green & White Range Slider */
+input[type='range'].dank-slider {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
 }
 
-input[type='range'].spot-slider::-webkit-slider-runnable-track {
-  height: 14px;
+input[type='range'].dank-slider::-webkit-slider-runnable-track {
+  height: 8px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #22C55E 0%, #A3E635 48%, #FF6B1A 100%);
-  box-shadow:
-    inset 0 2px 5px rgba(0, 0, 0, 0.6),
-    0 0 14px rgba(34, 197, 94, 0.2);
+  background: linear-gradient(90deg, #1F6E37 0%, #22C55E 65%, #FFFFFF 100%);
 }
 
-input[type='range'].spot-slider::-webkit-slider-thumb {
+input[type='range'].dank-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 30px;
-  width: 30px;
+  height: 24px;
+  width: 24px;
   border-radius: 9999px;
-  background: radial-gradient(circle at 35% 30%, #ffffff, #FF6B1A 62%, #9A3412 100%);
-  border: 3px solid #050705;
+  background: #FFFFFF;
+  border: 3px solid #1F6E37;
   margin-top: -8px;
-  box-shadow: 0 0 20px rgba(255, 107, 26, 0.85);
-  transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1);
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+  transition: transform 0.15s ease;
 }
 
-input[type='range'].spot-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.22);
+input[type='range'].dank-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
 }

@@ -6,15 +6,16 @@ import { HeroSection } from './components/HeroSection';
 import { VibeSynthesizer } from './components/VibeSynthesizer';
 import { MenuShowcase } from './components/MenuShowcase';
 import { StrainRouletteWheel } from './components/StrainRouletteWheel';
-import { ExperienceSection } from './components/ExperienceSection';
-import { LocationSection } from './components/LocationSection';
+import { LoungeExperience } from './components/LoungeExperience';
+import { LocationHoursSection } from './components/LocationHoursSection';
 import { Footer } from './components/Footer';
-import { TerpeneInspectorModal } from './components/TerpeneInspectorModal';
-import { StashBagDrawer } from './components/StashBagDrawer';
+import { FloatingWhatsAppButton } from './components/FloatingWhatsAppButton';
+import { StrainLabModal } from './components/StrainLabModal';
+import { StashDrawer } from './components/StashDrawer';
 import { OwnerStudioPage } from './components/OwnerStudioPage';
 import { PdfPreviewPage } from './components/PdfPreviewPage';
 
-const AGE_VERIFIED_STORAGE_KEY = 'spot28_age_verified_v1';
+const AGE_VERIFIED_STORAGE_KEY = 'dankery_age_verified_v1';
 
 type AppRoute = 'store' | 'owner' | 'pdf';
 
@@ -94,7 +95,7 @@ export function App() {
           onOpenOwnerPortal={() => navigateTo('owner')}
         />
       ) : (
-        <div className="min-h-screen bg-[#050705] text-[#F7FAF7]">
+        <div className="min-h-screen bg-[#070A08] text-white">
           {!ageVerified && <AgeGateModal onVerify={handleAgeVerify} />}
 
           <Navbar
@@ -107,8 +108,8 @@ export function App() {
             <VibeSynthesizer />
             <MenuShowcase onOpenPdfPreview={() => navigateTo('pdf')} />
             <StrainRouletteWheel />
-            <ExperienceSection />
-            <LocationSection />
+            <LoungeExperience />
+            <LocationHoursSection />
           </main>
 
           <Footer
@@ -116,9 +117,9 @@ export function App() {
             onOpenPdfPreview={() => navigateTo('pdf')}
           />
 
-          {/* Interactive Modals & Drawers */}
-          <TerpeneInspectorModal />
-          <StashBagDrawer />
+          <FloatingWhatsAppButton />
+          <StrainLabModal />
+          <StashDrawer />
         </div>
       )}
     </StoreProvider>
