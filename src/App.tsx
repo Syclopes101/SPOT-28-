@@ -4,6 +4,7 @@ import { ProductCategory } from './data/spot28Config';
 import { AgeGateModal } from './components/AgeGateModal';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
+import { DankeryMiniGame } from './components/DankeryMiniGame';
 import { SeshBoxBuilder } from './components/SeshBoxBuilder';
 import { MenuShowcase } from './components/MenuShowcase';
 import { VibeSynthesizer } from './components/VibeSynthesizer';
@@ -114,6 +115,7 @@ export function App() {
               onOpenPdfPreview={() => navigateTo('pdf')}
               externalCategory={jumpedCategory}
             />
+            <DankeryMiniGame />
             <SeshBoxBuilder />
             <VibeSynthesizer />
             <LoungeExperience />

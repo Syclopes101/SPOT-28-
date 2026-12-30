@@ -13,8 +13,9 @@ import { DankeryLeafCrest } from './CannabisIcons';
 
 const NAV_LINKS = [
   { label: 'Bud, Dabs & Edibles', href: '#menu' },
-  { label: 'Build a Sesh Box', href: '#sesh-box' },
-  { label: 'Dab & Edible Lab', href: '#vibe-dial' },
+  { label: 'Play & Win', href: '#arcade' },
+  { label: 'Sesh Box', href: '#sesh-box' },
+  { label: 'Dab & Dose Lab', href: '#vibe-dial' },
   { label: '168 Hydrangea', href: '#location' },
 ];
 

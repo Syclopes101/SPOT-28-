@@ -7,9 +7,9 @@ import {
   VibeModeId,
 } from '../data/spot28Config';
 
-const SETTINGS_STORAGE_KEY = 'dankery_store_settings_v2';
-const PRODUCTS_STORAGE_KEY = 'dankery_menu_products_v2';
-const STASH_STORAGE_KEY = 'dankery_stash_bag_v2';
+const SETTINGS_STORAGE_KEY = 'dankery_store_settings_v3';
+const PRODUCTS_STORAGE_KEY = 'dankery_menu_products_v3';
+const STASH_STORAGE_KEY = 'dankery_stash_bag_v3';
 
 export interface StashEntry {
   productId: string;

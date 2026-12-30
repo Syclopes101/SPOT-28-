@@ -203,10 +203,13 @@ export const MenuShowcase: React.FC<MenuShowcaseProps> = ({
 
                     {/* Top Chips */}
                     <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
-                      <span className="rounded-lg border border-[#060A07] bg-[#22C55E] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-[#060A07]">
+                      <span
+                        style={{ backgroundColor: product.accentColor ?? '#22C55E' }}
+                        className="rounded-lg border-2 border-[#060A07] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-white shadow"
+                      >
                         {product.featuredBadge ?? product.strainType}
                       </span>
-                      <span className="rounded-lg border-2 border-[#060A07] bg-white px-2.5 py-1 font-mono text-xs font-extrabold text-[#060A07]">
+                      <span className="rounded-lg border-2 border-[#060A07] bg-white px-2.5 py-1 font-mono text-xs font-extrabold text-[#060A07] shadow">
                         {currentTier ? currentTier.display : product.priceDisplay}
                       </span>
                     </div>

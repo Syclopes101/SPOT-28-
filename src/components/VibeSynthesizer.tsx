@@ -31,8 +31,8 @@ export const VibeSynthesizer: React.FC = () => {
 
     const matchItem =
       goal === 'giggly' || tolerance === 'rookie'
-        ? products.find((p) => p.id === 'nano-thc-lean-syrup-300mg') ?? products[0]
-        : products.find((p) => p.id === 'lekker-zooted-rosin-gummies') ?? products[0];
+        ? products.find((p) => p.id === 'green-ambulance-creme-soda-lean') ?? products[0]
+        : products.find((p) => p.id === 'lekker-granadilla-guava-cubes') ?? products[0];
 
     return { recMg, cubesCount, matchItem };
   })();
@@ -47,7 +47,7 @@ export const VibeSynthesizer: React.FC = () => {
         verdict:
           'Maximum tropical papaya & mango terps — smooth on the chest, zero burnt puddle.',
         matchItem:
-          products.find((p) => p.id === 'cold-cure-live-rosin-badder') ?? products[0],
+          products.find((p) => p.id === 'papaya-guava-wet-badder-dab') ?? products[0],
       };
     }
     if (dabStyle === 'balanced') {
@@ -59,7 +59,7 @@ export const VibeSynthesizer: React.FC = () => {
         verdict:
           'Sweet spot for THCA Diamonds & Live Sauce — Milky clouds + full lemon-gas punch.',
         matchItem:
-          products.find((p) => p.id === 'diamonds-in-terp-sauce-1g') ?? products[0],
+          products.find((p) => p.id === 'rainbow-thca-diamonds-sauce') ?? products[0],
       };
     }
     return {
@@ -70,7 +70,7 @@ export const VibeSynthesizer: React.FC = () => {
       verdict:
         'Heavy instant lung expansion & thick vapour — best through a water recycler rig.',
       matchItem:
-        products.find((p) => p.id === 'quartz-banger-recycler-rig') ?? products[0],
+        products.find((p) => p.id === 'dichroic-emerald-recycler-rig') ?? products[0],
     };
   })();
 
