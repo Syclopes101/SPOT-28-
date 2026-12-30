@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Shuffle, Plus, Microscope, MessageCircle, Sparkles } from 'lucide-react';
+import { Shuffle, Plus, Microscope, MessageCircle } from 'lucide-react';
 import { buildWhatsAppLink, ProductItem } from '../data/spot28Config';
 import { useStore } from '../context/StoreContext';
 import { DankeryLeafCrest } from './CannabisIcons';
@@ -13,191 +13,255 @@ export const StrainRouletteWheel: React.FC = () => {
     setInspectedProduct,
   } = useStore();
 
-  const wheelItems = products.slice(0, 6);
+  const flightItems = products.slice(0, 6);
   const [rotation, setRotation] = useState(0);
   const [spinning, setSpinning] = useState(false);
-  const [spinCount, setSpinCount] = useState(0);
-  const [winner, setWinner] = useState<ProductItem | null>(wheelItems[0] ?? null);
+  const [activeIndex, setActiveIndex] = useState(0);
 
-  const handleSpin = () => {
-    if (spinning || wheelItems.length === 0) return;
+  const selectedSpecimen: ProductItem | undefined =
+    flightItems[activeIndex] ?? flightItems[0];
+
+  const handleRandomFlight = () => {
+    if (spinning || flightItems.length === 0) return;
     setSpinning(true);
 
-    const pickedIndex = Math.floor(Math.random() * wheelItems.length);
-    const sliceDeg = 360 / wheelItems.length;
-    const nextRot =
-      rotation + 360 * 5 + (360 - pickedIndex * sliceDeg - sliceDeg / 2);
+    const pickedIndex = Math.floor(Math.random() * flightItems.length);
+    const sliceDeg = 360 / flightItems.length;
+    const nextRot = rotation + 360 * 4 + (360 - pickedIndex * sliceDeg);
 
     setRotation(nextRot);
 
     window.setTimeout(() => {
-      setWinner(wheelItems[pickedIndex]);
-      setSpinCount((c) => c + 1);
+      setActiveIndex(pickedIndex);
       setSpinning(false);
-    }, 2500);
+    }, 2100);
   };
 
   return (
     <section
       id="wheel"
-      className="bg-dank-light-grid scroll-mt-24 border-b-2 border-[#0B0B0B] bg-[#FDFDFD] py-20 text-[#0B0B0B] sm:py-24"
+      className="scroll-mt-20 border-b border-[#0B0B0B] bg-[#0B0B0B] text-[#FDFDFD]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="relative overflow-hidden rounded-[2rem] border-2 border-[#0B0B0B] bg-[#0B0B0B] p-6 text-white shadow-[10px_10px_0px_#24552A] sm:p-12">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            {/* LEFT: Exact Logo-Matched Pine, Sage, Black & White Spin Wheel */}
-            <div className="flex flex-col items-center lg:col-span-6">
-              <div className="relative flex h-72 w-72 items-center justify-center sm:h-80 sm:w-80">
-                {/* Tactile Top Pointer */}
-                <div className="absolute -top-4 z-20 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#0B0B0B] bg-[#FDFDFD] font-extrabold text-[#24552A] shadow-[3px_3px_0px_#24552A]">
-                  ▼
-                </div>
+      <div className="mx-auto max-w-[1440px]">
+        {/* Top Section Strip */}
+        <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/15 px-5 py-5 sm:px-10">
+          <div className="flex items-center gap-3">
+            <span className="bg-[#24552A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+              03
+            </span>
+            <h2 className="font-display text-2xl font-bold uppercase tracking-[0.08em] text-white sm:text-3xl">
+              Rotary Cultivar Flight Deck
+            </h2>
+          </div>
+          <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#7CC486]">
+            ANALOG SELECTOR // 06 HOUSE LOTS
+          </span>
+        </div>
 
-                {/* Spinning Disc */}
-                <div
-                  style={{
-                    transform: `rotate(${rotation}deg)`,
-                    transition: spinning
-                      ? 'transform 2.5s cubic-bezier(0.18, 0.89, 0.32, 1.08)'
-                      : 'none',
-                    background:
-                      'conic-gradient(#24552A 0deg 60deg, #FDFDFD 60deg 120deg, #18391C 120deg 180deg, #66966E 180deg 240deg, #EDF4EE 240deg 300deg, #357A3E 300deg 360deg)',
-                  }}
-                  className="relative flex h-full w-full items-center justify-center rounded-full border-4 border-[#FDFDFD] shadow-2xl"
-                >
-                  {wheelItems.map((item, idx) => {
-                    const angle = idx * (360 / wheelItems.length) + 30;
-                    return (
-                      <div
-                        key={item.id}
-                        style={{
-                          transform: `rotate(${angle}deg) translateY(-106px)`,
-                        }}
-                        className="absolute flex flex-col items-center text-center"
-                      >
-                        <span className="rounded-lg border-2 border-[#0B0B0B] bg-[#0B0B0B] px-2.5 py-1 font-mono text-[9px] font-extrabold uppercase tracking-wider text-white">
-                          {item.name.split(' ')[0]}
-                        </span>
-                      </div>
-                    );
-                  })}
-
-                  {/* Center White Crest Hub */}
-                  <button
-                    type="button"
-                    onClick={handleSpin}
-                    disabled={spinning}
-                    className="z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border-4 border-[#0B0B0B] bg-[#FDFDFD] text-[#0B0B0B] shadow-xl transition hover:scale-105"
-                  >
-                    <DankeryLeafCrest
-                      className={`h-9 w-11 text-[#24552A] ${
-                        spinning ? 'animate-spin' : ''
-                      }`}
-                    />
-                    <span className="mt-0.5 font-mono text-[9px] font-extrabold uppercase tracking-widest text-[#0B0B0B]">
-                      {spinning ? 'SPINNING' : 'SPIN IT'}
-                    </span>
-                  </button>
-                </div>
-              </div>
-
-              <button
-                type="button"
-                onClick={handleSpin}
-                disabled={spinning}
-                className="dank-btn-pop mt-7 inline-flex items-center gap-2 rounded-2xl bg-[#FDFDFD] px-8 py-4 text-xs font-extrabold uppercase tracking-[0.16em] text-[#0B0B0B] hover:bg-[#7CC486] disabled:opacity-60"
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* LEFT: Precision Analog Botanical Compass Dial */}
+          <div className="flex flex-col items-center justify-center border-b border-white/15 bg-[#111612] px-6 py-14 lg:col-span-6 lg:border-b-0 lg:border-r">
+            <div className="relative flex h-80 w-80 items-center justify-center sm:h-96 sm:w-96">
+              {/* Fixed Outer Degree Bezel */}
+              <svg
+                viewBox="0 0 360 360"
+                className="pointer-events-none absolute inset-0 h-full w-full"
+                aria-hidden="true"
               >
-                <Shuffle className="h-4 w-4 text-[#24552A]" />
-                {spinning ? 'Spinning The Dankery Wheel...' : 'Spin Strain Roulette'}
-              </button>
-            </div>
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="172"
+                  fill="none"
+                  stroke="rgba(255,255,255,0.16)"
+                  strokeWidth="1"
+                />
+                <circle
+                  cx="180"
+                  cy="180"
+                  r="152"
+                  fill="none"
+                  stroke="rgba(124,196,134,0.28)"
+                  strokeDasharray="3 6"
+                  strokeWidth="1.5"
+                />
+                {/* Top Index Needle */}
+                <polygon points="180,4 173,20 187,20" fill="#FDFDFD" />
+              </svg>
 
-            {/* RIGHT: Winner Card */}
-            <div className="lg:col-span-6">
-              <span className="inline-flex items-center gap-2 rounded-full border border-[#7CC486]/45 bg-[#24552A] px-4 py-1.5 font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">
-                <Sparkles className="h-3.5 w-3.5 text-[#7CC486]" />
-                CAN&apos;T DECIDE? LET THE WHEEL PICK
-              </span>
-
-              <h2 className="mt-4 font-display text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl">
-                Spin Your Next Session.
-              </h2>
-              <p className="mt-2 text-sm text-[#EDF4EE]/75">
-                Feeling adventurous before heading to 168 Hydrangea Avenue? Give the
-                house cultivar wheel a spin to land on a fresh jar, pre-roll pack, or
-                solventless treat.
-              </p>
-
-              {winner && (
-                <div className="mt-6 rounded-3xl border-2 border-[#FDFDFD] bg-[#FDFDFD] p-5 text-[#0B0B0B] shadow-[6px_6px_0px_#24552A]">
-                  <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
-                    <img
-                      src={winner.image}
-                      alt={winner.name}
-                      className="h-24 w-24 shrink-0 rounded-2xl border-2 border-[#0B0B0B] object-cover"
-                    />
-                    <div className="flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <span className="rounded-full bg-[#24552A] px-3 py-0.5 font-mono text-[10px] font-extrabold uppercase text-white">
-                          {spinCount > 0 ? 'WHEEL LANDED ON' : 'HOUSE SPOTLIGHT'} · {winner.strainType}
-                        </span>
-                        {winner.priceDisplay && (
-                          <span className="rounded-lg bg-[#0B0B0B] px-2.5 py-0.5 font-mono text-xs font-extrabold text-white">
-                            {winner.priceDisplay}
-                          </span>
-                        )}
-                      </div>
-
-                      <h3 className="mt-2 font-display text-2xl font-bold uppercase tracking-wide text-[#0B0B0B]">
-                        {winner.name}
-                      </h3>
-                      <p className="mt-0.5 font-mono text-[11px] font-bold text-[#24552A]">
-                        {winner.potencyTag} · {winner.formatTag}
-                      </p>
-                      <p className="mt-1 line-clamp-2 text-xs text-[#0B0B0B]/75">
-                        {winner.description}
-                      </p>
-                    </div>
-                  </div>
-
-                  <div className="mt-4 flex flex-wrap gap-2.5 border-t-2 border-[#0B0B0B]/10 pt-4">
+              {/* Rotating Turntable Platter */}
+              <div
+                style={{
+                  transform: `rotate(${rotation}deg)`,
+                  transition: spinning
+                    ? 'transform 2.1s cubic-bezier(0.16, 1, 0.3, 1)'
+                    : 'transform 0.55s cubic-bezier(0.22, 1, 0.36, 1)',
+                }}
+                className="relative flex h-64 w-64 items-center justify-center rounded-full border border-white/25 bg-[#0B0B0B] sm:h-72 sm:w-72"
+              >
+                {flightItems.map((item, idx) => {
+                  const angle = idx * (360 / flightItems.length);
+                  const isCurrent = idx === activeIndex && !spinning;
+                  return (
                     <button
+                      key={item.id}
                       type="button"
                       onClick={() => {
-                        addToStash(winner.id);
-                        setStashOpen(true);
+                        if (spinning) return;
+                        setActiveIndex(idx);
+                        setRotation(360 - angle);
                       }}
-                      className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-[#24552A] px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-white transition hover:bg-[#0B0B0B]"
+                      style={{
+                        transform: `rotate(${angle}deg) translateY(-102px)`,
+                      }}
+                      className="absolute flex flex-col items-center focus:outline-none"
                     >
-                      <Plus className="h-4 w-4" />
-                      Add Winner to Stash
+                      <span
+                        className={`border px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest transition ${
+                          isCurrent
+                            ? 'border-[#FDFDFD] bg-[#24552A] text-white'
+                            : 'border-white/20 bg-[#121713] text-white/75 hover:border-[#7CC486]'
+                        }`}
+                      >
+                        0{idx + 1} · {item.name.split(' ')[0]}
+                      </span>
                     </button>
+                  );
+                })}
 
-                    <button
-                      type="button"
-                      onClick={() => setInspectedProduct(winner)}
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-[#EDF4EE] px-4 py-3 text-xs font-extrabold text-[#0B0B0B] hover:bg-[#0B0B0B] hover:text-white"
-                    >
-                      <Microscope className="h-4 w-4 text-[#24552A]" />
-                      Terps
-                    </button>
+                {/* Center White Aluminum Spindle Hub */}
+                <button
+                  type="button"
+                  onClick={handleRandomFlight}
+                  disabled={spinning}
+                  className="z-10 flex h-24 w-24 flex-col items-center justify-center rounded-full border-2 border-[#24552A] bg-[#FDFDFD] text-[#0B0B0B] shadow-2xl transition hover:scale-105"
+                >
+                  <DankeryLeafCrest
+                    className={`h-8 w-10 text-[#24552A] ${
+                      spinning ? 'animate-spin' : ''
+                    }`}
+                  />
+                  <span className="mt-0.5 font-mono text-[9px] font-extrabold uppercase tracking-widest">
+                    {spinning ? 'SEEKING' : 'SPIN'}
+                  </span>
+                </button>
+              </div>
+            </div>
 
-                    <a
-                      href={buildWhatsAppLink(
-                        `Hi The Dankery Dispensary, I spun "${winner.name}" on your Strain Roulette — is it in stock at ${settings.address.street}?`,
-                        settings.whatsappNumber
-                      )}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center justify-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-[#0B0B0B] px-4 py-3 text-xs font-extrabold text-white hover:bg-[#24552A]"
-                    >
-                      <MessageCircle className="h-4 w-4 text-[#7CC486]" />
-                      Ask Club
-                    </a>
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+              <button
+                type="button"
+                onClick={handleRandomFlight}
+                disabled={spinning}
+                className="inline-flex items-center gap-2.5 bg-[#FDFDFD] px-8 py-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-[#0B0B0B] transition hover:bg-[#7CC486] disabled:opacity-50"
+              >
+                <Shuffle className="h-4 w-4 text-[#24552A]" />
+                {spinning ? 'Indexing Archive...' : 'Spin Random Tasting Flight'}
+              </button>
+            </div>
+          </div>
+
+          {/* RIGHT: Crisp White Dossier Sheet for Selected Slot */}
+          <div className="flex flex-col justify-between bg-[#FDFDFD] p-6 text-[#0B0B0B] sm:p-12 lg:col-span-6">
+            <div>
+              <div className="flex items-center justify-between border-b border-[#0B0B0B] pb-4 font-mono text-xs font-bold">
+                <span className="text-[#24552A]">
+                  CHANNEL 0{activeIndex + 1} // HOUSE SELECTION
+                </span>
+                <span>{selectedSpecimen?.strainType}</span>
+              </div>
+
+              {selectedSpecimen && (
+                <div className="mt-7">
+                  <div className="grid grid-cols-1 gap-6 sm:grid-cols-12">
+                    <div className="sm:col-span-5">
+                      <div className="aspect-square overflow-hidden border border-[#0B0B0B] bg-[#0B0B0B]">
+                        <img
+                          src={selectedSpecimen.image}
+                          alt={selectedSpecimen.name}
+                          className="h-full w-full object-cover"
+                        />
+                      </div>
+                    </div>
+
+                    <div className="flex flex-col justify-between sm:col-span-7">
+                      <div>
+                        <p className="font-serif text-lg italic text-[#24552A]">
+                          {selectedSpecimen.category} · {selectedSpecimen.formatTag}
+                        </p>
+                        <h3 className="mt-1 font-display text-4xl font-bold uppercase leading-none tracking-wide text-[#0B0B0B]">
+                          {selectedSpecimen.name}
+                        </h3>
+
+                        <div className="mt-3 inline-flex items-center gap-2">
+                          <span className="bg-[#24552A] px-2.5 py-1 font-mono text-[11px] font-bold text-white">
+                            {selectedSpecimen.potencyTag}
+                          </span>
+                          {selectedSpecimen.priceDisplay && (
+                            <span className="border border-[#0B0B0B] px-2.5 py-1 font-mono text-xs font-extrabold text-[#0B0B0B]">
+                              {selectedSpecimen.priceDisplay}
+                            </span>
+                          )}
+                        </div>
+
+                        <p className="mt-4 text-xs leading-relaxed text-[#0B0B0B]/75 sm:text-sm">
+                          {selectedSpecimen.description}
+                        </p>
+                      </div>
+
+                      <div className="mt-4 flex flex-wrap gap-1.5">
+                        {selectedSpecimen.tastingNotes.map((note) => (
+                          <span
+                            key={note}
+                            className="border border-[#0B0B0B]/25 bg-[#EDF4EE] px-2.5 py-0.5 font-mono text-[10px] font-bold uppercase text-[#24552A]"
+                          >
+                            {note}
+                          </span>
+                        ))}
+                      </div>
+                    </div>
                   </div>
                 </div>
               )}
             </div>
+
+            {selectedSpecimen && (
+              <div className="mt-8 grid grid-cols-1 gap-2.5 border-t border-[#0B0B0B] pt-6 sm:grid-cols-12">
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToStash(selectedSpecimen.id);
+                    setStashOpen(true);
+                  }}
+                  className="flex items-center justify-center gap-2 bg-[#0B0B0B] py-4 font-display text-xs font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#24552A] sm:col-span-6"
+                >
+                  <Plus className="h-4 w-4" />
+                  Reserve Specimen
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => setInspectedProduct(selectedSpecimen)}
+                  className="flex items-center justify-center gap-1.5 border border-[#0B0B0B] bg-white py-4 font-mono text-xs font-bold uppercase text-[#0B0B0B] transition hover:bg-[#EDF4EE] sm:col-span-3"
+                >
+                  <Microscope className="h-4 w-4 text-[#24552A]" />
+                  COA
+                </button>
+
+                <a
+                  href={buildWhatsAppLink(
+                    `Hi The Dankery Dispensary, checking stock on "${selectedSpecimen.name}" from your Cultivar Flight Deck at ${settings.address.street}.`,
+                    settings.whatsappNumber
+                  )}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center justify-center gap-1.5 bg-[#24552A] py-4 font-mono text-xs font-bold uppercase text-white transition hover:bg-[#0B0B0B] sm:col-span-3"
+                >
+                  <MessageCircle className="h-4 w-4" />
+                  Desk
+                </a>
+              </div>
+            )}
           </div>
         </div>
       </div>

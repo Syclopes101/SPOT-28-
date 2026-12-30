@@ -95,7 +95,7 @@ export function App() {
           onOpenOwnerPortal={() => navigateTo('owner')}
         />
       ) : (
-        <div className="min-h-screen bg-[#070A08] text-white">
+        <div className="dank-grain min-h-screen bg-[#0B0B0B] text-white">
           {!ageVerified && <AgeGateModal onVerify={handleAgeVerify} />}
 
           <Navbar

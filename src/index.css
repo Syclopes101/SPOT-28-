@@ -15,102 +15,54 @@
     background-color: #0B0B0B;
   }
 
+  ::selection {
+    background-color: #24552A;
+    color: #FDFDFD;
+  }
+
   ::-webkit-scrollbar {
-    width: 9px;
-    height: 9px;
+    width: 8px;
+    height: 8px;
   }
   ::-webkit-scrollbar-track {
     background: #0B0B0B;
   }
   ::-webkit-scrollbar-thumb {
     background: #24552A;
-    border-radius: 9999px;
-    border: 2px solid #0B0B0B;
+    border-radius: 0px;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #469D53;
+    background: #66966E;
   }
 }
 
-/* Signature Botanical Grid */
-.bg-dank-grid {
-  background-size: 44px 44px;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(102, 150, 110, 0.06) 1px, transparent 1px);
+/* Subtle Editorial Paper & Film Grain Overlay */
+.dank-grain {
+  position: relative;
+}
+.dank-grain::after {
+  content: '';
+  pointer-events: none;
+  position: fixed;
+  inset: 0;
+  z-index: 45;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-.bg-dank-light-grid {
-  background-size: 40px 40px;
-  background-image:
-    linear-gradient(to right, rgba(36, 85, 42, 0.06) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(11, 11, 11, 0.04) 1px, transparent 1px);
+/* Perforated Club Ticket Cutouts */
+.ticket-notch-left,
+.ticket-notch-right {
+  position: relative;
 }
 
-/* Tactile Sticker & Club Card Shadows (Fun, Kinetic, Zero Cartoons) */
-.dank-card {
-  background: linear-gradient(165deg, #141B15 0%, #0B0E0C 100%);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.09),
-    0 18px 40px -14px rgba(0, 0, 0, 0.85);
+/* Vertical Editorial Spine Text */
+.writing-vertical {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
 }
 
-.dank-sticker-light {
-  background: #FDFDFD;
-  color: #0B0B0B;
-  border: 2px solid #0B0B0B;
-  box-shadow: 6px 6px 0px #24552A;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.dank-sticker-light:hover {
-  transform: translate(-3px, -3px);
-  box-shadow: 9px 9px 0px #357A3E;
-}
-
-.dank-sticker-dark {
-  background: #121813;
-  color: #FDFDFD;
-  border: 2px solid rgba(124, 196, 134, 0.35);
-  box-shadow: 6px 6px 0px #24552A;
-  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
-}
-
-.dank-sticker-dark:hover {
-  transform: translate(-3px, -3px);
-  border-color: #7CC486;
-  box-shadow: 9px 9px 0px #357A3E;
-}
-
-.dank-btn-pop {
-  border: 2px solid #0B0B0B;
-  box-shadow: 4px 4px 0px #24552A;
-  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
-}
-
-.dank-btn-pop:hover {
-  transform: translate(-2px, -2px);
-  box-shadow: 6px 6px 0px #469D53;
-}
-
-.dank-btn-pop:active {
-  transform: translate(2px, 2px);
-  box-shadow: 1px 1px 0px #24552A;
-}
-
-.dank-white-badge {
-  box-shadow: 8px 8px 0px #24552A, 0 18px 40px -10px rgba(0, 0, 0, 0.55);
-}
-
-.no-scrollbar::-webkit-scrollbar {
-  display: none;
-}
-.no-scrollbar {
-  -ms-overflow-style: none;
-  scrollbar-width: none;
-}
-
-/* Tactile Botanical Green & Crisp White Range Slider */
+/* Custom Botanical Dial Slider */
 input[type='range'].dank-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -119,25 +71,52 @@ input[type='range'].dank-slider {
 }
 
 input[type='range'].dank-slider::-webkit-slider-runnable-track {
-  height: 10px;
-  border-radius: 9999px;
-  border: 1px solid rgba(11, 11, 11, 0.2);
-  background: linear-gradient(90deg, #18391C 0%, #24552A 50%, #66966E 100%);
+  height: 4px;
+  background: linear-gradient(90deg, #0B0B0B 0%, #24552A 55%, #66966E 100%);
 }
 
 input[type='range'].dank-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 26px;
-  width: 26px;
-  border-radius: 9999px;
-  background: #FDFDFD;
-  border: 3px solid #0B0B0B;
+  height: 22px;
+  width: 14px;
+  background: #24552A;
+  border: 2px solid #FDFDFD;
   margin-top: -9px;
-  box-shadow: 3px 3px 0px #24552A;
-  transition: transform 0.15s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
+  transition: transform 0.15s ease, background-color 0.15s ease;
 }
 
 input[type='range'].dank-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.18);
+  transform: scaleY(1.2);
+  background: #0B0B0B;
+}
+
+/* Dark-surface slider variant */
+input[type='range'].dank-slider-dark::-webkit-slider-runnable-track {
+  height: 4px;
+  background: linear-gradient(90deg, #24552A 0%, #66966E 60%, #FDFDFD 100%);
+}
+
+input[type='range'].dank-slider-dark::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 22px;
+  width: 14px;
+  background: #FDFDFD;
+  border: 2px solid #24552A;
+  margin-top: -9px;
+  transition: transform 0.15s ease;
+}
+
+input[type='range'].dank-slider-dark::-webkit-slider-thumb:hover {
+  transform: scaleY(1.2);
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }

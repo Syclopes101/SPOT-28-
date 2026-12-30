@@ -1,159 +1,137 @@
 import React, { useState } from 'react';
-import { ShieldCheck, Award, Users, Sparkles, CheckCircle2 } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { DankeryLogoLockup } from './CannabisIcons';
 
-const CLUB_PILLARS = [
+const CHAPTERS = [
   {
-    id: 'cure',
-    badge: '01 // TERP LOCK',
-    icon: Award,
-    title: '58% Humidity-Cured Indoor Jars',
-    description:
-      'Every jar at The Dankery is slow-cured in climate-controlled batches to preserve sticky trichomes, loud nose, and snow-white ash.',
-    highlight: 'Zero dry shelf flower — ever.',
+    num: 'I',
+    code: '58% — 62% RH',
+    title: 'Controlled Darkroom Curing',
+    subtitle: 'Volatile terpene preservation over rushed commercial drying.',
+    body: 'Every small-batch indoor harvest entering 168 Hydrangea Avenue is slow-cured and sealed in UV-shielded glass so myrcene, limonene, and caryophyllene arrive intact.',
   },
   {
-    id: 'bar',
-    badge: '02 // BUDTENDER BAR',
-    icon: Users,
-    title: '1-on-1 Terp Bar & Consultation',
-    description:
-      'Tell our Lenasia hosts how you want to feel — creative, social, or knocked out — and explore live terpene jars before you bag.',
-    highlight: 'Guided cultivar matching in store.',
+    num: 'II',
+    code: 'SOLVENTLESS & PURE',
+    title: 'Unadulterated Extracts & Rosin',
+    subtitle: 'Cold-pressed trichome heads and ceramic hardware.',
+    body: 'From live rosin cubes to heavy-metal-tested ceramic pods, our menu rejects synthetic distillate fillers in favour of true cultivar-specific resin.',
   },
   {
-    id: 'club',
-    badge: '03 // PRIVATE CLUB',
-    icon: ShieldCheck,
-    title: 'Discreet 18+ Lenasia Sanctuary',
-    description:
-      'Located at 168 Hydrangea Avenue with relaxed private-club energy, easy parking, and fast WhatsApp pickup holds.',
-    highlight: 'Come say high @ 168 Hydrangea Ave.',
+    num: 'III',
+    code: '168 HYDRANGEA AVE',
+    title: 'Private Lenasia Sanctuary',
+    subtitle: 'Unhurried one-on-one consultations for adults 18+.',
+    body: 'Designed as a calm neighbourhood sanctuary in Lenasia — step up to the terpene bar, inspect live aroma jars, or collect a pre-packed WhatsApp reservation discreetly.',
   },
 ];
 
 export const LoungeExperience: React.FC = () => {
   const { settings } = useStore();
-  const [activePillar, setActivePillar] = useState(0);
+  const [openIndex, setOpenIndex] = useState(0);
 
   return (
     <section
       id="lounge"
-      className="bg-dank-grid scroll-mt-24 border-b-2 border-[#0B0B0B] bg-[#0B0B0B] py-20 sm:py-28"
+      className="scroll-mt-20 border-b border-[#0B0B0B] bg-[#EDF4EE] text-[#0B0B0B]"
     >
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Interactive Club Pass & Lounge Visual */}
-          <div className="lg:col-span-6">
-            <div className="dank-sticker-light rounded-3xl p-4">
-              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-[#0B0B0B]">
-                <img
-                  src="/images/lounge-interior.jpg"
-                  alt="The Dankery Dispensary Interior in Lenasia"
-                  loading="lazy"
-                  className="h-full w-full object-cover transition duration-700 hover:scale-105"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/95 via-[#0B0B0B]/20 to-transparent" />
+      <div className="mx-auto max-w-[1440px]">
+        <div className="grid grid-cols-1 lg:grid-cols-12">
+          {/* LEFT: Full-Bleed Architectural Photograph + Official White Crest */}
+          <div className="relative min-h-[420px] border-b border-[#0B0B0B] bg-[#0B0B0B] lg:col-span-6 lg:border-b-0 lg:border-r">
+            <img
+              src="/images/lounge-interior.jpg"
+              alt="The Dankery Dispensary Interior at 168 Hydrangea Avenue"
+              loading="lazy"
+              className="h-full w-full object-cover opacity-90"
+            />
+            <div className="absolute inset-0 bg-gradient-to-t from-[#0B0B0B]/85 via-transparent to-black/20" />
 
-                {/* Crisp White Official Logo Stamp */}
-                <div className="absolute left-4 top-4 rounded-2xl border-2 border-[#0B0B0B] bg-[#FDFDFD] px-4 py-2.5 shadow-[4px_4px_0px_#24552A]">
-                  <DankeryLogoLockup theme="light" size="sm" />
-                </div>
+            {/* Crisp White Official Stamp */}
+            <div className="absolute left-6 top-6 border border-[#0B0B0B] bg-[#FDFDFD] px-6 py-4">
+              <DankeryLogoLockup theme="light" size="sm" />
+            </div>
 
-                {/* Live Highlight Strip */}
-                <div className="absolute bottom-4 left-4 right-4 rounded-2xl border-2 border-[#7CC486]/45 bg-[#0B0B0B]/90 p-4 text-white backdrop-blur-md">
-                  <div className="flex items-center justify-between font-mono text-[10px] font-extrabold uppercase tracking-widest text-[#7CC486]">
-                    <span>{CLUB_PILLARS[activePillar].badge}</span>
-                    <span>{settings.address.suburb}</span>
-                  </div>
-                  <p className="mt-1 font-display text-xl font-bold uppercase tracking-wide text-white">
-                    {CLUB_PILLARS[activePillar].highlight}
-                  </p>
-                </div>
-              </div>
+            <div className="absolute bottom-6 left-6 right-6 border-t border-white/25 pt-4 text-white">
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#7CC486]">
+                SANCTUARY ARCHITECTURE · {settings.address.suburb}
+              </p>
+              <p className="mt-1 font-serif text-2xl italic">
+                &ldquo;Come say high at 168 Hydrangea Avenue.&rdquo;
+              </p>
             </div>
           </div>
 
-          {/* Right Interactive Pillar Cards */}
-          <div className="lg:col-span-6">
-            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#7CC486]/45 bg-[#24552A] px-4 py-1.5 font-mono text-[11px] font-extrabold uppercase tracking-[0.18em] text-white">
-              <Sparkles className="h-3.5 w-3.5 text-[#7CC486]" />
-              INSIDE THE DANKERY CLUB
+          {/* RIGHT: Interactive Editorial Manifesto Chapters */}
+          <div className="flex flex-col justify-between lg:col-span-6">
+            <div className="border-b border-[#0B0B0B] bg-[#FDFDFD] px-6 py-10 sm:px-12">
+              <div className="flex items-center gap-3">
+                <span className="bg-[#24552A] px-2.5 py-1 font-mono text-xs font-bold text-white">
+                  04
+                </span>
+                <span className="font-mono text-xs font-bold uppercase tracking-[0.22em] text-[#24552A]">
+                  HOUSE ETHOS &amp; STANDARDS
+                </span>
+              </div>
+              <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-[0.94] text-[#0B0B0B] sm:text-5xl">
+                Built Like An Apothecary.
+                <br />
+                <span className="text-[#24552A]">Hosted Like A Private Club.</span>
+              </h2>
             </div>
 
-            <h2 className="mt-4 font-display text-4xl font-bold uppercase leading-tight tracking-wide text-[#FDFDFD] sm:text-5xl">
-              Crafted For Lenasia&apos;s{' '}
-              <span className="text-[#7CC486]">True Connoisseurs.</span>
-            </h2>
-
-            <p className="mt-3 text-base leading-relaxed text-[#EDF4EE]/75">
-              Tap each club pillar below to preview how we cure, curate, and host at
-              168 Hydrangea Avenue.
-            </p>
-
-            <div className="mt-6 space-y-3.5">
-              {CLUB_PILLARS.map((item, idx) => {
-                const Icon = item.icon;
-                const selected = activePillar === idx;
+            <div className="divide-y divide-[#0B0B0B]">
+              {CHAPTERS.map((chap, idx) => {
+                const isOpen = openIndex === idx;
                 return (
                   <button
-                    key={item.id}
+                    key={chap.num}
                     type="button"
-                    onClick={() => setActivePillar(idx)}
-                    className={`flex w-full items-start gap-4 rounded-2xl border-2 p-4 text-left transition duration-200 ${
-                      selected
-                        ? '-translate-y-0.5 border-[#0B0B0B] bg-[#FDFDFD] text-[#0B0B0B] shadow-[6px_6px_0px_#24552A]'
-                        : 'border-white/15 bg-[#121813] text-white hover:border-[#7CC486]'
+                    onClick={() => setOpenIndex(idx)}
+                    className={`w-full px-6 py-7 text-left transition-colors sm:px-12 ${
+                      isOpen
+                        ? 'bg-[#24552A] text-[#FDFDFD]'
+                        : 'bg-[#EDF4EE] text-[#0B0B0B] hover:bg-[#FDFDFD]'
                     }`}
                   >
-                    <div
-                      className={`flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border-2 ${
-                        selected
-                          ? 'border-[#0B0B0B] bg-[#24552A] text-white'
-                          : 'border-white/15 bg-[#0B0B0B] text-[#7CC486]'
+                    <div className="flex items-baseline justify-between gap-4">
+                      <div className="flex items-baseline gap-4">
+                        <span
+                          className={`font-serif text-2xl italic ${
+                            isOpen ? 'text-[#7CC486]' : 'text-[#24552A]'
+                          }`}
+                        >
+                          {chap.num}.
+                        </span>
+                        <h3 className="font-display text-2xl font-bold uppercase tracking-wide">
+                          {chap.title}
+                        </h3>
+                      </div>
+                      <span
+                        className={`shrink-0 font-mono text-[10px] font-bold uppercase tracking-widest ${
+                          isOpen ? 'text-[#7CC486]' : 'text-[#24552A]'
+                        }`}
+                      >
+                        {chap.code}
+                      </span>
+                    </div>
+
+                    <p
+                      className={`mt-1 pl-9 font-serif text-base italic ${
+                        isOpen ? 'text-white/90' : 'text-[#0B0B0B]/70'
                       }`}
                     >
-                      <Icon className="h-5 w-5" />
-                    </div>
-                    <div>
-                      <span
-                        className={`font-mono text-[10px] font-extrabold uppercase tracking-wider ${
-                          selected ? 'text-[#24552A]' : 'text-[#7CC486]'
-                        }`}
-                      >
-                        {item.badge}
-                      </span>
-                      <h3 className="font-display text-lg font-bold uppercase tracking-wide">
-                        {item.title}
-                      </h3>
-                      <p
-                        className={`mt-1 text-xs leading-relaxed ${
-                          selected ? 'text-[#0B0B0B]/75' : 'text-[#EDF4EE]/75'
-                        }`}
-                      >
-                        {item.description}
+                      {chap.subtitle}
+                    </p>
+
+                    {isOpen && (
+                      <p className="mt-3 max-w-xl pl-9 text-xs leading-relaxed text-white/80 sm:text-sm">
+                        {chap.body}
                       </p>
-                    </div>
+                    )}
                   </button>
                 );
               })}
-            </div>
-
-            <div className="mt-6 flex flex-wrap gap-2">
-              {[
-                '18+ Private Club',
-                'Fast WhatsApp Hold',
-                '168 Hydrangea Ave',
-              ].map((tag) => (
-                <span
-                  key={tag}
-                  className="inline-flex items-center gap-1.5 rounded-xl border border-[#7CC486]/35 bg-[#18391C] px-3.5 py-1.5 font-mono text-xs font-bold text-white"
-                >
-                  <CheckCircle2 className="h-3.5 w-3.5 text-[#7CC486]" />
-                  {tag}
-                </span>
-              ))}
             </div>
           </div>
         </div>

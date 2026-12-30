@@ -1,14 +1,8 @@
 import React from 'react';
-import {
-  MapPin,
-  MessageCircle,
-  ShieldAlert,
-  Settings,
-  FileText,
-} from 'lucide-react';
+import { ArrowUpRight, Settings, FileText } from 'lucide-react';
 import { buildWhatsAppLink } from '../data/spot28Config';
 import { useStore } from '../context/StoreContext';
-import { DankeryLogoLockup } from './CannabisIcons';
+import { DankeryLeafCrest, DankeryLogoLockup } from './CannabisIcons';
 
 interface FooterProps {
   onOpenOwnerPortal: () => void;
@@ -23,58 +17,56 @@ export const Footer: React.FC<FooterProps> = ({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#0B0B0B] pt-16 text-[#EDF4EE]/75">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12">
-          {/* Official White Logo Badge */}
-          <div className="md:col-span-5">
-            <div className="inline-flex rounded-2xl border-2 border-[#0B0B0B] bg-[#FDFDFD] px-6 py-4 shadow-[5px_5px_0px_#24552A]">
+    <footer className="bg-[#0B0B0B] text-[#FDFDFD]">
+      <div className="mx-auto max-w-[1440px]">
+        {/* Top Grid */}
+        <div className="grid grid-cols-1 border-b border-white/15 md:grid-cols-12">
+          <div className="border-b border-white/15 p-8 sm:p-12 md:col-span-5 md:border-b-0 md:border-r">
+            <div className="inline-block bg-[#FDFDFD] px-7 py-5">
               <DankeryLogoLockup theme="light" size="sm" />
             </div>
-
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#EDF4EE]/75">
-              Come say high at Lenasia&apos;s private cannabis club &amp; dispensary —{' '}
-              <strong className="text-white">{settings.address.street}</strong>. Craft
-              indoor flower, solventless rosin edibles, and interactive terpene matching.
+            <p className="mt-6 max-w-sm text-sm leading-relaxed text-white/65">
+              Private botanical cannabis club &amp; craft dispensary at{' '}
+              <strong className="text-white">{settings.address.street}</strong>, Lenasia.
+              Small-batch indoor cultivars, solventless rosin, and bespoke consultations.
             </p>
           </div>
 
-          {/* Quick Links */}
-          <div className="md:col-span-3">
-            <h3 className="font-mono text-xs font-extrabold uppercase tracking-widest text-white">
-              Explore Club
-            </h3>
-            <ul className="mt-4 space-y-2.5 text-sm font-medium">
+          <div className="border-b border-white/15 p-8 sm:p-12 md:col-span-3 md:border-b-0 md:border-r">
+            <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#7CC486]">
+              DIRECTORY
+            </p>
+            <ul className="mt-5 space-y-3 font-mono text-xs uppercase tracking-wider text-white/80">
               <li>
-                <a href="#vibe-dial" className="transition hover:text-[#7CC486]">
-                  Interactive Vibe Mixer
+                <a href="#vibe-dial" className="hover:text-[#7CC486]">
+                  01 / Terpene Desk
                 </a>
               </li>
               <li>
-                <a href="#menu" className="transition hover:text-[#7CC486]">
-                  Live Dispensary Menu
+                <a href="#menu" className="hover:text-[#7CC486]">
+                  02 / Cultivar Archive
                 </a>
               </li>
               <li>
-                <a href="#wheel" className="transition hover:text-[#7CC486]">
-                  Strain Roulette Wheel
+                <a href="#wheel" className="hover:text-[#7CC486]">
+                  03 / Flight Deck
                 </a>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={onOpenPdfPreview}
-                  className="inline-flex items-center gap-1.5 text-white transition hover:text-[#7CC486]"
+                  className="inline-flex items-center gap-1.5 text-white hover:text-[#7CC486]"
                 >
                   <FileText className="h-3.5 w-3.5 text-[#7CC486]" />
-                  Printable Menu PDF
+                  A4 Print Menu
                 </button>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={onOpenOwnerPortal}
-                  className="inline-flex items-center gap-1.5 text-[#7CC486] transition hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[#7CC486] hover:underline"
                 >
                   <Settings className="h-3.5 w-3.5" />
                   Owner Studio
@@ -83,48 +75,42 @@ export const Footer: React.FC<FooterProps> = ({
             </ul>
           </div>
 
-          {/* Contact */}
-          <div className="md:col-span-4">
-            <h3 className="font-mono text-xs font-extrabold uppercase tracking-widest text-white">
-              Club Pin &amp; WhatsApp
-            </h3>
-            <ul className="mt-4 space-y-3 text-sm">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7CC486]" />
-                <span className="font-semibold text-white">{settings.address.full}</span>
-              </li>
-              <li className="flex items-center gap-2.5">
-                <MessageCircle className="h-4 w-4 shrink-0 text-[#7CC486]" />
-                <a
-                  href={buildWhatsAppLink(undefined, settings.whatsappNumber)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="font-bold text-[#7CC486] hover:underline"
-                >
-                  Say High on WhatsApp
-                </a>
-              </li>
-            </ul>
-          </div>
-        </div>
-
-        {/* 18+ Compliance Notice */}
-        <div className="rounded-2xl border-2 border-white/15 bg-[#121813] p-4">
-          <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2 rounded-lg bg-[#24552A] px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-white">
-              <ShieldAlert className="h-3.5 w-3.5" />
-              18+ MEMBERS ONLY
+          <div className="flex flex-col justify-between p-8 sm:p-12 md:col-span-4">
+            <div>
+              <p className="font-mono text-[10px] font-bold uppercase tracking-[0.24em] text-[#7CC486]">
+                18+ PRIVATE ACCESS
+              </p>
+              <p className="mt-4 text-xs leading-relaxed text-white/65">
+                Strictly no persons under 18 permitted. Valid identification is required
+                on arrival at {settings.address.street}, {settings.address.suburb}.
+              </p>
             </div>
-            <p className="text-xs leading-relaxed text-[#EDF4EE]/75">
-              Strictly no persons under 18 permitted. Valid ID required at{' '}
-              {settings.address.street}, {settings.address.suburb}. Enjoy responsibly.
-            </p>
+
+            <a
+              href={buildWhatsAppLink(undefined, settings.whatsappNumber)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="mt-6 inline-flex items-center justify-between bg-[#24552A] px-5 py-4 font-display text-sm font-bold uppercase tracking-[0.14em] text-white transition hover:bg-[#FDFDFD] hover:text-[#0B0B0B]"
+            >
+              <span>Message Club Concierge</span>
+              <ArrowUpRight className="h-4 w-4" />
+            </a>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 font-mono text-xs text-[#EDF4EE]/60 sm:flex-row">
-          <p>© {currentYear} THE DANKERY DISPENSARY · 168 HYDRANGEA AVE, LENASIA</p>
-          <p className="font-bold text-[#7CC486]">COME SAY HIGH</p>
+        {/* Monumental Architectural Wordmark Floor */}
+        <div className="overflow-hidden border-b border-white/15 px-5 py-8 sm:px-10">
+          <div className="flex items-center justify-between gap-6">
+            <span className="font-display text-[13vw] font-bold uppercase leading-[0.82] tracking-[-0.02em] text-white/95 select-none">
+              THE DANKERY
+            </span>
+            <DankeryLeafCrest className="hidden h-24 w-28 shrink-0 text-[#24552A] sm:block lg:h-32 lg:w-36" />
+          </div>
+        </div>
+
+        <div className="flex flex-col items-center justify-between gap-2 px-5 py-5 font-mono text-[11px] uppercase tracking-widest text-white/50 sm:flex-row sm:px-10">
+          <span>© {currentYear} THE DANKERY DISPENSARY · LENASIA</span>
+          <span className="text-[#7CC486]">168 HYDRANGEA AVENUE · JHB</span>
         </div>
       </div>
     </footer>
