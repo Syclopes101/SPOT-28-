@@ -41,13 +41,13 @@ const OWNER_SESSION_KEY = 'dankery_owner_unlocked_session';
 
 const EMPTY_FORM: Omit<ProductItem, 'id'> = {
   name: '',
-  category: 'Flower',
+  category: 'Bud',
   strainType: 'Hybrid',
-  potencyTag: 'THC 24% · CBD <1%',
-  formatTag: '3.5g Craft Cure',
-  priceDisplay: 'R 450',
+  potencyTag: 'THC 26%',
+  formatTag: '1g / 3.5g / 5g',
+  priceDisplay: 'R150 / g',
   inStock: true,
-  tastingNotes: ['Earthy Pine', 'Sweet Citrus'],
+  tastingNotes: ['Sticky Gas', 'Sweet Citrus'],
   description: '',
   image: '/images/product-flower-og.jpg',
   featuredBadge: '',

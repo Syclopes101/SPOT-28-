@@ -1,321 +1,391 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState } from 'react';
+import { Flame, Candy, Thermometer, Plus } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 
 export const VibeSynthesizer: React.FC = () => {
   const { products, addToStash, setStashOpen, setInspectedProduct } = useStore();
 
-  const [energyDial, setEnergyDial] = useState<number>(48);
-  const [intensityDial, setIntensityDial] = useState<number>(72);
-  const [ritualPref, setRitualPref] = useState<'any' | 'smoke' | 'smokeless'>('any');
+  const [activeTool, setActiveTool] = useState<'edible' | 'dab'>('edible');
 
-  const rankedMatches = useMemo(() => {
-    const candidates = products.filter((p) => {
-      if (p.category === 'Accessories') return false;
-      if (ritualPref === 'smoke') {
-        return p.category === 'Flower' || p.category === 'Pre-Rolls';
-      }
-      if (ritualPref === 'smokeless') {
-        return p.category === 'Edibles' || p.category === 'Extracts & Vapes';
-      }
-      return true;
-    });
+  // Edible Calculator State
+  const [tolerance, setTolerance] = useState<'rookie' | 'regular' | 'veteran'>('regular');
+  const [goal, setGoal] = useState<'chill' | 'giggly' | 'astronaut'>('giggly');
 
-    const scored = (candidates.length > 0 ? candidates : products).map((item) => {
-      const fx = item.effects ?? {
-        relaxation: 70,
-        euphoria: 75,
-        creativity: 70,
-        bodyCalm: 70,
+  // Dab Temp Timer State
+  const [dabStyle, setDabStyle] = useState<'terpy' | 'balanced' | 'clouds'>('terpy');
+
+  const edibleResult = (() => {
+    const baseMg =
+      tolerance === 'rookie' ? 10 : tolerance === 'regular' ? 25 : 50;
+    const mult = goal === 'chill' ? 0.6 : goal === 'giggly' ? 1 : 1.6;
+    const recMg = Math.round((baseMg * mult) / 5) * 5;
+
+    const cubesCount =
+      recMg <= 15
+        ? '1/4 of a Dankery 50mg Cube (~12.5mg)'
+        : recMg <= 30
+          ? 'Half a Dankery 50mg Cube (25mg) or 1 Cap Nano Syrup (30mg)'
+          : recMg <= 55
+            ? '1 Full Dankery 50mg Rosin Cube'
+            : '1.5 – 2 Dankery Rosin Cubes (75mg–100mg · Buckle Up!)';
+
+    const matchItem =
+      goal === 'giggly' || tolerance === 'rookie'
+        ? products.find((p) => p.id === 'nano-thc-lean-syrup-300mg') ?? products[0]
+        : products.find((p) => p.id === 'lekker-zooted-rosin-gummies') ?? products[0];
+
+    return { recMg, cubesCount, matchItem };
+  })();
+
+  const dabResult = (() => {
+    if (dabStyle === 'terpy') {
+      return {
+        tempF: '480°F – 510°F',
+        tempC: '250°C – 265°C',
+        heatSec: '30s Torch Heat',
+        coolSec: '55s Cool-Down',
+        verdict:
+          'Maximum tropical papaya & mango terps — smooth on the chest, zero burnt puddle.',
+        matchItem:
+          products.find((p) => p.id === 'cold-cure-live-rosin-badder') ?? products[0],
       };
-      const itemEnergy = fx.creativity * 0.65 + fx.euphoria * 0.35;
-      const itemChill = fx.relaxation * 0.55 + fx.bodyCalm * 0.45;
-      const targetChill = 100 - energyDial;
-
-      const energyDiff = Math.abs(itemEnergy - energyDial);
-      const chillDiff = Math.abs(itemChill - targetChill);
-
-      const itemIntensity =
-        item.strainType === 'CBD Wellness'
-          ? 30
-          : item.category === 'Edibles'
-            ? 62
-            : 82;
-      const intensityDiff = Math.abs(itemIntensity - intensityDial);
-
-      const rawScore = 100 - (energyDiff * 0.4 + chillDiff * 0.3 + intensityDiff * 0.3);
-      const matchPct = Math.max(78, Math.min(99, Math.round(rawScore)));
-
-      return { item, matchPct };
-    });
-
-    return scored.sort((a, b) => b.matchPct - a.matchPct).slice(0, 2);
-  }, [products, energyDial, intensityDial, ritualPref]);
-
-  const profiles = [
-    { label: 'Evening Stillness', energy: 18, intensity: 86, ritual: 'smoke' as const },
-    { label: 'Measured Social', energy: 64, intensity: 58, ritual: 'smokeless' as const },
-    { label: 'Daytime Clarity', energy: 88, intensity: 74, ritual: 'any' as const },
-    { label: 'Restorative CBD', energy: 34, intensity: 22, ritual: 'smokeless' as const },
-  ];
+    }
+    if (dabStyle === 'balanced') {
+      return {
+        tempF: '520°F – 545°F',
+        tempC: '270°C – 285°C',
+        heatSec: '35s Torch Heat',
+        coolSec: '45s Cool-Down',
+        verdict:
+          'Sweet spot for THCA Diamonds & Live Sauce — Milky clouds + full lemon-gas punch.',
+        matchItem:
+          products.find((p) => p.id === 'diamonds-in-terp-sauce-1g') ?? products[0],
+      };
+    }
+    return {
+      tempF: '560°F – 580°F',
+      tempC: '295°C – 305°C',
+      heatSec: '35s Torch Heat',
+      coolSec: '35s Cool-Down',
+      verdict:
+        'Heavy instant lung expansion & thick vapour — best through a water recycler rig.',
+      matchItem:
+        products.find((p) => p.id === 'quartz-banger-recycler-rig') ?? products[0],
+    };
+  })();
 
   return (
     <section
       id="vibe-dial"
-      className="grid-lines-dark scroll-mt-24 border-b border-[#15803D]/20 bg-[#F2F9F4] py-24 text-[#060907] md:py-32"
+      className="bg-club-dots-dark scroll-mt-20 border-b-2 border-[#060A07] bg-[#060A07] py-16 text-white sm:py-24"
     >
-      <div className="shell">
-        {/* Crisp Light Section Header */}
-        <div className="flex flex-col justify-between gap-8 border-b border-[#15803D]/20 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-mega text-[#15803D]">
-              BOTANICAL CONSULTATION
-            </p>
-            <h2 className="mt-4 font-serif text-4xl font-semibold leading-[0.98] tracking-tight text-[#060907] sm:text-5xl">
-              Formulation &amp; terpene guidance.
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
+          <div>
+            <span className="inline-flex items-center gap-2 rounded-full border-2 border-[#4ADE80] bg-[#15803D] px-4 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-white">
+              <Flame className="h-4 w-4 text-[#4ADE80]" />
+              INTERACTIVE SESH LAB · EDIBLES &amp; 710 DABS
+            </span>
+            <h2 className="mt-3 font-brand text-4xl font-bold uppercase tracking-wide text-white sm:text-5xl">
+              Edible Dosage Meter &amp; 710 Dab Temp Guide
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-[#060907]/75">
-              Dial in your preferred terpene direction, cannabinoid strength, and
-              preparation format to match live cultivars on The Dankery shelf.
-            </p>
           </div>
 
-          <button
-            type="button"
-            onClick={() => {
-              setEnergyDial(48);
-              setIntensityDial(72);
-              setRitualPref('any');
-            }}
-            className="self-start rounded-full border border-[#15803D] bg-white px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#15803D] transition-colors hover:bg-[#15803D] hover:text-white lg:self-auto"
-          >
-            Reset Parameters
-          </button>
+          {/* Tool Switcher */}
+          <div className="inline-flex rounded-2xl border-2 border-white/25 bg-[#0E1711] p-1.5">
+            <button
+              type="button"
+              onClick={() => setActiveTool('edible')}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-brand text-sm font-bold uppercase tracking-wider transition ${
+                activeTool === 'edible'
+                  ? 'bg-[#22C55E] text-[#060A07]'
+                  : 'text-white hover:text-[#4ADE80]'
+              }`}
+            >
+              <Candy className="h-4 w-4" />
+              Edible Dose Check
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveTool('dab')}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-brand text-sm font-bold uppercase tracking-wider transition ${
+                activeTool === 'dab'
+                  ? 'bg-[#22C55E] text-[#060A07]'
+                  : 'text-white hover:text-[#4ADE80]'
+              }`}
+            >
+              <Thermometer className="h-4 w-4" />
+              710 Dab Dial
+            </button>
+          </div>
         </div>
 
-        {/* Consultation Grid */}
-        <div className="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-12">
-          {/* Crisp White Calibration Console */}
-          <div className="rounded-[2px] border border-[#15803D]/25 bg-white p-7 shadow-[0_18px_50px_rgba(6,9,7,0.06)] sm:p-10 lg:col-span-5">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-[0.26em] text-[#15803D]">
-              QUICK SESSION PROFILES
-            </p>
-            <div className="mt-4 flex flex-wrap gap-2">
-              {profiles.map((p) => (
-                <button
-                  key={p.label}
-                  type="button"
-                  onClick={() => {
-                    setEnergyDial(p.energy);
-                    setIntensityDial(p.intensity);
-                    setRitualPref(p.ritual);
-                  }}
-                  className="rounded-full border border-[#15803D]/30 bg-[#F2F9F4] px-4 py-2 font-mono text-[10px] font-semibold uppercase tracking-[0.16em] text-[#060907] transition-colors hover:border-[#15803D] hover:bg-[#15803D] hover:text-white"
-                >
-                  {p.label}
-                </button>
-              ))}
-            </div>
-
-            <div className="mt-9 space-y-8 border-t border-[#15803D]/15 pt-8">
-              <div>
-                <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
-                  <span className="text-[#060907]">TERPENE DIRECTION</span>
-                  <span className="rounded bg-[#15803D] px-2.5 py-0.5 text-[10px] text-white">
-                    {energyDial < 35
-                      ? 'MYRCENE · REST'
-                      : energyDial > 68
-                        ? 'LIMONENE · CLARITY'
-                        : 'CARYOPHYLLENE · BALANCED'}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={energyDial}
-                  onChange={(e) => setEnergyDial(Number(e.target.value))}
-                  className="lux-range mt-5 w-full"
-                  aria-label="Terpene direction"
-                />
-                <div className="mt-2.5 flex justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#15803D]">
-                  <span>Restorative</span>
-                  <span>Equilibrium</span>
-                  <span>Cerebral</span>
-                </div>
-              </div>
-
-              <div>
-                <div className="flex items-center justify-between font-mono text-[11px] font-semibold uppercase tracking-[0.18em]">
-                  <span className="text-[#060907]">CANNABINOID DENSITY</span>
-                  <span className="rounded bg-[#F2F9F4] px-2.5 py-0.5 text-[10px] font-bold text-[#15803D]">
-                    {intensityDial < 40
-                      ? 'MICRO / CBD'
-                      : intensityDial > 75
-                        ? 'HIGH POTENCY'
-                        : 'MODERATE'}
-                  </span>
-                </div>
-                <input
-                  type="range"
-                  min={0}
-                  max={100}
-                  value={intensityDial}
-                  onChange={(e) => setIntensityDial(Number(e.target.value))}
-                  className="lux-range mt-5 w-full"
-                  aria-label="Cannabinoid density"
-                />
-              </div>
-
-              <div className="border-t border-[#15803D]/15 pt-7">
-                <span className="block font-mono text-[10px] font-bold uppercase tracking-[0.26em] text-[#15803D]">
-                  PREPARATION FORMAT
-                </span>
-                <div className="mt-3.5 flex flex-wrap gap-2">
-                  {[
-                    { id: 'any', label: 'All Preparations' },
-                    { id: 'smoke', label: 'Whole Flower & Pre-Rolls' },
-                    { id: 'smokeless', label: 'Rosin, Tinctures & Vapes' },
-                  ].map((opt) => (
-                    <button
-                      key={opt.id}
-                      type="button"
-                      onClick={() =>
-                        setRitualPref(opt.id as 'any' | 'smoke' | 'smokeless')
-                      }
-                      className={`rounded-full px-4 py-2 font-mono text-[10px] font-bold uppercase tracking-[0.16em] transition-colors ${
-                        ritualPref === opt.id
-                          ? 'bg-[#15803D] text-white shadow-md'
-                          : 'border border-[#060907]/20 bg-white text-[#060907] hover:border-[#15803D]'
-                      }`}
-                    >
-                      {opt.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-            </div>
-          </div>
-
-          {/* Crisp Matched Cultivar Cards */}
-          <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:col-span-7">
-            {rankedMatches.map(({ item, matchPct }, index) => {
-              const isPrimary = index === 0;
-              return (
-                <article
-                  key={item.id}
-                  className={`flex flex-col justify-between rounded-[2px] border p-6 transition-all duration-300 ${
-                    isPrimary
-                      ? 'border-[#22C55E] bg-[#060907] text-white shadow-[0_22px_60px_rgba(6,9,7,0.22)]'
-                      : 'border-[#15803D]/25 bg-white text-[#060907] shadow-[0_18px_50px_rgba(6,9,7,0.06)] hover:border-[#15803D]'
-                  }`}
-                >
-                  <div>
-                    <div
-                      className={`flex items-center justify-between border-b pb-3 font-mono text-[10px] font-bold uppercase tracking-[0.22em] ${
-                        isPrimary ? 'border-white/15' : 'border-[#060907]/10'
-                      }`}
-                    >
-                      <span
-                        className={
-                          isPrimary ? 'text-[#4ADE80]' : 'text-[#15803D]'
-                        }
-                      >
-                        {isPrimary ? 'PRIMARY MATCH' : 'SECONDARY MATCH'}
-                      </span>
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 ${
-                          isPrimary
-                            ? 'bg-[#22C55E] text-[#060907]'
-                            : 'bg-[#F2F9F4] text-[#15803D]'
-                        }`}
-                      >
-                        {matchPct}% MATCH
-                      </span>
-                    </div>
-
-                    <div
-                      onClick={() => setInspectedProduct(item)}
-                      className="mt-5 aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-[2px] bg-black"
-                    >
-                      <img
-                        src={item.image}
-                        alt={item.name}
-                        className="h-full w-full object-cover saturate-110 transition-transform duration-700 ease-editorial hover:scale-105"
-                      />
-                    </div>
-
-                    <div
-                      className={`mt-5 flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.22em] ${
-                        isPrimary ? 'text-[#4ADE80]' : 'text-[#15803D]'
-                      }`}
-                    >
-                      <span>{item.strainType}</span>
-                      <span>{item.formatTag}</span>
-                    </div>
-
-                    <h3
-                      onClick={() => setInspectedProduct(item)}
-                      className="mt-2 cursor-pointer font-serif text-2xl font-semibold transition-colors hover:text-[#22C55E]"
-                    >
-                      {item.name}
-                    </h3>
-
-                    <p
-                      className={`mt-2 line-clamp-2 text-[14px] leading-relaxed ${
-                        isPrimary ? 'text-white/80' : 'text-[#060907]/70'
-                      }`}
-                    >
-                      {item.description}
-                    </p>
-                  </div>
-
-                  <div
-                    className={`mt-6 border-t pt-5 ${
-                      isPrimary ? 'border-white/15' : 'border-[#060907]/10'
+        {/* TOOL 1: EDIBLE DOSAGE CALCULATOR */}
+        {activeTool === 'edible' && (
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="club-sticker-dark rounded-3xl p-6 sm:p-8 lg:col-span-7">
+              <h3 className="font-brand text-2xl font-bold uppercase text-[#4ADE80]">
+                1. What&apos;s Your Smoke / Edible Tolerance?
+              </h3>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {[
+                  { id: 'rookie', title: 'Weekend Toker', sub: 'Low tolerance · Easygoing' },
+                  { id: 'regular', title: 'Daily Smoker', sub: '1–2 joints a day' },
+                  { id: 'veteran', title: 'Heavy Hitter', sub: 'Bongs, dabs & indoors daily' },
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() =>
+                      setTolerance(opt.id as 'rookie' | 'regular' | 'veteran')
+                    }
+                    className={`rounded-2xl border-2 p-4 text-left transition ${
+                      tolerance === opt.id
+                        ? 'border-[#060A07] bg-white text-[#060A07] shadow-[4px_4px_0px_#22C55E]'
+                        : 'border-white/20 bg-[#060A07] text-white hover:border-[#4ADE80]'
                     }`}
                   >
-                    <div className="flex items-center justify-between font-mono text-xs font-bold">
-                      <span className={isPrimary ? 'text-white/75' : 'text-[#060907]/70'}>
-                        {item.potencyTag}
-                      </span>
-                      {item.priceDisplay && (
-                        <span className="text-base">{item.priceDisplay}</span>
-                      )}
-                    </div>
+                    <p className="font-brand text-lg font-bold uppercase">{opt.title}</p>
+                    <p
+                      className={`mt-0.5 text-xs ${
+                        tolerance === opt.id ? 'text-[#060A07]/75' : 'text-white/65'
+                      }`}
+                    >
+                      {opt.sub}
+                    </p>
+                  </button>
+                ))}
+              </div>
 
-                    <div className="mt-5 flex items-center gap-2.5">
-                      <button
-                        type="button"
-                        onClick={() => {
-                          addToStash(item.id);
-                          setStashOpen(true);
-                        }}
-                        className={
-                          isPrimary
-                            ? 'btn-lux-solid flex-1 px-4 py-2.5 text-[10px]'
-                            : 'flex-1 rounded-full bg-[#15803D] px-4 py-2.5 font-mono text-[10px] font-bold uppercase tracking-[0.2em] text-white transition-colors hover:bg-[#22C55E] hover:text-[#060907]'
-                        }
-                      >
-                        Reserve
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setInspectedProduct(item)}
-                        className={
-                          isPrimary
-                            ? 'btn-ghost px-4 py-2.5 text-[10px]'
-                            : 'rounded-full border border-[#060907]/25 px-4 py-2.5 font-mono text-[10px] font-semibold uppercase tracking-[0.18em] text-[#060907] hover:border-[#15803D] hover:text-[#15803D]'
-                        }
-                      >
-                        Analysis
-                      </button>
+              <h3 className="mt-7 font-brand text-2xl font-bold uppercase text-[#4ADE80]">
+                2. How Zooted Are You Trying To Get?
+              </h3>
+              <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+                {[
+                  { id: 'chill', title: 'Mellow Buzz', sub: 'Still social at the braai' },
+                  { id: 'giggly', title: 'Proper Lekker', sub: 'Floaty, giggly &hungry' },
+                  { id: 'astronaut', title: 'Space Cadet', sub: 'Cancel all plans tonight' },
+                ].map((opt) => (
+                  <button
+                    key={opt.id}
+                    type="button"
+                    onClick={() =>
+                      setGoal(opt.id as 'chill' | 'giggly' | 'astronaut')
+                    }
+                    className={`rounded-2xl border-2 p-4 text-left transition ${
+                      goal === opt.id
+                        ? 'border-[#060A07] bg-[#22C55E] text-[#060A07] shadow-[4px_4px_0px_#FFFFFF]'
+                        : 'border-white/20 bg-[#060A07] text-white hover:border-[#4ADE80]'
+                    }`}
+                  >
+                    <p className="font-brand text-lg font-bold uppercase">{opt.title}</p>
+                    <p
+                      className={`mt-0.5 text-xs ${
+                        goal === opt.id ? 'text-[#060A07]/80' : 'text-white/65'
+                      }`}
+                    >
+                      {opt.sub}
+                    </p>
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            {/* Result Card */}
+            <div className="club-sticker-white flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <span className="rounded-lg bg-[#060A07] px-3 py-1 font-mono text-xs font-extrabold uppercase text-[#4ADE80]">
+                  YOUR SWEET-SPOT DOSE
+                </span>
+                <div className="mt-4 flex items-baseline gap-3">
+                  <span className="font-brand text-6xl font-bold text-[#060A07]">
+                    ~{edibleResult.recMg}mg
+                  </span>
+                  <span className="font-mono text-sm font-extrabold uppercase text-[#15803D]">
+                    THC SWEET SPOT
+                  </span>
+                </div>
+
+                <p className="mt-3 rounded-2xl border-2 border-[#060A07] bg-[#F2F9F4] p-3.5 font-sans text-sm font-bold text-[#060A07]">
+                  Take: <span className="text-[#15803D]">{edibleResult.cubesCount}</span>
+                </p>
+
+                {edibleResult.matchItem && (
+                  <div className="mt-4 flex items-center gap-3.5 rounded-2xl border-2 border-[#060A07] bg-white p-3">
+                    <img
+                      src={edibleResult.matchItem.image}
+                      alt={edibleResult.matchItem.name}
+                      className="h-16 w-16 rounded-xl border border-[#060A07] object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <span className="font-mono text-[10px] font-extrabold uppercase text-[#15803D]">
+                        MATCHED DANKERY EDIBLE
+                      </span>
+                      <p className="truncate font-brand text-lg font-bold uppercase text-[#060A07]">
+                        {edibleResult.matchItem.name}
+                      </p>
+                      <p className="font-mono text-xs font-extrabold text-[#060A07]">
+                        {edibleResult.matchItem.priceDisplay}
+                      </p>
                     </div>
                   </div>
-                </article>
-              );
-            })}
+                )}
+              </div>
+
+              {edibleResult.matchItem && (
+                <div className="mt-5 flex gap-2.5">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      addToStash(edibleResult.matchItem.id);
+                      setStashOpen(true);
+                    }}
+                    className="club-btn-black flex flex-1 items-center justify-center gap-1.5 rounded-xl py-3.5 font-brand text-sm font-bold uppercase tracking-wider"
+                  >
+                    <Plus className="h-4 w-4 text-[#4ADE80]" />
+                    Bag This Edible
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setInspectedProduct(edibleResult.matchItem)}
+                    className="rounded-xl border-2 border-[#060A07] bg-[#22C55E] px-4 py-3.5 font-mono text-xs font-extrabold uppercase text-[#060A07]"
+                  >
+                    Lab Info
+                  </button>
+                </div>
+              )}
+            </div>
           </div>
-        </div>
+        )}
+
+        {/* TOOL 2: 710 DAB TEMP & QUARTZ BANGER TIMER */}
+        {activeTool === 'dab' && (
+          <div className="mt-8 grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <div className="club-sticker-dark rounded-3xl p-6 sm:p-8 lg:col-span-7">
+              <h3 className="font-brand text-2xl font-bold uppercase text-[#4ADE80]">
+                Pick Your 710 Dab Style (Rosin vs Diamonds)
+              </h3>
+              <p className="mt-1 text-sm text-white/75">
+                Never scorch R650 hash rosin! Tap how you like to dab to get exact
+                quartz banger torch &amp; cool-down timings.
+              </p>
+
+              <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-3">
+                {[
+                  {
+                    id: 'terpy',
+                    title: 'Low-Temp Terp Chaser',
+                    sub: 'Best for Cold-Cure Hash Rosin Badder',
+                  },
+                  {
+                    id: 'balanced',
+                    title: 'Golden Middle Punch',
+                    sub: 'Best for THCA Diamonds & Terp Sauce',
+                  },
+                  {
+                    id: 'clouds',
+                    title: 'Heavy Rig Clouds',
+                    sub: 'Thick milk through a recycler rig',
+                  },
+                ].map((mode) => (
+                  <button
+                    key={mode.id}
+                    type="button"
+                    onClick={() =>
+                      setDabStyle(mode.id as 'terpy' | 'balanced' | 'clouds')
+                    }
+                    className={`rounded-2xl border-2 p-4 text-left transition ${
+                      dabStyle === mode.id
+                        ? 'border-[#060A07] bg-[#22C55E] text-[#060A07] shadow-[4px_4px_0px_#FFFFFF]'
+                        : 'border-white/20 bg-[#060A07] text-white hover:border-[#4ADE80]'
+                    }`}
+                  >
+                    <p className="font-brand text-lg font-bold uppercase">{mode.title}</p>
+                    <p
+                      className={`mt-1 text-xs ${
+                        dabStyle === mode.id ? 'text-[#060A07]/80' : 'text-white/65'
+                      }`}
+                    >
+                      {mode.sub}
+                    </p>
+                  </button>
+                ))}
+              </div>
+
+              <div className="mt-6 grid grid-cols-2 gap-3 rounded-2xl border border-white/15 bg-[#060A07] p-4 font-mono">
+                <div>
+                  <span className="block text-[10px] uppercase text-[#4ADE80]">
+                    STEP 1 · TORCH QUARTZ
+                  </span>
+                  <span className="mt-1 block text-xl font-extrabold text-white">
+                    {dabResult.heatSec}
+                  </span>
+                </div>
+                <div>
+                  <span className="block text-[10px] uppercase text-[#4ADE80]">
+                    STEP 2 · LET BANGER COOL
+                  </span>
+                  <span className="mt-1 block text-xl font-extrabold text-white">
+                    {dabResult.coolSec}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <div className="club-sticker-white flex flex-col justify-between rounded-3xl p-6 sm:p-8 lg:col-span-5">
+              <div>
+                <span className="rounded-lg bg-[#15803D] px-3 py-1 font-mono text-xs font-extrabold uppercase text-white">
+                  TARGET BANGER TEMP
+                </span>
+                <p className="mt-4 font-brand text-4xl font-bold text-[#060A07]">
+                  {dabResult.tempC}
+                </p>
+                <p className="font-mono text-xs font-extrabold text-[#15803D]">
+                  ({dabResult.tempF})
+                </p>
+
+                <p className="mt-3 text-xs font-semibold leading-relaxed text-[#060A07]/80">
+                  {dabResult.verdict}
+                </p>
+
+                {dabResult.matchItem && (
+                  <div className="mt-4 flex items-center gap-3 rounded-2xl border-2 border-[#060A07] bg-[#F2F9F4] p-3">
+                    <img
+                      src={dabResult.matchItem.image}
+                      alt={dabResult.matchItem.name}
+                      className="h-16 w-16 rounded-xl border border-[#060A07] object-cover"
+                    />
+                    <div className="min-w-0 flex-1">
+                      <span className="font-mono text-[10px] font-extrabold uppercase text-[#15803D]">
+                        RECOMMENDED 710 PICK
+                      </span>
+                      <p className="truncate font-brand text-lg font-bold uppercase text-[#060A07]">
+                        {dabResult.matchItem.name}
+                      </p>
+                      <p className="font-mono text-xs font-extrabold text-[#060A07]">
+                        {dabResult.matchItem.priceDisplay}
+                      </p>
+                    </div>
+                  </div>
+                )}
+              </div>
+
+              {dabResult.matchItem && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    addToStash(dabResult.matchItem.id);
+                    setStashOpen(true);
+                  }}
+                  className="club-btn-black mt-5 flex w-full items-center justify-center gap-2 rounded-xl py-3.5 font-brand text-sm font-bold uppercase tracking-wider"
+                >
+                  <Plus className="h-4 w-4 text-[#4ADE80]" />
+                  Add To Stash
+                </button>
+              )}
+            </div>
+          </div>
+        )}
       </div>
     </section>
   );

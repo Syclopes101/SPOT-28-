@@ -1,81 +1,119 @@
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
+import { Plus, Check, Microscope, MessageCircle, FileText } from 'lucide-react';
 import {
   MENU_CATEGORIES,
+  VIBE_MODES,
   ProductCategory,
+  buildWhatsAppLink,
 } from '../data/spot28Config';
 import { useStore } from '../context/StoreContext';
+import { DankeryLeafCrest } from './CannabisIcons';
 
 interface MenuShowcaseProps {
   onOpenPdfPreview: () => void;
+  externalCategory?: ProductCategory | null;
 }
 
-export const MenuShowcase: React.FC<MenuShowcaseProps> = ({ onOpenPdfPreview }) => {
+export const MenuShowcase: React.FC<MenuShowcaseProps> = ({
+  onOpenPdfPreview,
+  externalCategory,
+}) => {
   const {
     products,
+    settings,
+    activeVibe,
+    setActiveVibe,
     stash,
     addToStash,
     setInspectedProduct,
   } = useStore();
 
   const [activeCategory, setActiveCategory] = useState<ProductCategory>('All');
+  const [selectedTierById, setSelectedTierById] = useState<Record<string, number>>({});
   const [justAddedId, setJustAddedId] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (externalCategory) {
+      setActiveCategory(externalCategory);
+    }
+  }, [externalCategory]);
 
   const filteredProducts = useMemo(() => {
     return products.filter((item) => {
-      return activeCategory === 'All' || item.category === activeCategory;
+      const catMatch =
+        activeCategory === 'All' || item.category === activeCategory;
+      const vibeMatch =
+        activeVibe === 'all' ||
+        !item.vibeTags ||
+        item.vibeTags.includes(activeVibe);
+      return catMatch && vibeMatch;
     });
-  }, [activeCategory, products]);
+  }, [activeCategory, activeVibe, products]);
+
+  const activeVibeObj =
+    VIBE_MODES.find((v) => v.id === activeVibe) ?? VIBE_MODES[0];
 
   const handleQuickStash = (productId: string) => {
     addToStash(productId);
     setJustAddedId(productId);
     window.setTimeout(() => {
       setJustAddedId((cur) => (cur === productId ? null : cur));
-    }, 1200);
+    }, 1000);
   };
 
   return (
     <section
       id="menu"
-      className="grid-lines relative scroll-mt-24 border-b border-[#22C55E]/25 bg-[#060907] py-24 md:py-32"
+      className="scroll-mt-20 border-b-2 border-[#060A07] bg-white py-16 text-[#060A07] sm:py-24"
     >
-      <div className="shell">
-        {/* Section Header */}
-        <div className="flex flex-col justify-between gap-8 border-b border-white/15 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="eyebrow">CURATED ARCHIVE</p>
-            <h2 className="display mt-4 text-4xl text-white sm:text-5xl">
-              Current dispensary selections.
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        {/* Header */}
+        <div className="flex flex-col justify-between gap-5 lg:flex-row lg:items-end">
+          <div>
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#060A07] bg-[#22C55E] px-4 py-1 font-mono text-xs font-extrabold uppercase tracking-wider text-[#060A07]">
+              <DankeryLeafCrest className="h-4 w-4 text-[#060A07]" />
+              <span>LIVE LENASIA SHELF · TAP WEIGHTS ON ANY BUD JAR</span>
+            </div>
+            <h2 className="mt-3 font-brand text-4xl font-bold uppercase tracking-wide text-[#060A07] sm:text-5xl">
+              Exotic Bud, Pre-Rolls, <span className="text-[#15803D]">710 Dabs &amp; Edibles</span>
             </h2>
-            <p className="mt-4 text-[15px] leading-relaxed text-white/75">
-              Each cultivar and extract is catalogued by batch, cannabinoid profile,
-              and dominant terpene composition. Select any formulation to review its
-              laboratory analysis or hold for in-store collection.
-            </p>
           </div>
 
-          <div className="flex items-center gap-4 self-start lg:self-auto">
-            <span className="rounded-full border border-[#22C55E]/40 bg-[#125B2B]/35 px-3.5 py-1.5 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4ADE80]">
-              {filteredProducts.length} FORMULATIONS
-            </span>
+          <div className="flex flex-wrap items-center gap-2.5">
+            {activeVibe !== 'all' && (
+              <button
+                type="button"
+                onClick={() => setActiveVibe('all')}
+                className="rounded-xl border-2 border-[#060A07] bg-[#22C55E] px-4 py-2.5 font-mono text-xs font-extrabold uppercase text-[#060A07]"
+              >
+                Vibe: {activeVibeObj.label} [Clear ×]
+              </button>
+            )}
+
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="btn-lux"
+              className="club-btn-black inline-flex items-center gap-2 rounded-xl px-4 py-2.5 font-mono text-xs font-extrabold uppercase"
             >
-              A4 Print Sheet
+              <FileText className="h-4 w-4 text-[#4ADE80]" />
+              Print Counter Menu
             </button>
           </div>
         </div>
 
-        {/* Vibrant Pill Category Filter Row */}
+        {/* Category Filter Tabs */}
         <div
-          className="no-scrollbar mt-9 flex items-center gap-2.5 overflow-x-auto pb-2"
+          className="no-scrollbar mt-7 flex items-center gap-2.5 overflow-x-auto py-2"
           role="tablist"
-          aria-label="Product Categories"
+          aria-label="Menu Categories"
         >
           {MENU_CATEGORIES.map((category) => {
             const isActive = activeCategory === category;
+            const count =
+              category === 'All'
+                ? products.length
+                : products.filter((p) => p.category === category).length;
+
             return (
               <button
                 key={category}
@@ -83,133 +121,216 @@ export const MenuShowcase: React.FC<MenuShowcaseProps> = ({ onOpenPdfPreview }) 
                 role="tab"
                 aria-selected={isActive}
                 onClick={() => setActiveCategory(category)}
-                className={
+                className={`inline-flex shrink-0 items-center gap-2 rounded-2xl border-2 px-5 py-3 font-brand text-sm font-bold uppercase tracking-wider transition ${
                   isActive
-                    ? 'btn-lux-solid shrink-0 px-5 py-2.5 text-[10px]'
-                    : 'btn-ghost shrink-0 px-5 py-2.5 text-[10px]'
-                }
+                    ? '-translate-y-0.5 border-[#060A07] bg-[#060A07] text-white shadow-[4px_4px_0px_#22C55E]'
+                    : 'border-[#060A07] bg-[#F2F9F4] text-[#060A07] hover:bg-[#22C55E]'
+                }`}
               >
-                {category}
+                <span>{category}</span>
+                <span
+                  className={`rounded-full px-2 py-0.5 font-mono text-[11px] font-extrabold ${
+                    isActive
+                      ? 'bg-[#22C55E] text-[#060A07]'
+                      : 'bg-white text-[#15803D]'
+                  }`}
+                >
+                  {count}
+                </span>
               </button>
             );
           })}
         </div>
 
-        {/* High-Contrast Architectural Product Cards */}
-        <div className="mt-12 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-3">
-          {filteredProducts.map((product, index) => {
+        {/* Empty State */}
+        {filteredProducts.length === 0 && (
+          <div className="mt-10 rounded-3xl border-2 border-[#060A07] bg-[#F2F9F4] p-12 text-center">
+            <p className="font-brand text-2xl font-bold uppercase">
+              Nothing in &ldquo;{activeCategory}&rdquo; matches that vibe filter right now.
+            </p>
+            <button
+              type="button"
+              onClick={() => {
+                setActiveCategory('All');
+                setActiveVibe('all');
+              }}
+              className="club-btn-black mt-4 rounded-xl px-6 py-3 font-mono text-xs font-extrabold uppercase"
+            >
+              Show Full Shelf
+            </button>
+          </div>
+        )}
+
+        {/* Product Grid */}
+        <div className="mt-8 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          {filteredProducts.map((product) => {
             const outOfStock = product.inStock === false;
             const inStashQty =
               stash.find((s) => s.productId === product.id)?.quantity ?? 0;
             const isJustAdded = justAddedId === product.id;
-            const batchLabel =
-              product.batchCode ?? `BATCH DK-${String(index + 101)}`;
+
+            const tiers = product.weightTiers;
+            const activeTierIndex = selectedTierById[product.id] ?? 0;
+            const currentTier = tiers && tiers[activeTierIndex] ? tiers[activeTierIndex] : null;
+            const livePriceDisplay = currentTier
+              ? `${currentTier.display} (${currentTier.label})`
+              : product.priceDisplay ?? 'Ask in Store';
+
+            const inquiryMsg = `Aweh ${settings.name}! Is ${product.name} (${
+              currentTier ? currentTier.label : product.formatTag
+            } — ${livePriceDisplay}) in stock at ${settings.address.street}?`;
 
             return (
               <article
                 key={product.id}
-                className={`group flex flex-col justify-between rounded-[2px] border border-white/15 bg-[#0C140F] transition-all duration-300 ease-editorial hover:-translate-y-1 hover:border-[#22C55E] hover:shadow-[0_24px_60px_rgba(34,197,94,0.12)] ${
-                  outOfStock ? 'opacity-60' : ''
+                className={`club-sticker-white flex flex-col justify-between rounded-3xl p-4 ${
+                  outOfStock ? 'opacity-65' : ''
                 }`}
               >
                 <div>
-                  {/* Image Top with Crisp Lineage & Price Badges */}
+                  {/* Image */}
                   <div
                     onClick={() => setInspectedProduct(product)}
-                    className="relative aspect-[4/3] w-full cursor-pointer overflow-hidden border-b border-white/15 bg-black"
+                    className="group relative aspect-[4/3] w-full cursor-pointer overflow-hidden rounded-2xl border-2 border-[#060A07] bg-[#060A07]"
                   >
                     <img
                       src={product.image}
                       alt={product.name}
                       loading="lazy"
-                      className="h-full w-full object-cover saturate-110 transition-transform duration-700 ease-editorial group-hover:scale-105"
+                      className="h-full w-full object-cover saturate-110 transition duration-500 group-hover:scale-105"
                     />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#060907]/75 via-transparent to-black/20" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-[#060A07]/85 via-transparent to-black/20" />
 
-                    <div className="absolute left-4 top-4 right-4 flex items-center justify-between gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.2em]">
-                      <span className="rounded-[2px] bg-[#15803D] px-2.5 py-1 text-white shadow">
-                        {product.strainType}
+                    {/* Top Chips */}
+                    <div className="absolute left-3 right-3 top-3 flex items-center justify-between gap-2">
+                      <span className="rounded-lg border border-[#060A07] bg-[#22C55E] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-[#060A07]">
+                        {product.featuredBadge ?? product.strainType}
                       </span>
-                      <span
-                        className={`rounded-[2px] px-2.5 py-1 shadow ${
-                          outOfStock
-                            ? 'bg-neutral-800 text-white/60'
-                            : 'bg-white text-[#060907]'
-                        }`}
-                      >
-                        {outOfStock
-                          ? 'ALLOCATED'
-                          : product.priceDisplay ?? 'IN STOCK'}
+                      <span className="rounded-lg border-2 border-[#060A07] bg-white px-2.5 py-1 font-mono text-xs font-extrabold text-[#060A07]">
+                        {currentTier ? currentTier.display : product.priceDisplay}
+                      </span>
+                    </div>
+
+                    {/* Bottom Potency & Grow Tier */}
+                    <div className="absolute bottom-3 left-3 right-3 flex items-center justify-between">
+                      <span className="rounded-lg bg-[#060A07]/90 px-2.5 py-1 font-mono text-[10px] font-extrabold text-[#4ADE80]">
+                        {product.potencyTag}
+                      </span>
+                      <span className="rounded-lg bg-white/95 px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-[#060A07]">
+                        {product.strainType}
                       </span>
                     </div>
                   </div>
 
-                  {/* Card Copy */}
-                  <div className="p-6 pb-0">
-                    <div className="flex items-center justify-between font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-[#4ADE80]">
-                      <span>{batchLabel}</span>
-                      <span className="text-white/75">{product.formatTag}</span>
+                  {/* Info */}
+                  <div className="mt-4">
+                    <div className="flex items-center justify-between font-mono text-[11px] font-extrabold uppercase text-[#15803D]">
+                      <span>{product.category}</span>
+                      <span>{product.growTier ?? product.formatTag}</span>
                     </div>
 
                     <h3
                       onClick={() => setInspectedProduct(product)}
-                      className="mt-3 cursor-pointer font-serif text-2xl font-semibold leading-snug text-white transition-colors duration-300 group-hover:text-[#4ADE80]"
+                      className="mt-1 cursor-pointer font-brand text-2xl font-bold uppercase tracking-wide text-[#060A07] hover:text-[#15803D]"
                     >
                       {product.name}
                     </h3>
 
-                    <p className="mt-2.5 line-clamp-2 text-[14px] leading-relaxed text-white/75">
+                    <p className="mt-1.5 line-clamp-2 text-xs font-medium leading-relaxed text-[#060A07]/80">
                       {product.description}
                     </p>
 
-                    <div className="mt-5 flex items-center justify-between border-y border-white/15 py-3 font-mono text-[11px]">
-                      <span className="font-semibold text-[#4ADE80]">
-                        {product.potencyTag}
-                      </span>
-                      <span className="truncate pl-3 text-white/70">
-                        {product.tastingNotes.slice(0, 2).join(' · ')}
-                      </span>
+                    {/* Interactive SA Weight Switcher (1g / 3.5g / 5g Bankie) */}
+                    {tiers && tiers.length > 0 && (
+                      <div className="mt-3.5 rounded-2xl border-2 border-[#060A07] bg-[#F2F9F4] p-2">
+                        <span className="block px-1 font-mono text-[9px] font-extrabold uppercase text-[#15803D]">
+                          SELECT WEIGHT TIER:
+                        </span>
+                        <div className="mt-1.5 grid grid-cols-3 gap-1.5">
+                          {tiers.map((tier, tIdx) => {
+                            const selected = activeTierIndex === tIdx;
+                            return (
+                              <button
+                                key={tier.label}
+                                type="button"
+                                onClick={() =>
+                                  setSelectedTierById((prev) => ({
+                                    ...prev,
+                                    [product.id]: tIdx,
+                                  }))
+                                }
+                                className={`rounded-xl border px-2 py-1.5 font-mono text-[11px] font-extrabold transition ${
+                                  selected
+                                    ? 'border-[#060A07] bg-[#060A07] text-[#4ADE80]'
+                                    : 'border-[#060A07]/20 bg-white text-[#060A07] hover:border-[#060A07]'
+                                }`}
+                              >
+                                <span className="block text-[10px]">{tier.label}</span>
+                                <span className="block">{tier.display}</span>
+                              </button>
+                            );
+                          })}
+                        </div>
+                      </div>
+                    )}
+
+                    {/* Tasting Tags */}
+                    <div className="mt-3 flex flex-wrap gap-1.5">
+                      {product.tastingNotes.map((note) => (
+                        <span
+                          key={note}
+                          className="rounded-lg border border-[#060A07]/20 bg-[#F2F9F4] px-2.5 py-0.5 font-mono text-[10px] font-bold text-[#060A07]"
+                        >
+                          {note}
+                        </span>
+                      ))}
                     </div>
                   </div>
                 </div>
 
-                {/* Tariff + Two Pill Buttons */}
-                <div className="p-6 pt-5">
-                  <div className="flex items-baseline justify-between">
-                    <span className="font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/60">
-                      IN-STORE TARIFF
-                    </span>
-                    <span className="font-mono text-lg font-bold text-white">
-                      {product.priceDisplay ?? 'Upon Request'}
-                    </span>
-                  </div>
+                {/* Bottom Actions */}
+                <div className="mt-4 flex items-center gap-2 border-t-2 border-[#060A07]/10 pt-3.5">
+                  <button
+                    type="button"
+                    disabled={outOfStock}
+                    onClick={() => handleQuickStash(product.id)}
+                    className={`flex flex-1 items-center justify-center gap-1.5 rounded-xl border-2 border-[#060A07] py-3 font-brand text-sm font-bold uppercase tracking-wider transition ${
+                      isJustAdded
+                        ? 'bg-[#22C55E] text-[#060A07]'
+                        : 'bg-[#060A07] text-white hover:bg-[#15803D]'
+                    }`}
+                  >
+                    {isJustAdded ? (
+                      <>
+                        <Check className="h-4 w-4" />
+                        In Stash!
+                      </>
+                    ) : (
+                      <>
+                        <Plus className="h-4 w-4 text-[#4ADE80]" />
+                        {inStashQty > 0 ? `Stash (${inStashQty})` : 'Add To Stash'}
+                      </>
+                    )}
+                  </button>
 
-                  <div className="mt-5 flex items-center gap-2.5">
-                    <button
-                      type="button"
-                      disabled={outOfStock}
-                      onClick={() => handleQuickStash(product.id)}
-                      className={
-                        isJustAdded
-                          ? 'btn-lux flex-1 px-4 py-2.5 text-[10px]'
-                          : 'btn-lux-solid flex-1 px-4 py-2.5 text-[10px] disabled:opacity-40'
-                      }
-                    >
-                      {isJustAdded
-                        ? 'Added'
-                        : inStashQty > 0
-                          ? `Reserved (${inStashQty})`
-                          : 'Reserve'}
-                    </button>
+                  <button
+                    type="button"
+                    onClick={() => setInspectedProduct(product)}
+                    title="Inspect Terps & Effects"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#060A07] bg-white text-[#060A07] hover:bg-[#22C55E]"
+                  >
+                    <Microscope className="h-4 w-4 text-[#15803D]" />
+                  </button>
 
-                    <button
-                      type="button"
-                      onClick={() => setInspectedProduct(product)}
-                      className="btn-ghost px-4 py-2.5 text-[10px]"
-                    >
-                      Terpene COA
-                    </button>
-                  </div>
+                  <a
+                    href={buildWhatsAppLink(inquiryMsg, settings.whatsappNumber)}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title="Ask on WhatsApp"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#060A07] bg-[#22C55E] text-[#060A07] hover:bg-[#4ADE80]"
+                  >
+                    <MessageCircle className="h-4 w-4" />
+                  </a>
                 </div>
               </article>
             );

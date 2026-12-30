@@ -1,5 +1,5 @@
 // ============================================================================
-// THE DANKERY DISPENSARY — STORE CONFIG, TERPENE PROFILES & PRODUCT CATALOG
+// THE DANKERY DISPENSARY — SOUTH AFRICAN CLUB MENU, DABS, BUD, EDIBLES & PRE-ROLLS
 // ============================================================================
 
 export interface TradingHoursSlot {
@@ -40,7 +40,7 @@ export interface StoreSettings {
 
 export const STORE_CONFIG: StoreSettings = {
   name: 'THE DANKERY',
-  tagline: 'Private Cannabis Club & Craft Dispensary',
+  tagline: 'Lenasia Private Cannabis Club & Dispensary',
 
   // Editable anytime inside /owner Studio (PIN: 2828)
   whatsappNumber: '27000000000',
@@ -48,12 +48,12 @@ export const STORE_CONFIG: StoreSettings = {
   ownerPin: '2828',
 
   announcementBanner:
-    'PRIVATE BOTANICAL DISPENSARY · 168 HYDRANGEA AVENUE, LENASIA · AUTUMN / WINTER SMALL-BATCH ARCHIVE NOW AVAILABLE IN STORE',
+    'FRESH JHB DROP @ 168 HYDRANGEA AVE · EXOTIC INDOOR BUD, LIVE HASH ROSIN DABS, INFUSED PRE-ROLLS & HEAVY EDIBLES NOW ON SHELF',
   announcementEnabled: true,
-  heroHeadlineLine1: 'Quietly composed.',
-  heroHeadlineAccent: 'Held to a botanical standard.',
+  heroHeadlineLine1: 'COME SAY HIGH.',
+  heroHeadlineAccent: 'LOUD BUD, DABS, EDIBLES & PRE-ROLLS.',
   heroSubheadline:
-    'A discreet private dispensary and consultation room at 168 Hydrangea Avenue, Lenasia. Small-batch indoor flower cured to 58% relative humidity, solventless rosin formulations, and measured guidance.',
+    "Pull up to Lenasia's realest private cannabis club at 168 Hydrangea Avenue. Smell the jars, build a custom Mix & Match Sesh Box, check your edible & dab dosage, or lock in your stash on WhatsApp.",
 
   address: {
     street: '168 Hydrangea Avenue',
@@ -84,7 +84,7 @@ export function buildWhatsAppLink(
   whatsappNumber: string = STORE_CONFIG.whatsappNumber
 ): string {
   const defaultMessage =
-    "Hi The Dankery Dispensary, I'd like to enquire about membership & today's menu...";
+    "Aweh Dankery fam! I'd like to check today's bud, dabs, edibles & pre-roll menu at 168 Hydrangea Ave...";
   const text = encodeURIComponent(customMessage ?? defaultMessage);
   const sanitizedNumber =
     whatsappNumber.replace(/[^0-9]/g, '') || STORE_CONFIG.whatsappNumber;
@@ -93,37 +93,39 @@ export function buildWhatsAppLink(
 
 export type ProductCategory =
   | 'All'
-  | 'Flower'
+  | 'Bud'
   | 'Pre-Rolls'
+  | 'Dabs & Extracts'
   | 'Edibles'
-  | 'Extracts & Vapes'
-  | 'Accessories';
+  | 'Rigs & Gear';
 
 export const MENU_CATEGORIES: ProductCategory[] = [
   'All',
-  'Flower',
+  'Bud',
   'Pre-Rolls',
+  'Dabs & Extracts',
   'Edibles',
-  'Extracts & Vapes',
-  'Accessories',
+  'Rigs & Gear',
 ];
 
 export type StrainType =
   | 'Indica'
   | 'Sativa'
   | 'Hybrid'
-  | 'CBD Wellness'
-  | 'Botanical Gear';
+  | 'Solventless Dab'
+  | 'Heavy Edible'
+  | 'Sesh Gear';
 
 export const STRAIN_TYPES: StrainType[] = [
   'Indica',
   'Sativa',
   'Hybrid',
-  'CBD Wellness',
-  'Botanical Gear',
+  'Solventless Dab',
+  'Heavy Edible',
+  'Sesh Gear',
 ];
 
-export type VibeModeId = 'all' | 'euphoria' | 'focus' | 'social' | 'melt' | 'ritual';
+export type VibeModeId = 'all' | 'zooted' | 'braai' | 'couchlock' | 'wakebake' | 'dabsesh';
 
 export interface TerpeneMetric {
   name: string;
@@ -138,15 +140,23 @@ export interface EffectMetrics {
   bodyCalm: number;
 }
 
+export interface WeightTier {
+  label: string;
+  price: number;
+  display: string;
+}
+
 export interface ProductItem {
   id: string;
   name: string;
   category: Exclude<ProductCategory, 'All'>;
   strainType: StrainType;
+  growTier?: string; // e.g. 'Exotic Indoor', 'Living Soil', 'Tunnel Greendoor', 'Cold-Cure Hash Rosin'
   potencyTag: string;
   formatTag: string;
   priceDisplay?: string;
   numericPrice?: number;
+  weightTiers?: WeightTier[];
   inStock?: boolean;
   tastingNotes: string[];
   description: string;
@@ -160,14 +170,14 @@ export interface ProductItem {
 }
 
 export const PRESET_PRODUCT_IMAGES: { label: string; url: string }[] = [
-  { label: 'Indoor Reserve Glass Jar', url: '/images/product-flower-og.jpg' },
-  { label: 'Craft Hybrid Cure Jar', url: '/images/product-flower-gelato.jpg' },
-  { label: 'Signature Pre-Roll Tin', url: '/images/product-preroll.jpg' },
-  { label: 'Solventless Rosin Cubes', url: '/images/product-edibles.jpg' },
-  { label: 'Botanical Relief Tincture', url: '/images/product-drops.jpg' },
-  { label: 'Ceramic Live Resin Pod', url: '/images/product-vape.jpg' },
-  { label: 'Hand-Blown Borosilicate Piece', url: '/images/product-glass.jpg' },
-  { label: 'Walnut Rolling Valet Tray', url: '/images/product-tray.jpg' },
+  { label: 'Exotic Indoor Bud Jar', url: '/images/product-flower-og.jpg' },
+  { label: 'Hydro / Greendoor Bud Jar', url: '/images/product-flower-gelato.jpg' },
+  { label: 'King-Size Pre-Roll Pack', url: '/images/product-preroll.jpg' },
+  { label: 'Infused Gummies / Edibles', url: '/images/product-edibles.jpg' },
+  { label: 'THC Syrup / Drops', url: '/images/product-drops.jpg' },
+  { label: 'Live Rosin Dab / Vape', url: '/images/product-vape.jpg' },
+  { label: 'Borosilicate Dab Rig / Bong', url: '/images/product-glass.jpg' },
+  { label: 'Club Rolling Tray', url: '/images/product-tray.jpg' },
 ];
 
 export const VIBE_MODES: {
@@ -175,247 +185,308 @@ export const VIBE_MODES: {
   label: string;
   code: string;
   tagline: string;
-  accentHex: string;
-  bpm: string;
 }[] = [
   {
     id: 'all',
-    label: 'Full Dispensary Menu',
-    code: '00 // ALL SELECTIONS',
-    tagline: 'Every indoor cultivar, pre-roll tin, rosin edible, vape & glass piece.',
-    accentHex: '#22C55E',
-    bpm: 'FULL CATALOG',
+    label: 'Full Shelf',
+    code: 'ALL SHELF',
+    tagline: 'Every jar of bud, pre-roll cone, dab puck, edible & glass piece.',
   },
   {
-    id: 'focus',
-    label: 'Daytime Clarity',
-    code: '01 // SATIVA UPLIFT',
-    tagline: 'Crisp citrus & pine terpenes for clean focus and creative momentum.',
-    accentHex: '#FFFFFF',
-    bpm: 'SATIVA FOCUS',
+    id: 'braai',
+    label: 'Braai & Chillas',
+    code: 'SOCIAL SESH',
+    tagline: 'Easy-passing pre-rolls, sweet hybrids & Lekker gummies for the crew.',
   },
   {
-    id: 'social',
-    label: 'Balanced Social',
-    code: '02 // 50/50 HYBRID',
-    tagline: 'Smooth, conversational dessert hybrids & 1:1 solventless edibles.',
-    accentHex: '#22C55E',
-    bpm: 'HYBRID BALANCE',
+    id: 'dabsesh',
+    label: 'Terp & Dab Heads',
+    code: '710 DAB BAR',
+    tagline: 'Cold-cure hash rosin badder, diamonds & sauce, and quartz dab gear.',
   },
   {
-    id: 'melt',
-    label: 'Evening Unwind',
-    code: '03 // INDICA RESERVE',
-    tagline: 'Dense, trichome-rich Indica reserves & botanical drops for deep rest.',
-    accentHex: '#1F6E37',
-    bpm: 'DEEP RELAXATION',
+    id: 'couchlock',
+    label: 'Loadshedding Knockout',
+    code: 'HEAVY INDICA',
+    tagline: 'Sticky gassy Indicas and 50mg+ edibles that glue you to the couch.',
   },
   {
-    id: 'ritual',
-    label: 'Glassware & Ritual',
-    code: '04 // ACCESSORIES',
-    tagline: 'Architectural borosilicate glassware & solid walnut rolling valets.',
-    accentHex: '#FFFFFF',
-    bpm: 'STUDIO GEAR',
+    id: 'wakebake',
+    label: 'Wake & Bake',
+    code: 'SATIVA SPARK',
+    tagline: 'Citrus-loud Durban & haze genetics for daytime energy and focus.',
   },
 ];
 
-// ============================================================================
-// DEFAULT PRODUCT CATALOG FOR THE DANKERY DISPENSARY
-// ============================================================================
 export const MENU_PRODUCTS: ProductItem[] = [
   {
-    id: 'dankery-reserve-og',
-    name: 'Dankery Reserve OG',
-    category: 'Flower',
+    id: 'dankery-zaza-og-bud',
+    name: 'Dankery Reserve Gas OG',
+    category: 'Bud',
     strainType: 'Indica',
-    potencyTag: 'THC 27% · CBD <1%',
-    formatTag: '3.5g Indoor Reserve',
-    priceDisplay: 'R 480',
-    numericPrice: 480,
+    growTier: 'Exotic Indoor AAAA',
+    potencyTag: 'THC 29%',
+    formatTag: '1g / 3.5g / 5g',
+    priceDisplay: 'R180 / g',
+    numericPrice: 180,
+    weightTiers: [
+      { label: '1g', price: 180, display: 'R180' },
+      { label: '3.5g', price: 580, display: 'R580' },
+      { label: '5g Bankie', price: 790, display: 'R790' },
+    ],
     inStock: true,
-    tastingNotes: ['Earthy Pine', 'dank Kush', 'Crushed Citrus'],
+    featuredBadge: 'TOP SHELF INDOOR',
+    batchCode: 'JHB-IND-01',
+    vibeTags: ['all', 'couchlock', 'zooted'],
+    tastingNotes: ['Petrol & Pine', 'Sticky Frost', 'White Ash'],
     description:
-      'Our flagship small-batch indoor cultivar. Slow-cured at 58% RH in UV-protected glass for dense trichome preservation and a tranquil, full-body evening unwind.',
+      'Dense, trichome-drenched Exotic Indoor nugs that stink up the whole room the second you crack the seal. Heavy behind-the-eyes euphoria and proper knockout body calm.',
     image: '/images/product-flower-og.jpg',
-    featuredBadge: 'House Signature',
-    batchCode: 'BATCH #DK-09A · 3.5% TERPS',
-    vibeTags: ['melt'],
-    effects: { relaxation: 94, euphoria: 78, creativity: 44, bodyCalm: 92 },
+    effects: { relaxation: 94, euphoria: 88, creativity: 52, bodyCalm: 96 },
     terpenes: [
-      { name: 'Myrcene', percentage: '1.68%', aroma: 'Deep Forest Kush' },
-      { name: 'Limonene', percentage: '0.96%', aroma: 'Fresh Lemon Zest' },
-      { name: 'Caryophyllene', percentage: '0.86%', aroma: 'Cracked Black Pepper' },
+      { name: 'Myrcene', percentage: '1.28%', aroma: 'Heavy Dank & Kush' },
+      { name: 'Caryophyllene', percentage: '0.84%', aroma: 'Diesel Spice' },
+      { name: 'Limonene', percentage: '0.58%', aroma: 'Sour Lemon Peel' },
     ],
-    pairingNote: 'Ideal for evening decompression, vinyl listening & deep rest.',
+    pairingNote: 'Roll pure in unbleached papers for snow-white ash and full kush flavour.',
   },
   {
-    id: 'emerald-gelato-41',
-    name: 'Emerald Gelato #41',
-    category: 'Flower',
+    id: 'gelato-41-greendoor-bud',
+    name: 'Biscotti × Gelato #41',
+    category: 'Bud',
     strainType: 'Hybrid',
-    potencyTag: 'THC 25% · CBG 1.2%',
-    formatTag: '3.5g Craft Flower',
-    priceDisplay: 'R 450',
-    numericPrice: 450,
+    growTier: 'Hydro Tunnel Craft',
+    potencyTag: 'THC 25%',
+    formatTag: '1g / 3.5g / 5g',
+    priceDisplay: 'R110 / g',
+    numericPrice: 110,
+    weightTiers: [
+      { label: '1g', price: 110, display: 'R110' },
+      { label: '3.5g', price: 350, display: 'R350' },
+      { label: '5g Bankie', price: 460, display: 'R460' },
+    ],
     inStock: true,
-    tastingNotes: ['Sweet Cream', 'Forest Berry', 'Warm Vanilla'],
+    featuredBadge: 'BEST VALUE BUD',
+    batchCode: 'JHB-TUN-04',
+    vibeTags: ['all', 'braai', 'wakebake'],
+    tastingNotes: ['Creamy Berry', 'Cookie Dough', 'Smooth Pull'],
     description:
-      'Balanced 50/50 exotic dessert cultivar prized for dark-emerald calyxes, velvety berry-cream aromatics, and an elevated social calm.',
+      'Sweet creamy dessert terps grown in climate-controlled SA hydro tunnels. Unreal bag appeal and a super-balanced, giggly daytime-to-sunset buzz without breaking the bank.',
     image: '/images/product-flower-gelato.jpg',
-    featuredBadge: 'Top Shelf',
-    batchCode: 'BATCH #DK-14G · 3.2% TERPS',
-    vibeTags: ['social', 'melt'],
-    effects: { relaxation: 78, euphoria: 89, creativity: 75, bodyCalm: 74 },
+    effects: { relaxation: 74, euphoria: 92, creativity: 84, bodyCalm: 68 },
     terpenes: [
-      { name: 'Caryophyllene', percentage: '1.30%', aroma: 'Warm Vanilla Bean' },
-      { name: 'Linalool', percentage: '0.98%', aroma: 'Lavender & Dark Berry' },
-      { name: 'Humulene', percentage: '0.88%', aroma: 'Earthy Hops' },
+      { name: 'Limonene', percentage: '1.05%', aroma: 'Sweet Berry Cream' },
+      { name: 'Linalool', percentage: '0.66%', aroma: 'Sugared Lavender' },
+      { name: 'Caryophyllene', percentage: '0.54%', aroma: 'Baked Biscuit' },
     ],
-    pairingNote: 'Crafted for social evenings, lounge sessions & creative conversation.',
+    pairingNote: 'The ultimate Saturday afternoon braai & FIFA session bud.',
   },
   {
-    id: 'dankery-preroll-tin',
-    name: 'The Dankery Pre-Roll 5-Pack',
-    category: 'Pre-Rolls',
+    id: 'durban-zest-sativa-bud',
+    name: 'Super Durban Zkittlez',
+    category: 'Bud',
     strainType: 'Sativa',
-    potencyTag: 'THC 23% · Whole Flower',
-    formatTag: '5 × 0.7g Ceramic Tip Cones',
-    priceDisplay: 'R 380',
-    numericPrice: 380,
-    inStock: true,
-    tastingNotes: ['Sweet Pine', 'Meyer Lemon', 'White Cedar'],
-    description:
-      'Rolled strictly from whole indoor flower—never trim or shake—finished with cooling ceramic crutches inside a pocket-ready matte black tin.',
-    image: '/images/product-preroll.jpg',
-    featuredBadge: 'Whole Flower',
-    batchCode: 'BATCH #DK-03P · ZERO TRIM',
-    vibeTags: ['focus', 'social'],
-    effects: { relaxation: 48, euphoria: 86, creativity: 92, bodyCalm: 42 },
-    terpenes: [
-      { name: 'Terpinolene', percentage: '1.45%', aroma: 'Crisp Citrus Peel' },
-      { name: 'Pinene', percentage: '0.92%', aroma: 'Fresh Pine Needles' },
-      { name: 'Ocimene', percentage: '0.54%', aroma: 'Clean Herbal Lift' },
+    growTier: 'Living Soil Indoor',
+    potencyTag: 'THC 26%',
+    formatTag: '1g / 3.5g / 5g',
+    priceDisplay: 'R150 / g',
+    numericPrice: 150,
+    weightTiers: [
+      { label: '1g', price: 150, display: 'R150' },
+      { label: '3.5g', price: 480, display: 'R480' },
+      { label: '5g Bankie', price: 650, display: 'R650' },
     ],
-    pairingNote: 'Clean burn and bright daytime clarity ready wherever you go.',
+    inStock: true,
+    featuredBadge: 'SA HERITAGE CROSS',
+    batchCode: 'KZN-LSO-09',
+    vibeTags: ['all', 'wakebake', 'braai'],
+    tastingNotes: ['Sweet Naartjie', 'Tropical Candy', 'Zero Slump'],
+    description:
+      'Classic South African landrace Sativa speed crossed with candy Zkittlez terps in organic living soil. Pure electric uplift, zero couch-lock, loud naartjie nose.',
+    image: '/images/product-flower-og.jpg',
+    effects: { relaxation: 48, euphoria: 95, creativity: 96, bodyCalm: 42 },
+    terpenes: [
+      { name: 'Terpinolene', percentage: '1.34%', aroma: 'Zesty Naartjie & Pine' },
+      { name: 'Ocimene', percentage: '0.72%', aroma: 'Tropical Guava' },
+      { name: 'Pinene', percentage: '0.49%', aroma: 'Crisp Focus' },
+    ],
+    pairingNote: 'Ideal wake-and-bake with an iced coffee before tackling creative work.',
   },
   {
-    id: 'solventless-rosin-cubes',
-    name: 'Solventless Live Rosin Cubes',
-    category: 'Edibles',
+    id: 'kief-rosin-donut-preroll',
+    name: 'Hash Hole "Donut" Pre-Roll',
+    category: 'Pre-Rolls',
     strainType: 'Hybrid',
-    potencyTag: '10mg THC + 10mg CBD / pc',
-    formatTag: '10 Cubes · 200mg Total',
-    priceDisplay: 'R 320',
+    growTier: '1.5g Bud + 0.4g Rosin Core',
+    potencyTag: 'THC 44% Combined',
+    formatTag: '1.9g Glass-Tip Cone',
+    priceDisplay: 'R280',
+    numericPrice: 280,
+    inStock: true,
+    featuredBadge: 'INFUSED CANNON',
+    batchCode: 'PR-HH-12',
+    vibeTags: ['all', 'zooted', 'braai', 'dabsesh'],
+    tastingNotes: ['Melted Hash Ring', 'Whole Indoor Bud', 'Reusable Glass Tip'],
+    description:
+      'Never shake or trim. Whole-bud Exotic Indoor hand-packed around a worm of cold-cure live rosin so it burns with a proper grease ring all the way down to the glass tip.',
+    image: '/images/product-preroll.jpg',
+    effects: { relaxation: 88, euphoria: 97, creativity: 78, bodyCalm: 86 },
+    terpenes: [
+      { name: 'Caryophyllene', percentage: '1.42%', aroma: 'Warm Bubble Hash' },
+      { name: 'Limonene', percentage: '1.12%', aroma: 'Candied Gas' },
+      { name: 'Myrcene', percentage: '0.88%', aroma: 'Deep Kush' },
+    ],
+    pairingNote: 'Built for 2–4 heads in the circle — rotate slowly so the rosin core pools evenly.',
+  },
+  {
+    id: 'everyday-indoor-joints-5pk',
+    name: 'Dankery Indoor Pre-Roll 5-Pack',
+    category: 'Pre-Rolls',
+    strainType: 'Hybrid',
+    growTier: '100% Whole Indoor Flower',
+    potencyTag: 'THC 24%',
+    formatTag: '5 × 0.8g Tin (4g)',
+    priceDisplay: 'R320',
     numericPrice: 320,
     inStock: true,
-    tastingNotes: ['Green Apple', 'Yuzu Citrus', 'Wild Berry'],
+    featuredBadge: 'GRAB & SPARK',
+    batchCode: 'PR-TIN-05',
+    vibeTags: ['all', 'braai', 'wakebake'],
+    tastingNotes: ['Zero Trim', 'Slow Even Burn', 'Pocket Tin'],
     description:
-      'Small-batch vegan pectin confections infused with cold-pressed live rosin and a balanced 1:1 CBD ratio for smooth, predictable 35-minute onset.',
-    image: '/images/product-edibles.jpg',
-    featuredBadge: '1:1 Solventless',
-    batchCode: 'BATCH #ED-22 · COLD PRESSED',
-    vibeTags: ['social', 'melt'],
-    effects: { relaxation: 82, euphoria: 84, creativity: 68, bodyCalm: 85 },
+      'Five ready-to-spark 0.8g joints rolled strictly from whole indoor flower in a smell-proof pocket tin. Toss it in your pocket and pull up to the braai ready.',
+    image: '/images/product-preroll.jpg',
+    effects: { relaxation: 76, euphoria: 88, creativity: 80, bodyCalm: 72 },
     terpenes: [
-      { name: 'Limonene', percentage: '1:1 Rosin', aroma: 'Pressed Yuzu & Lime' },
-      { name: 'Myrcene', percentage: 'Full Spec', aroma: 'Orchard Fruit' },
+      { name: 'Limonene', percentage: '0.94%', aroma: 'Citrus Gas' },
+      { name: 'Myrcene', percentage: '0.68%', aroma: 'Sweet Earth' },
+      { name: 'Pinene', percentage: '0.45%', aroma: 'Fresh Pine' },
     ],
-    pairingNote: 'Half cube for a gentle micro-dose; full cube for deep evening ease.',
+    pairingNote: 'Keep the tin sealed between sessions to keep every cone fresh.',
   },
   {
-    id: 'botanical-cbd-elixir',
-    name: 'Botanical 1500mg CBD Tincture',
-    category: 'Extracts & Vapes',
-    strainType: 'CBD Wellness',
-    potencyTag: '1500mg CBD · Broad Spectrum',
-    formatTag: '30ml Sublingual Dropper',
-    priceDisplay: 'R 650',
+    id: 'cold-cure-live-rosin-badder',
+    name: 'Papaya Punch Live Rosin Badder',
+    category: 'Dabs & Extracts',
+    strainType: 'Solventless Dab',
+    growTier: '73–159u Ice-Water Hash Rosin',
+    potencyTag: 'THC 78% · 8.4% Terps',
+    formatTag: '1g UV Dab Jar',
+    priceDisplay: 'R650',
     numericPrice: 650,
     inStock: true,
-    tastingNotes: ['Chamomile', 'Organic Hemp', 'Mint Leaf'],
+    featuredBadge: '710 SOLVENTLESS DAB',
+    batchCode: 'DAB-ROS-710',
+    vibeTags: ['all', 'dabsesh', 'zooted'],
+    tastingNotes: ['Ripe Papaya', 'Wet Terp Badder', 'Zero Solvents'],
     description:
-      'Clean CO2-extracted broad-spectrum cannabinoid formulation in organic MCT oil for non-intoxicating daily recovery, calm focus, and restorative sleep.',
-    image: '/images/product-drops.jpg',
-    batchCode: 'LAB #CBD-08 · ZERO SOLVENT',
-    vibeTags: ['melt', 'focus'],
-    effects: { relaxation: 90, euphoria: 45, creativity: 62, bodyCalm: 96 },
-    terpenes: [
-      { name: 'Bisabolol', percentage: '1.10%', aroma: 'Soothing Chamomile' },
-      { name: 'Linalool', percentage: '0.75%', aroma: 'Clean Botanical Mint' },
-    ],
-    pairingNote: 'Sublingual Wellness formulation with calibrated glass dropper.',
-  },
-  {
-    id: 'ceramic-live-resin-vape',
-    name: 'Obsidian Ceramic Live Resin 1g',
-    category: 'Extracts & Vapes',
-    strainType: 'Sativa',
-    potencyTag: 'THC 84% · 8.5% Live Terps',
-    formatTag: '1.0g Medical Ceramic Pod',
-    priceDisplay: 'R 690',
-    numericPrice: 690,
-    inStock: true,
-    tastingNotes: ['Fresh Lime', 'Bergamot', 'Sweet Pine'],
-    description:
-      'Fresh-frozen single-source flower extracted at sub-zero temperatures—zero distillate, zero cutting agents—paired with medical-grade ceramic hardware.',
+      'Washed from fresh-frozen indoor flower using only ice, water, heat, and pressure. Whipped cold-cure badder dripping with loud tropical papaya terps for your banger or Puffco.',
     image: '/images/product-vape.jpg',
-    featuredBadge: '8.5% Terpenes',
-    batchCode: 'CRYO #LR-19 · SINGLE SOURCE',
-    vibeTags: ['focus', 'social'],
-    effects: { relaxation: 54, euphoria: 91, creativity: 95, bodyCalm: 48 },
+    effects: { relaxation: 90, euphoria: 98, creativity: 82, bodyCalm: 91 },
     terpenes: [
-      { name: 'Limonene', percentage: '3.80%', aroma: 'Crushed Lime Rind' },
-      { name: 'Pinene', percentage: '2.40%', aroma: 'Crisp Pine Resin' },
-      { name: 'Caryophyllene', percentage: '1.65%', aroma: 'Botanical Spice' },
+      { name: 'Myrcene', percentage: '3.40%', aroma: 'Funky Ripe Papaya' },
+      { name: 'Limonene', percentage: '2.65%', aroma: 'Sour Mango Nectar' },
+      { name: 'Caryophyllene', percentage: '1.45%', aroma: 'Sweet Hashish' },
     ],
-    pairingNote: 'Low-temp draws deliver pure, unburned cultivar aromatics.',
+    pairingNote: 'Drop in at 480°F–510°F (low-temp dab) for unreal tropical flavour and smooth chest feel.',
   },
   {
-    id: 'emerald-borosilicate-piece',
-    name: 'Emerald Borosilicate Vessel',
-    category: 'Accessories',
-    strainType: 'Botanical Gear',
-    potencyTag: '5mm Smoked Emerald Glass',
-    formatTag: 'Studio Collector Piece',
-    priceDisplay: 'R 1,250',
-    numericPrice: 1250,
+    id: 'diamonds-in-terp-sauce-1g',
+    name: 'THCA Diamonds & Live Terp Sauce',
+    category: 'Dabs & Extracts',
+    strainType: 'Solventless Dab',
+    growTier: 'Crystalline THCA + HTFSE',
+    potencyTag: 'THC 88%',
+    formatTag: '1g Glass Puck',
+    priceDisplay: 'R480',
+    numericPrice: 480,
     inStock: true,
-    tastingNotes: ['Smoked Forest Glass', 'Precision Percolator', 'Heavy Base'],
+    featuredBadge: 'HEAVY DAB',
+    batchCode: 'DAB-DIA-88',
+    vibeTags: ['all', 'dabsesh', 'couchlock'],
+    tastingNotes: ['Chunky Crystals', 'Gassy Lemon Sauce', 'Instant Lift-Off'],
     description:
-      'Architectural 5mm borosilicate glass water piece engineered for ultra-cool filtration and sleek minimalist display.',
-    image: '/images/product-glass.jpg',
-    featuredBadge: 'Limited Edition',
-    batchCode: 'STUDIO #GL-01 · 5MM GLASS',
-    vibeTags: ['ritual'],
-    effects: { relaxation: 85, euphoria: 85, creativity: 90, bodyCalm: 80 },
+      'Chunky faceted THCA diamonds swimming in golden high-terpene live resin sauce. Scoop a crystal with sauce on your dab tool or crown a bowl of indoor bud.',
+    image: '/images/product-drops.jpg',
+    effects: { relaxation: 92, euphoria: 99, creativity: 74, bodyCalm: 94 },
     terpenes: [
-      { name: 'Borosilicate', percentage: '5mm Wall', aroma: 'Thermal Shock Proof' },
-      { name: 'Finish', percentage: 'Emerald Tint', aroma: 'Hand-Polished Joint' },
+      { name: 'Limonene', percentage: '3.10%', aroma: 'Electric Lemon Gas' },
+      { name: 'Myrcene', percentage: '2.05%', aroma: 'Skunky Fuel' },
+      { name: 'Linalool', percentage: '0.92%', aroma: 'Floral Finish' },
     ],
-    pairingNote: 'Engineered for effortless cleaning and smooth water diffusion.',
+    pairingNote: 'Keep upright in a cool spot so the terp sauce stays pooled around the diamonds.',
   },
   {
-    id: 'dankery-walnut-tray',
-    name: 'Minimalist Rolling Valet Tray',
-    category: 'Accessories',
-    strainType: 'Botanical Gear',
-    potencyTag: 'Hardwood & Matte Steel',
-    formatTag: 'Magnetic Club Edition',
-    priceDisplay: 'R 890',
+    id: 'lekker-zooted-rosin-gummies',
+    name: 'Dankery 400mg Rosin Cubes (8 × 50mg)',
+    category: 'Edibles',
+    strainType: 'Heavy Edible',
+    growTier: 'Full-Spectrum Hash Rosin Infused',
+    potencyTag: '50mg THC / Cube · 400mg Pack',
+    formatTag: '8 Vegan Fruit Cubes',
+    priceDisplay: 'R260',
+    numericPrice: 260,
+    inStock: true,
+    featuredBadge: 'PROPER STRONG EDIBLE',
+    batchCode: 'EDI-400-ZA',
+    vibeTags: ['all', 'couchlock', 'braai', 'zooted'],
+    tastingNotes: ['Granadilla & Guava', 'No Bitter Distillate', 'Full Body Wave'],
+    description:
+      'Infused with real full-spectrum rosin — zero cheap sprayed distillate taste. Start with half a cube (25mg) if you are cruising, or drop a full 50mg cube for deep movie-night liftoff.',
+    image: '/images/product-edibles.jpg',
+    effects: { relaxation: 96, euphoria: 93, creativity: 68, bodyCalm: 98 },
+    terpenes: [
+      { name: 'Myrcene', percentage: 'Full Spec', aroma: 'Lush Granadilla' },
+      { name: 'Limonene', percentage: 'Full Spec', aroma: 'Pink Guava' },
+    ],
+    pairingNote: 'Wait a full 60–75 minutes before taking a second cube — these slap properly.',
+  },
+  {
+    id: 'nano-thc-lean-syrup-300mg',
+    name: '300mg Fast-Hit Nano THC Syrup',
+    category: 'Edibles',
+    strainType: 'Heavy Edible',
+    growTier: 'Water-Soluble Nano Emulsion',
+    potencyTag: '300mg Bottle (30mg / Cap)',
+    formatTag: '100ml Dosing Bottle',
+    priceDisplay: 'R290',
+    numericPrice: 290,
+    inStock: true,
+    featuredBadge: '15-MIN ONSET',
+    batchCode: 'EDI-SYR-300',
+    vibeTags: ['all', 'braai', 'zooted'],
+    tastingNotes: ['Creme SodaTwist', 'Mix Into Any Drink', '15–20 Min Kick'],
+    description:
+      'Pour a measured capful straight into ice-cold Sprite, Stoney, or sparkling water. Nano-emulsified cannabinoids kick in within 15–20 minutes instead of waiting two hours.',
+    image: '/images/product-drops.jpg',
+    effects: { relaxation: 85, euphoria: 94, creativity: 82, bodyCalm: 86 },
+    terpenes: [
+      { name: 'Limonene', percentage: 'Nano Spec', aroma: 'Classic SA Creme Soda' },
+    ],
+    pairingNote: 'Use the dosing lines on the bottle cap — 1 cap = 30mg.',
+  },
+  {
+    id: 'quartz-banger-recycler-rig',
+    name: 'Emerald Recycler Dab Rig + Quartz Banger',
+    category: 'Rigs & Gear',
+    strainType: 'Sesh Gear',
+    growTier: '5mm Borosilicate Glass + Terp Pearls',
+    potencyTag: '14mm Female Joint',
+    formatTag: 'Full Dab Setup',
+    priceDisplay: 'R890',
     numericPrice: 890,
     inStock: true,
-    tastingNotes: ['Precision Milled', 'Magnetic Lid', 'Dedicated Recesses'],
+    featuredBadge: 'COMPLETE DAB KIT',
+    batchCode: 'GEAR-710-RIG',
+    vibeTags: ['all', 'dabsesh'],
+    tastingNotes: ['Vortex Recycler', '25mm Quartz Bucket', '2 Glow Terp Pearls'],
     description:
-      'CNC-milled hardwood preparation valet with neodymium magnetic closure and dedicated compartments for jars, papers, and cones.',
-    image: '/images/product-tray.jpg',
-    batchCode: 'STUDIO #TR-04 · BESPOKE',
-    vibeTags: ['ritual'],
-    effects: { relaxation: 80, euphoria: 78, creativity: 88, bodyCalm: 75 },
+      'Compact flavour-chaser recycler rig in heavy emerald borosilicate glass — comes complete with a flat-top 25mm quartz banger, carb cap, and two spinning terp pearls.',
+    image: '/images/product-glass.jpg',
+    effects: { relaxation: 85, euphoria: 90, creativity: 85, bodyCalm: 85 },
     terpenes: [
-      { name: 'Craftsmanship', percentage: 'CNC Milled', aroma: 'Satin Oil Finish' },
-      { name: 'Closure', percentage: 'Magnetic', aroma: 'Discreet Storage' },
+      { name: 'Zero Drag', percentage: '5mm Glass', aroma: 'Cool Terp Filtration' },
     ],
-    pairingNote: 'Keeps your session organized, clean, and refined.',
+    pairingNote: 'Swab your quartz banger with a cotton bud after every dab to keep it crystal clear.',
   },
 ];

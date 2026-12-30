@@ -1,10 +1,12 @@
 import { useState, useEffect, useCallback } from 'react';
 import { StoreProvider } from './context/StoreContext';
+import { ProductCategory } from './data/spot28Config';
 import { AgeGateModal } from './components/AgeGateModal';
 import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
-import { VibeSynthesizer } from './components/VibeSynthesizer';
+import { SeshBoxBuilder } from './components/SeshBoxBuilder';
 import { MenuShowcase } from './components/MenuShowcase';
+import { VibeSynthesizer } from './components/VibeSynthesizer';
 import { LoungeExperience } from './components/LoungeExperience';
 import { LocationHoursSection } from './components/LocationHoursSection';
 import { Footer } from './components/Footer';
@@ -32,6 +34,7 @@ function resolveRouteFromLocation(): AppRoute {
 
 export function App() {
   const [route, setRoute] = useState<AppRoute>(resolveRouteFromLocation);
+  const [jumpedCategory, setJumpedCategory] = useState<ProductCategory | null>(null);
 
   const [ageVerified, setAgeVerified] = useState<boolean>(() => {
     try {
@@ -94,7 +97,7 @@ export function App() {
           onOpenOwnerPortal={() => navigateTo('owner')}
         />
       ) : (
-        <div className="min-h-screen bg-obsidian text-ivory">
+        <div className="min-h-screen bg-[#060A07] text-white">
           {!ageVerified && <AgeGateModal onVerify={handleAgeVerify} />}
 
           <Navbar
@@ -103,9 +106,16 @@ export function App() {
           />
 
           <main>
-            <HeroSection onOpenPdfPreview={() => navigateTo('pdf')} />
+            <HeroSection
+              onOpenPdfPreview={() => navigateTo('pdf')}
+              onJumpCategory={(cat) => setJumpedCategory(cat)}
+            />
+            <MenuShowcase
+              onOpenPdfPreview={() => navigateTo('pdf')}
+              externalCategory={jumpedCategory}
+            />
+            <SeshBoxBuilder />
             <VibeSynthesizer />
-            <MenuShowcase onOpenPdfPreview={() => navigateTo('pdf')} />
             <LoungeExperience />
             <LocationHoursSection />
           </main>

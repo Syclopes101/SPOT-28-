@@ -1,116 +1,96 @@
 import React from 'react';
+import { Flame, ShieldCheck, Sparkles } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { DankeryLogoLockup } from './CannabisIcons';
-
-const STANDARDS = [
-  {
-    code: '01 / HUMIDITY DISCIPLINE',
-    title: 'Controlled darkroom curing.',
-    body: 'Every whole-flower harvest entering 168 Hydrangea Avenue is stabilised between 58% and 62% relative humidity in UV-shielded vessels, safeguarding volatile monoterpenes from degradation.',
-  },
-  {
-    code: '02 / SOLVENTLESS PURITY',
-    title: 'Unadulterated botanical extracts.',
-    body: 'Our extracts and confections rely on cold-pressed live rosin and heavy-metal-screened ceramic hardware — formulated without synthetic cutting agents or artificial botanical flavourings.',
-  },
-  {
-    code: '03 / MEASURED CONSULTATION',
-    title: 'Unhurried private guidance.',
-    body: 'Each visit is conducted with quiet discretion. Guests review cultivar lineage, aroma profiles, and cannabinoid ratios one-on-one before committing to a selection.',
-  },
-];
-
-const STATS = [
-  { value: '58–62%', label: 'CURING HUMIDITY STANDARD' },
-  { value: '100%', label: 'SOLVENTLESS ROSIN EDIBLES' },
-  { value: '1 : 1', label: 'PRIVATE CONSULTATION MODEL' },
-  { value: '18+', label: 'VERIFIED ADULT ADMISSION' },
-];
 
 export const LoungeExperience: React.FC = () => {
   const { settings } = useStore();
 
+  const clubHighlights = [
+    {
+      badge: 'EXOTIC INDOOR & HYDRO',
+      title: 'Smell Every Jar Before You Cop',
+      desc: 'No mystery bankies. Pull up to our counter at 168 Hydrangea Avenue, check the trichomes under light, and smell live Exotic Indoor, Living Soil, and Hydro jars.',
+    },
+    {
+      badge: 'REAL 710 DABS & ROSIN',
+      title: 'Cold-Cure Badder, Diamonds & Quartz Rigs',
+      desc: 'Whether you dab solventless hash rosin at low temp or scoop THCA diamonds in live terp sauce, our 710 fridge stays properly stocked and cold.',
+    },
+    {
+      badge: 'HEAVY EDIBLES & DONUTS',
+      title: '400mg Rosin Cubes, Nano Lean & Hash Holes',
+      desc: 'Full-spectrum rosin edibles that actually hit, 15-minute nano syrups for your cold drink, and hand-rolled glass-tip Hash Hole donuts.',
+    },
+  ];
+
   return (
     <section
       id="lounge"
-      className="grid-lines-dark scroll-mt-24 border-b border-[#15803D]/20 bg-white py-24 text-[#060907] md:py-32"
+      className="bg-club-dots-light border-b-2 border-[#060A07] bg-[#F2F9F4] py-16 text-[#060A07] sm:py-24"
     >
-      <div className="shell">
-        {/* Crisp Pure White Section Header */}
-        <div className="flex flex-col justify-between gap-8 border-b border-[#15803D]/20 pb-10 lg:flex-row lg:items-end">
-          <div className="max-w-2xl">
-            <p className="font-mono text-[11px] font-bold uppercase tracking-mega text-[#15803D]">
-              HOUSE STANDARDS
-            </p>
-            <h2 className="mt-4 font-serif text-4xl font-semibold leading-[0.98] tracking-tight text-[#060907] sm:text-5xl">
-              Built like an apothecary.
-              <br />
-              <span className="italic font-medium text-[#15803D]">
-                Hosted with private-club care.
-              </span>
-            </h2>
-          </div>
-
-          <p className="max-w-md text-[15px] leading-relaxed text-[#060907]/75">
-            Positioned at {settings.address.street} in {settings.address.suburb}, The
-            Dankery pairs clinical batch transparency with crisp botanical curation.
-          </p>
-        </div>
-
-        {/* Split Photography + Three Standards */}
-        <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+          {/* Lounge Photo + White Crest */}
           <div className="lg:col-span-6">
-            <div className="rounded-[2px] border border-[#15803D]/25 bg-[#F2F9F4] p-3 shadow-lg">
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px]">
+            <div className="club-sticker-white rounded-3xl p-4">
+              <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border-2 border-[#060A07]">
                 <img
                   src="/images/lounge-interior.jpg"
-                  alt="The Dankery Consultation Room at 168 Hydrangea Avenue"
-                  loading="lazy"
+                  alt="The Dankery Private Club Lenasia"
                   className="h-full w-full object-cover saturate-110"
                 />
-                <div className="absolute left-4 top-4 rounded-[2px] bg-white px-4 py-2.5 shadow-md">
+                <div className="absolute left-4 top-4 rounded-2xl border-2 border-[#060A07] bg-white px-4 py-3 shadow-[4px_4px_0px_#16A34A]">
                   <DankeryLogoLockup theme="light" size="sm" />
                 </div>
-              </div>
-              <div className="mt-3 flex items-center justify-between px-1 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#15803D]">
-                <span>INTERIOR STUDY · {settings.address.suburb}</span>
-                <span>{settings.address.street}</span>
+                <div className="absolute bottom-4 left-4 right-4 rounded-2xl border-2 border-[#060A07] bg-[#060A07]/95 p-4 text-white">
+                  <p className="font-mono text-[10px] font-extrabold uppercase tracking-wider text-[#4ADE80]">
+                    LENASIA&apos;S PRIVATE CANNABIS CLUB
+                  </p>
+                  <p className="mt-0.5 font-brand text-xl font-bold uppercase">
+                    Come Say High @ {settings.address.street}
+                  </p>
+                </div>
               </div>
             </div>
           </div>
 
-          <div className="divide-y divide-[#15803D]/20 lg:col-span-6">
-            {STANDARDS.map((item) => (
-              <div key={item.code} className="py-7 first:pt-0 last:pb-0">
-                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#15803D]">
-                  {item.code}
-                </p>
-                <h3 className="mt-2 font-serif text-2xl font-semibold text-[#060907]">
-                  {item.title}
-                </h3>
-                <p className="mt-2 text-[14px] leading-relaxed text-[#060907]/75">
-                  {item.body}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-
-        {/* Vibrant Botanical Emerald Stat Strip */}
-        <div className="mt-16 grid grid-cols-2 overflow-hidden rounded-[2px] border border-[#15803D] bg-[#125B2B] text-white shadow-xl sm:grid-cols-4">
-          {STATS.map((stat) => (
-            <div
-              key={stat.label}
-              className="border-r border-b border-white/15 p-6 last:border-r-0 sm:border-b-0 sm:p-8"
-            >
-              <span className="block font-serif text-3xl font-semibold text-[#4ADE80] sm:text-4xl">
-                {stat.value}
-              </span>
-              <span className="mt-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/90">
-                {stat.label}
-              </span>
+          {/* Club Perks */}
+          <div className="lg:col-span-6">
+            <div className="inline-flex items-center gap-2 rounded-full border-2 border-[#060A07] bg-[#22C55E] px-4 py-1 font-mono text-xs font-extrabold uppercase text-[#060A07]">
+              <Sparkles className="h-4 w-4" />
+              <span>WHY JOBURG SOUTH PULLS UP TO THE DANKERY</span>
             </div>
-          ))}
+
+            <h2 className="mt-3 font-brand text-4xl font-bold uppercase leading-none text-[#060A07] sm:text-5xl">
+              No Mid. No Attitude. <span className="text-[#15803D]">Just Proper Dank.</span>
+            </h2>
+
+            <div className="mt-6 space-y-4">
+              {clubHighlights.map((item) => (
+                <div
+                  key={item.title}
+                  className="club-sticker-white rounded-2xl p-5"
+                >
+                  <span className="inline-flex items-center gap-1.5 rounded-lg bg-[#060A07] px-2.5 py-1 font-mono text-[10px] font-extrabold uppercase text-[#4ADE80]">
+                    <Flame className="h-3 w-3" />
+                    {item.badge}
+                  </span>
+                  <h3 className="mt-2 font-brand text-2xl font-bold uppercase text-[#060A07]">
+                    {item.title}
+                  </h3>
+                  <p className="mt-1 text-xs font-medium leading-relaxed text-[#060A07]/80 sm:text-sm">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+
+            <div className="mt-5 inline-flex items-center gap-2 font-mono text-xs font-extrabold uppercase text-[#15803D]">
+              <ShieldCheck className="h-4 w-4" />
+              <span>STRICTLY 18+ PRIVATE MEMBERS CLUB · SAFE PARKING OUTSIDE</span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

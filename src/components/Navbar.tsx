@@ -1,14 +1,21 @@
-import React, { useState, useEffect, useMemo } from 'react';
-import { Menu, X, ArrowUpRight } from 'lucide-react';
+import React, { useState, useMemo } from 'react';
+import {
+  Menu,
+  X,
+  MessageCircle,
+  ShoppingBag,
+  Settings,
+  FileText,
+} from 'lucide-react';
 import { buildWhatsAppLink } from '../data/spot28Config';
 import { useStore } from '../context/StoreContext';
 import { DankeryLeafCrest } from './CannabisIcons';
 
 const NAV_LINKS = [
-  { label: 'Consultation', href: '#vibe-dial' },
-  { label: 'Live Menu', href: '#menu' },
-  { label: 'The Sanctuary', href: '#lounge' },
-  { label: 'Location', href: '#location' },
+  { label: 'Bud, Dabs & Edibles', href: '#menu' },
+  { label: 'Build a Sesh Box', href: '#sesh-box' },
+  { label: 'Dab & Edible Lab', href: '#vibe-dial' },
+  { label: '168 Hydrangea', href: '#location' },
 ];
 
 interface NavbarProps {
@@ -21,7 +28,6 @@ export const Navbar: React.FC<NavbarProps> = ({
   onOpenPdfPreview,
 }) => {
   const { settings, stash, setStashOpen } = useStore();
-  const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   const totalStashCount = useMemo(
@@ -44,61 +50,65 @@ export const Navbar: React.FC<NavbarProps> = ({
     }
   }, []);
 
-  useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 16);
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
   return (
     <header className="no-print sticky top-0 z-40 w-full">
-      {/* Vibrant Botanical Emerald Top Bar */}
+      {/* Live Scrolling Streetwear Ticker */}
       {settings.announcementEnabled && settings.announcementBanner.trim() && (
-        <div className="border-b border-[#22C55E]/35 bg-[#125B2B] py-2">
-          <div className="shell flex items-center justify-between gap-4 font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white">
-            <span className="truncate">{settings.announcementBanner}</span>
-            <span className="hidden shrink-0 items-center gap-2 rounded-full bg-white px-3 py-0.5 text-[9px] font-bold text-[#060907] md:inline-flex">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#16A34A] animate-pulse-soft" />
-              {storeLiveStatus ? 'OPEN NOW · LENASIA' : '168 HYDRANGEA AVE'}
-            </span>
+        <div className="overflow-hidden border-b-2 border-[#060A07] bg-[#22C55E] py-2 font-mono text-[11px] font-extrabold uppercase tracking-[0.16em] text-[#060A07]">
+          <div className="animate-dank-marquee flex w-max items-center gap-10 whitespace-nowrap">
+            {[0, 1, 2, 3].map((idx) => (
+              <span key={idx} className="inline-flex items-center gap-3">
+                <DankeryLeafCrest className="h-4 w-5 text-[#060A07]" />
+                <span>{settings.announcementBanner}</span>
+                <span className="rounded-full bg-[#060A07] px-2.5 py-0.5 text-[9px] text-[#4ADE80]">
+                  LENASIA · JHB
+                </span>
+              </span>
+            ))}
           </div>
         </div>
       )}
 
-      {/* Crisp Pure White Header Bar Matching Official Logo Canvas */}
-      <div
-        className={`border-b border-[#15803D]/20 transition-all duration-300 ease-editorial ${
-          scrolled ? 'bg-white/95 shadow-lg backdrop-blur-md' : 'bg-white'
-        }`}
-      >
-        <div className="shell flex h-20 items-center justify-between">
+      {/* Crisp White Header Bar Matching Official Logo */}
+      <div className="border-b-2 border-[#060A07] bg-white">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
           {/* Official Brand Lockup */}
           <a
             href="#top"
-            className="group flex items-center gap-3.5"
+            className="group flex items-center gap-3"
             aria-label="The Dankery Dispensary Home"
           >
-            <DankeryLeafCrest className="h-8 w-9 text-[#15803D] transition-transform duration-300 group-hover:scale-105" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#060A07] bg-[#F2F9F4] shadow-[3px_3px_0px_#16A34A] transition-transform group-hover:-rotate-3">
+              <DankeryLeafCrest className="h-7 w-8 text-[#15803D]" />
+            </div>
             <div className="flex flex-col">
-              <span className="font-brand text-2xl font-bold uppercase leading-none tracking-[0.06em] text-[#060907]">
-                THE DANKERY
-              </span>
-              <span className="mt-0.5 font-serif text-[10px] font-semibold uppercase tracking-[0.34em] text-[#15803D]">
+              <div className="flex items-center gap-2">
+                <span className="font-brand text-2xl font-bold uppercase leading-none tracking-[0.04em] text-[#060A07]">
+                  THE DANKERY
+                </span>
+                <span
+                  className={`inline-flex items-center gap-1 rounded-full border border-[#060A07] px-2 py-0.5 font-mono text-[9px] font-extrabold uppercase ${
+                    storeLiveStatus
+                      ? 'bg-[#22C55E] text-[#060A07]'
+                      : 'bg-neutral-200 text-[#060A07]'
+                  }`}
+                >
+                  {storeLiveStatus ? 'OPEN' : 'JHB'}
+                </span>
+              </div>
+              <span className="mt-0.5 font-serif text-[10px] font-bold uppercase tracking-[0.3em] text-[#15803D]">
                 DISPENSARY
               </span>
             </div>
           </a>
 
-          {/* Primary Links */}
-          <nav
-            className="hidden items-center gap-8 lg:flex"
-            aria-label="Primary Navigation"
-          >
+          {/* Desktop Navigation */}
+          <nav className="hidden items-center gap-1.5 lg:flex" aria-label="Primary">
             {NAV_LINKS.map((link) => (
               <a
                 key={link.href}
                 href={link.href}
-                className="underline-reveal font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#060907]/85 transition-colors hover:text-[#15803D]"
+                className="rounded-xl px-3.5 py-2 font-sans text-xs font-extrabold uppercase tracking-wider text-[#060A07] transition hover:bg-[#22C55E]"
               >
                 {link.label}
               </a>
@@ -106,28 +116,33 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="underline-reveal font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#15803D]"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#060A07] bg-[#F2F9F4] px-3 py-1.5 font-mono text-[11px] font-bold uppercase text-[#060A07] hover:bg-[#060A07] hover:text-white"
             >
-              Print Menu
-            </button>
-            <button
-              type="button"
-              onClick={onOpenOwnerPortal}
-              className="underline-reveal font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#060907]/70 hover:text-[#15803D]"
-            >
-              Studio
+              <FileText className="h-3.5 w-3.5 text-[#15803D]" />
+              Wall Menu
             </button>
           </nav>
 
-          {/* Right Pill Controls */}
-          <div className="hidden items-center gap-3 md:flex">
+          {/* Right Buttons */}
+          <div className="hidden items-center gap-2.5 md:flex">
+            <button
+              type="button"
+              onClick={onOpenOwnerPortal}
+              className="inline-flex items-center gap-1 rounded-xl border-2 border-[#060A07]/20 px-3 py-2 font-mono text-[11px] font-bold uppercase text-[#060A07]/75 hover:border-[#060A07] hover:text-[#060A07]"
+              title="Owner Studio (PIN: 2828)"
+            >
+              <Settings className="h-3.5 w-3.5 text-[#15803D]" />
+              Owner
+            </button>
+
             <button
               type="button"
               onClick={() => setStashOpen(true)}
-              className="inline-flex items-center gap-2 rounded-full border border-[#060907]/20 bg-[#F2F9F4] px-5 py-2.5 font-mono text-[11px] font-semibold uppercase tracking-[0.18em] text-[#060907] transition-colors hover:border-[#15803D] hover:bg-[#15803D] hover:text-white"
+              className="club-btn-black inline-flex items-center gap-2 rounded-xl px-4 py-2 font-mono text-xs font-extrabold uppercase"
             >
-              <span>Reservation</span>
-              <span className="rounded-full bg-[#22C55E] px-2 py-0.5 text-[10px] font-bold text-[#060907]">
+              <ShoppingBag className="h-4 w-4 text-[#4ADE80]" />
+              <span>Stash</span>
+              <span className="rounded-full bg-[#22C55E] px-2 py-0.5 text-[11px] font-extrabold text-[#060A07]">
                 {totalStashCount}
               </span>
             </button>
@@ -136,81 +151,78 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={buildWhatsAppLink(undefined, settings.whatsappNumber)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-[#15803D] px-6 py-2.5 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white shadow-md transition-all hover:bg-[#22C55E] hover:text-[#060907]"
+              className="inline-flex items-center gap-2 rounded-xl border-2 border-[#060A07] bg-[#22C55E] px-4 py-2 font-brand text-sm font-bold uppercase tracking-wider text-[#060A07] shadow-[4px_4px_0px_#060A07] transition hover:-translate-y-0.5 hover:bg-[#4ADE80]"
             >
-              <span>Concierge</span>
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <MessageCircle className="h-4 w-4" />
+              WhatsApp
             </a>
           </div>
 
           {/* Mobile Controls */}
-          <div className="flex items-center gap-2.5 md:hidden">
+          <div className="flex items-center gap-2 md:hidden">
             <button
               type="button"
               onClick={() => setStashOpen(true)}
-              className="rounded-full border border-[#15803D]/30 bg-[#F2F9F4] px-4 py-2 font-mono text-[11px] font-bold text-[#060907]"
-              aria-label="Open Reservation Drawer"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#060A07] bg-[#22C55E] px-3 py-2 font-mono text-xs font-extrabold text-[#060A07]"
             >
-              Bag ({totalStashCount})
+              <ShoppingBag className="h-4 w-4" />
+              <span>{totalStashCount}</span>
             </button>
-
             <button
               type="button"
-              onClick={() => setMobileOpen((prev) => !prev)}
-              className="flex h-10 w-10 items-center justify-center rounded-full border border-[#060907]/20 text-[#060907]"
-              aria-expanded={mobileOpen}
+              onClick={() => setMobileOpen((p) => !p)}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#060A07] bg-white text-[#060A07]"
               aria-label="Toggle Menu"
             >
-              {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+              {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
             </button>
           </div>
         </div>
 
         {/* Mobile Drawer */}
         {mobileOpen && (
-          <div className="border-t border-[#060907]/10 bg-white px-6 py-8 text-[#060907] md:hidden animate-fade-in">
-            <nav className="flex flex-col space-y-4">
+          <div className="border-t-2 border-[#060A07] bg-white p-4 text-[#060A07] md:hidden">
+            <div className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="border-b border-[#060907]/10 pb-3 font-serif text-2xl font-semibold text-[#060907] hover:text-[#15803D]"
+                  className="rounded-xl border-2 border-[#060A07] bg-[#F2F9F4] px-3.5 py-3 text-xs font-extrabold uppercase"
                 >
                   {link.label}
                 </a>
               ))}
-              <div className="flex items-center justify-between pt-2 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#15803D]">
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenPdfPreview();
-                  }}
-                >
-                  Print Menu
-                </button>
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenOwnerPortal();
-                  }}
-                >
-                  Owner Studio
-                </button>
-              </div>
-            </nav>
-
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenPdfPreview();
+                }}
+                className="rounded-xl border-2 border-[#060A07] bg-white px-3.5 py-3 text-left text-xs font-extrabold uppercase text-[#15803D]"
+              >
+                Print Wall Menu
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  onOpenOwnerPortal();
+                }}
+                className="rounded-xl border-2 border-[#060A07] bg-white px-3.5 py-3 text-left text-xs font-extrabold uppercase"
+              >
+                Owner Studio
+              </button>
+            </div>
             <a
               href={buildWhatsAppLink(undefined, settings.whatsappNumber)}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#15803D] py-3.5 font-mono text-xs font-bold uppercase tracking-[0.2em] text-white"
+              className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border-2 border-[#060A07] bg-[#22C55E] py-3.5 font-brand text-base font-bold uppercase tracking-wider text-[#060A07]"
             >
-              WhatsApp Concierge
-              <ArrowUpRight className="h-3.5 w-3.5" />
+              <MessageCircle className="h-4 w-4" />
+              Hit Us On WhatsApp
             </a>
           </div>
         )}
