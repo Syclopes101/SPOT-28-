@@ -5,9 +5,9 @@ interface IconProps {
 }
 
 /**
- * Minimalist 5-Blade Split-Vein Botanical Crest for THE DANKERY
+ * Crisp 5-Blade Split-Vein Botanical Crest for THE DANKERY DISPENSARY
  */
-export const DankeryLeafCrest: React.FC<IconProps> = ({ className = 'h-6 w-7' }) => (
+export const DankeryLeafCrest: React.FC<IconProps> = ({ className = 'h-7 w-8' }) => (
   <svg
     viewBox="0 0 120 92"
     fill="none"
@@ -53,7 +53,9 @@ interface DankeryLockupProps {
 }
 
 /**
- * Refined Typographic Monogram + Botanical Crest Lockup
+ * Vibrant High-Contrast THE DANKERY DISPENSARY Lockup
+ * - Dark theme: Vivid Emerald Leaf (#22C55E), Pure White THE DANKERY, Bright Mint (#4ADE80) DISPENSARY
+ * - Light theme: Rich Botanical Emerald Leaf (#15803D), Jet Black THE DANKERY, Botanical Emerald DISPENSARY
  */
 export const DankeryLogoLockup: React.FC<DankeryLockupProps> = ({
   theme = 'dark',
@@ -61,25 +63,25 @@ export const DankeryLogoLockup: React.FC<DankeryLockupProps> = ({
   className = '',
 }) => {
   const isDark = theme === 'dark';
-  const crestColor = 'text-copper';
-  const titleColor = isDark ? 'text-ivory' : 'text-obsidian';
-  const subColor = isDark ? 'text-ivory/55' : 'text-obsidian/60';
+  const crestColor = isDark ? 'text-[#22C55E]' : 'text-[#15803D]';
+  const titleColor = isDark ? 'text-white' : 'text-[#060907]';
+  const subColor = isDark ? 'text-[#4ADE80]' : 'text-[#15803D]';
 
   const sizeStyles = {
     sm: {
-      leaf: 'h-6 w-7',
-      title: 'text-xl tracking-[0.14em] mt-2',
-      sub: 'text-[9px] tracking-[0.42em] mt-1',
+      leaf: 'h-7 w-8',
+      title: 'text-2xl tracking-[0.06em] mt-1.5',
+      sub: 'text-[10px] tracking-[0.34em] mt-1',
     },
     md: {
-      leaf: 'h-8 w-10',
-      title: 'text-3xl tracking-[0.12em] mt-2.5',
-      sub: 'text-[10px] tracking-[0.42em] mt-1.5',
+      leaf: 'h-10 w-12',
+      title: 'text-3xl tracking-[0.06em] mt-2',
+      sub: 'text-[11px] tracking-[0.36em] mt-1',
     },
     lg: {
-      leaf: 'h-10 w-12',
-      title: 'text-4xl tracking-[0.12em] mt-3',
-      sub: 'text-[11px] tracking-[0.42em] mt-2',
+      leaf: 'h-14 w-16',
+      title: 'text-4xl sm:text-5xl tracking-[0.06em] mt-2.5',
+      sub: 'text-xs tracking-[0.38em] mt-1.5',
     },
   }[size];
 
@@ -87,12 +89,12 @@ export const DankeryLogoLockup: React.FC<DankeryLockupProps> = ({
     <div className={`inline-flex flex-col items-center select-none ${className}`}>
       <DankeryLeafCrest className={`${sizeStyles.leaf} ${crestColor}`} />
       <span
-        className={`font-serif font-medium uppercase leading-none ${sizeStyles.title} ${titleColor}`}
+        className={`font-brand font-bold uppercase leading-none ${sizeStyles.title} ${titleColor}`}
       >
         THE DANKERY
       </span>
       <span
-        className={`font-mono uppercase leading-none ${sizeStyles.sub} ${subColor}`}
+        className={`font-serif font-semibold uppercase leading-none ${sizeStyles.sub} ${subColor}`}
       >
         DISPENSARY
       </span>

@@ -11,38 +11,45 @@ export default {
       },
       colors: {
         obsidian: {
-          DEFAULT: '#0B0D0C',
-          100: '#121614',
-          200: '#0E1210',
+          DEFAULT: '#060907',
+          100: '#0C140F',
+          200: '#09100B',
         },
         apothecary: {
-          DEFAULT: '#143625',
-          light: '#1E4D35',
-          dark: '#0E2819',
+          DEFAULT: '#125B2B',
+          light: '#16803C',
+          dark: '#0A3318',
         },
+        // Remapped accent token to Vivid Botanical Emerald so zero muddy copper remains
         copper: {
-          DEFAULT: '#C86D3B',
-          light: '#DB8A57',
-          dark: '#A9552A',
+          DEFAULT: '#22C55E',
+          light: '#4ADE80',
+          dark: '#15803D',
+        },
+        emerald: {
+          DEFAULT: '#22C55E',
+          bright: '#4ADE80',
+          deep: '#15803D',
         },
         ivory: {
-          DEFAULT: '#F5F3EE',
-          soft: '#EDEAE2',
+          DEFAULT: '#FFFFFF',
+          soft: '#F2F9F4',
           pure: '#FFFFFF',
         },
         hairline: {
-          light: 'rgba(245, 243, 238, 0.14)',
-          dark: 'rgba(11, 13, 12, 0.12)',
+          light: 'rgba(74, 222, 128, 0.22)',
+          dark: 'rgba(21, 128, 61, 0.2)',
         },
       },
       fontFamily: {
+        brand: ['"Oswald"', 'system-ui', 'sans-serif'],
         serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         display: ['"Cormorant Garamond"', 'Georgia', 'serif'],
         sans: ['"Plus Jakarta Sans"', 'system-ui', 'sans-serif'],
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       letterSpacing: {
-        mega: '0.42em',
+        mega: '0.38em',
       },
       borderRadius: {
         minimal: '2px',
@@ -60,8 +67,8 @@ export default {
           '100%': { opacity: '1' },
         },
         'pulse-soft': {
-          '0%, 100%': { opacity: '0.45' },
-          '50%': { opacity: '1' },
+          '0%, 100%': { opacity: '0.55', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.15)' },
         },
         'scale-in': {
           '0%': { opacity: '0', transform: 'scale(0.985)' },
@@ -69,10 +76,10 @@ export default {
         },
       },
       animation: {
-        'fade-up': 'fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'fade-in': 'fade-in 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'pulse-soft': 'pulse-soft 3.2s ease-in-out infinite',
-        'scale-in': 'scale-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-up': 'fade-up 0.65s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'fade-in': 'fade-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'pulse-soft': 'pulse-soft 2.6s ease-in-out infinite',
+        'scale-in': 'scale-in 0.5s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
   },

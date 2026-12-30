@@ -1,5 +1,6 @@
 import React from 'react';
 import { useStore } from '../context/StoreContext';
+import { DankeryLogoLockup } from './CannabisIcons';
 
 const STANDARDS = [
   {
@@ -32,61 +33,62 @@ export const LoungeExperience: React.FC = () => {
   return (
     <section
       id="lounge"
-      className="grid-lines-dark scroll-mt-24 border-b border-hairline-dark bg-ivory py-24 text-obsidian md:py-32"
+      className="grid-lines-dark scroll-mt-24 border-b border-[#15803D]/20 bg-white py-24 text-[#060907] md:py-32"
     >
       <div className="shell">
-        {/* Section Header on Ivory */}
-        <div className="flex flex-col justify-between gap-8 border-b border-hairline-dark pb-10 lg:flex-row lg:items-end">
+        {/* Crisp Pure White Section Header */}
+        <div className="flex flex-col justify-between gap-8 border-b border-[#15803D]/20 pb-10 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <p className="font-mono text-[11px] uppercase tracking-mega text-copper-dark">
+            <p className="font-mono text-[11px] font-bold uppercase tracking-mega text-[#15803D]">
               HOUSE STANDARDS
             </p>
-            <h2 className="mt-4 font-serif text-4xl font-medium leading-[0.98] tracking-tight text-obsidian sm:text-5xl">
+            <h2 className="mt-4 font-serif text-4xl font-semibold leading-[0.98] tracking-tight text-[#060907] sm:text-5xl">
               Built like an apothecary.
               <br />
-              <span className="italic font-normal text-obsidian/80">
-                Hosted with quiet discretion.
+              <span className="italic font-medium text-[#15803D]">
+                Hosted with private-club care.
               </span>
             </h2>
           </div>
 
-          <p className="max-w-md text-[15px] leading-relaxed text-obsidian/65">
+          <p className="max-w-md text-[15px] leading-relaxed text-[#060907]/75">
             Positioned at {settings.address.street} in {settings.address.suburb}, The
-            Dankery pairs clinical batch transparency with the calm architectural
-            restraint of a private study.
+            Dankery pairs clinical batch transparency with crisp botanical curation.
           </p>
         </div>
 
         {/* Split Photography + Three Standards */}
         <div className="mt-14 grid grid-cols-1 items-start gap-12 lg:grid-cols-12 lg:gap-16">
           <div className="lg:col-span-6">
-            <div className="hairline-dark rounded-[2px] bg-ivory-soft p-3">
+            <div className="rounded-[2px] border border-[#15803D]/25 bg-[#F2F9F4] p-3 shadow-lg">
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-[2px]">
                 <img
                   src="/images/lounge-interior.jpg"
                   alt="The Dankery Consultation Room at 168 Hydrangea Avenue"
                   loading="lazy"
-                  className="h-full w-full object-cover"
+                  className="h-full w-full object-cover saturate-110"
                 />
-                <div className="pointer-events-none absolute inset-4 border border-ivory/35" />
+                <div className="absolute left-4 top-4 rounded-[2px] bg-white px-4 py-2.5 shadow-md">
+                  <DankeryLogoLockup theme="light" size="sm" />
+                </div>
               </div>
-              <div className="mt-3 flex items-center justify-between px-1 font-mono text-[10px] uppercase tracking-[0.24em] text-obsidian/55">
+              <div className="mt-3 flex items-center justify-between px-1 font-mono text-[10px] font-bold uppercase tracking-[0.22em] text-[#15803D]">
                 <span>INTERIOR STUDY · {settings.address.suburb}</span>
                 <span>{settings.address.street}</span>
               </div>
             </div>
           </div>
 
-          <div className="divide-y divide-hairline-dark lg:col-span-6">
+          <div className="divide-y divide-[#15803D]/20 lg:col-span-6">
             {STANDARDS.map((item) => (
               <div key={item.code} className="py-7 first:pt-0 last:pb-0">
-                <p className="font-mono text-[10px] uppercase tracking-[0.3em] text-copper-dark">
+                <p className="font-mono text-[11px] font-bold uppercase tracking-[0.28em] text-[#15803D]">
                   {item.code}
                 </p>
-                <h3 className="mt-2.5 font-serif text-2xl font-medium text-obsidian">
+                <h3 className="mt-2 font-serif text-2xl font-semibold text-[#060907]">
                   {item.title}
                 </h3>
-                <p className="mt-2.5 text-[14px] leading-relaxed text-obsidian/65">
+                <p className="mt-2 text-[14px] leading-relaxed text-[#060907]/75">
                   {item.body}
                 </p>
               </div>
@@ -94,17 +96,17 @@ export const LoungeExperience: React.FC = () => {
           </div>
         </div>
 
-        {/* Clean Four-Column Stat Grid */}
-        <div className="mt-16 grid grid-cols-2 border-t border-l border-hairline-dark sm:grid-cols-4">
+        {/* Vibrant Botanical Emerald Stat Strip */}
+        <div className="mt-16 grid grid-cols-2 overflow-hidden rounded-[2px] border border-[#15803D] bg-[#125B2B] text-white shadow-xl sm:grid-cols-4">
           {STATS.map((stat) => (
             <div
               key={stat.label}
-              className="border-r border-b border-hairline-dark bg-ivory-soft/60 p-6 sm:p-8"
+              className="border-r border-b border-white/15 p-6 last:border-r-0 sm:border-b-0 sm:p-8"
             >
-              <span className="block font-serif text-3xl font-medium text-obsidian sm:text-4xl">
+              <span className="block font-serif text-3xl font-semibold text-[#4ADE80] sm:text-4xl">
                 {stat.value}
               </span>
-              <span className="mt-2 block font-mono text-[10px] uppercase tracking-[0.24em] text-obsidian/55">
+              <span className="mt-2 block font-mono text-[10px] font-semibold uppercase tracking-[0.22em] text-white/90">
                 {stat.label}
               </span>
             </div>

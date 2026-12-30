@@ -12,41 +12,45 @@ export const AgeGateModal: React.FC<AgeGateModalProps> = ({ onVerify }) => {
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-obsidian/90 p-6 backdrop-blur-xl animate-fade-in"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[#060907]/90 p-6 backdrop-blur-xl animate-fade-in"
       role="dialog"
       aria-modal="true"
       aria-labelledby="age-gate-title"
     >
-      <div className="hairline relative w-full max-w-lg rounded-[2px] bg-obsidian-100/90 p-3 animate-scale-in">
-        <div className="hairline rounded-[2px] px-8 py-12 text-center sm:px-12 sm:py-14">
-          <DankeryLogoLockup theme="dark" size="md" />
+      {/* Lush Botanical Emerald Ambient Glow */}
+      <div className="pointer-events-none absolute left-1/2 top-1/2 h-[420px] w-[420px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#22C55E]/25 blur-[130px]" />
 
-          <div className="mx-auto mt-8 h-px w-16 bg-hairline-light" />
+      <div className="relative w-full max-w-lg rounded-[2px] border border-[#22C55E]/40 bg-[#0C140F] p-3 shadow-[0_30px_90px_rgba(0,0,0,0.85)] animate-scale-in">
+        <div className="rounded-[2px] border border-white/15 bg-gradient-to-b from-[#102116] to-[#080E0A] px-8 py-11 text-center sm:px-12 sm:py-13">
+          {/* Crisp Pure White Official Logo Medallion */}
+          <div className="mx-auto inline-flex rounded-[2px] bg-white px-8 py-5 shadow-[0_12px_36px_rgba(0,0,0,0.45)]">
+            <DankeryLogoLockup theme="light" size="md" />
+          </div>
 
-          <p className="eyebrow mt-7">ADULT VERIFICATION</p>
+          <p className="eyebrow mt-7">18+ PRIVATE DISPENSARY · LENASIA</p>
 
           {!exited ? (
             <>
               <h2
                 id="age-gate-title"
-                className="display mt-4 text-3xl sm:text-4xl"
+                className="display mt-3 text-3xl text-white sm:text-4xl"
               >
-                Restricted to adults aged eighteen and older.
+                Confirm legal age to enter.
               </h2>
 
-              <p className="mx-auto mt-4 max-w-sm text-[14px] leading-relaxed text-ivory/55">
-                Please confirm you meet the legal age requirement in South Africa to
-                access The Dankery&apos;s botanical archive and private consultation
-                menu.
+              <p className="mx-auto mt-3.5 max-w-sm text-[14px] leading-relaxed text-white/80">
+                Access to <strong className="text-white">The Dankery Dispensary</strong>{' '}
+                is reserved for adults aged 18 years and older. Explore live indoor
+                cultivars, solventless rosin, and private pickup reservations.
               </p>
 
-              <div className="mt-9 flex flex-col items-center justify-center gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
                 <button
                   type="button"
                   onClick={onVerify}
                   className="btn-lux-solid w-full sm:w-auto"
                 >
-                  Confirm Age · Enter
+                  I Am 18+ · Enter Dispensary
                 </button>
 
                 <button
@@ -54,34 +58,34 @@ export const AgeGateModal: React.FC<AgeGateModalProps> = ({ onVerify }) => {
                   onClick={() => setExited(true)}
                   className="btn-ghost w-full sm:w-auto"
                 >
-                  Decline
+                  Exit
                 </button>
               </div>
 
-              <p className="mt-9 font-mono text-[10px] uppercase tracking-[0.26em] text-ivory/40">
-                {STORE_CONFIG.address.street} · {STORE_CONFIG.address.suburb} · ID REQUIRED ON ARRIVAL
+              <p className="mt-8 font-mono text-[10px] font-medium uppercase tracking-[0.24em] text-[#4ADE80]/85">
+                {STORE_CONFIG.address.street} · {STORE_CONFIG.address.suburb} · VALID ID REQUIRED
               </p>
             </>
           ) : (
             <div className="mt-6">
-              <p className="font-serif text-2xl text-ivory">
-                Access is limited to adults 18+.
+              <p className="font-serif text-2xl text-white">
+                Adults 18+ Only
               </p>
-              <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-ivory/55">
-                We cannot grant access to our digital archive at this time. Valid
-                identification is strictly verified in store.
+              <p className="mx-auto mt-3 max-w-xs text-[14px] leading-relaxed text-white/75">
+                Entry is restricted to adults aged 18 years and older in accordance
+                with South African regulations.
               </p>
               <div className="mt-8 flex items-center justify-center gap-4">
                 <a href="https://www.google.co.za" className="btn-lux">
-                  Exit Archive
+                  Leave Site
                   <ArrowUpRight className="h-3.5 w-3.5" />
                 </a>
                 <button
                   type="button"
                   onClick={() => setExited(false)}
-                  className="underline-reveal font-mono text-[11px] uppercase tracking-[0.22em] text-ivory/65 hover:text-copper"
+                  className="underline-reveal font-mono text-[11px] uppercase tracking-[0.22em] text-[#4ADE80]"
                 >
-                  Return
+                  Go Back
                 </button>
               </div>
             </div>

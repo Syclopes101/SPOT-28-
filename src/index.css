@@ -4,42 +4,42 @@
 
 @layer base {
   html {
-    background-color: #0B0D0C;
-    color: #F5F3EE;
+    background-color: #060907;
+    color: #FFFFFF;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #0B0D0C;
-    color: #F5F3EE;
+    background-color: #060907;
+    color: #FFFFFF;
     font-size: 15px;
     line-height: 1.65;
   }
 
   ::selection {
-    background-color: rgba(200, 109, 59, 0.28);
-    color: #F5F3EE;
+    background-color: #22C55E;
+    color: #060907;
   }
 
   :focus-visible {
-    outline: 1px solid rgba(200, 109, 59, 0.7);
+    outline: 1px solid #22C55E;
     outline-offset: 3px;
   }
 
   ::-webkit-scrollbar {
-    width: 6px;
-    height: 6px;
+    width: 7px;
+    height: 7px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B0D0C;
+    background: #060907;
   }
   ::-webkit-scrollbar-thumb {
-    background: rgba(245, 243, 238, 0.18);
+    background: #15803D;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #C86D3B;
+    background: #22C55E;
   }
 }
 
@@ -57,41 +57,41 @@
   }
 
   .eyebrow {
-    @apply font-mono text-[11px] uppercase tracking-mega text-copper/85;
+    @apply font-mono text-[11px] font-semibold uppercase tracking-mega text-[#4ADE80];
   }
 
   .display {
-    @apply font-serif font-medium leading-[0.98] tracking-tight text-ivory;
+    @apply font-serif font-semibold leading-[0.98] tracking-tight text-white;
   }
 
   .btn-lux {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-copper/55 bg-transparent px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-copper transition-colors duration-500 ease-editorial hover:border-copper hover:bg-copper hover:text-obsidian;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#22C55E] bg-[#22C55E]/10 px-6 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#4ADE80] transition-all duration-300 ease-editorial hover:bg-[#22C55E] hover:text-[#060907] hover:shadow-[0_0_28px_rgba(34,197,94,0.45)];
   }
 
   .btn-lux-solid {
-    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-copper bg-copper px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-obsidian transition-colors duration-500 ease-editorial hover:border-copper-light hover:bg-copper-light;
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-[#22C55E] bg-[#22C55E] px-6 py-3 font-mono text-[11px] font-bold uppercase tracking-[0.2em] text-[#060907] shadow-[0_0_24px_rgba(34,197,94,0.35)] transition-all duration-300 ease-editorial hover:border-[#4ADE80] hover:bg-[#4ADE80] hover:shadow-[0_0_32px_rgba(74,222,128,0.55)];
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hairline-light bg-transparent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/80 transition-colors duration-500 ease-editorial hover:border-copper/55 hover:text-copper;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-white/25 bg-white/[0.04] px-5 py-2.5 font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-white transition-all duration-300 ease-editorial hover:border-[#22C55E] hover:bg-[#22C55E]/15 hover:text-[#4ADE80];
   }
 
   .input-lux {
-    @apply rounded-[2px] border border-hairline-light bg-obsidian/40 px-4 py-2.5 font-sans text-sm text-ivory placeholder-ivory/35 transition-colors duration-500 ease-editorial focus:border-copper/60 focus:outline-none;
+    @apply rounded-[2px] border border-white/25 bg-obsidian-100 px-4 py-2.5 font-sans text-sm text-white placeholder-white/45 transition-colors duration-300 ease-editorial focus:border-[#22C55E] focus:outline-none;
   }
 
   .grid-lines {
     background-size: 64px 64px;
     background-image:
-      linear-gradient(to right, rgba(245, 243, 238, 0.045) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(245, 243, 238, 0.045) 1px, transparent 1px);
+      linear-gradient(to right, rgba(34, 197, 94, 0.075) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
   }
 
   .grid-lines-dark {
     background-size: 64px 64px;
     background-image:
-      linear-gradient(to right, rgba(11, 13, 12, 0.055) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(11, 13, 12, 0.055) 1px, transparent 1px);
+      linear-gradient(to right, rgba(21, 128, 61, 0.08) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(6, 9, 7, 0.05) 1px, transparent 1px);
   }
 
   .underline-reveal {
@@ -103,16 +103,16 @@
     left: 0;
     bottom: -3px;
     width: 0%;
-    height: 1px;
-    background-color: #C86D3B;
-    transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+    height: 1.5px;
+    background-color: #22C55E;
+    transition: width 350ms cubic-bezier(0.22, 1, 0.36, 1);
   }
   .underline-reveal:hover::after {
     width: 100%;
   }
 }
 
-/* Minimal Apothecary Range Input */
+/* Luminous Emerald Range Slider */
 input[type='range'].lux-range {
   -webkit-appearance: none;
   appearance: none;
@@ -121,24 +121,26 @@ input[type='range'].lux-range {
 }
 
 input[type='range'].lux-range::-webkit-slider-runnable-track {
-  height: 1px;
-  background: rgba(245, 243, 238, 0.22);
+  height: 3px;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, #15803D 0%, #22C55E 60%, #4ADE80 100%);
 }
 
 input[type='range'].lux-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 13px;
-  width: 13px;
+  height: 18px;
+  width: 18px;
   border-radius: 9999px;
-  background: #C86D3B;
-  border: 2px solid #0B0D0C;
-  margin-top: -6px;
-  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  background: #FFFFFF;
+  border: 3px solid #22C55E;
+  margin-top: -7.5px;
+  box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 input[type='range'].lux-range::-webkit-slider-thumb:hover {
-  background: #DB8A57;
+  transform: scale(1.18);
 }
 
 .no-scrollbar::-webkit-scrollbar {

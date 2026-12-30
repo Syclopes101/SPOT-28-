@@ -81,7 +81,7 @@ export const StrainLabModal: React.FC = () => {
               <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-copper">
                 DISPENSARY NOTE
               </p>
-              <p className="mt-2.5 text-[13px] leading-relaxed text-ivory/55">
+              <p className="mt-2.5 text-[13px] leading-relaxed text-white/80">
                 {inspectedProduct.pairingNote ??
                   'Store sealed away from direct light at ambient room temperature to preserve volatile aromatics.'}
               </p>
@@ -105,13 +105,13 @@ export const StrainLabModal: React.FC = () => {
                 <span>{inspectedProduct.formatTag}</span>
               </div>
 
-              <p className="mt-4 text-[14px] leading-relaxed text-ivory/55">
+              <p className="mt-4 text-[14px] leading-relaxed text-white/80">
                 {inspectedProduct.description}
               </p>
 
               {/* Effect Indices */}
               <div className="mt-6">
-                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-ivory/45">
+                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/75">
                   PHYSIOLOGICAL INDEX
                 </p>
                 <div className="mt-3.5 space-y-3">
@@ -124,7 +124,7 @@ export const StrainLabModal: React.FC = () => {
                     <div key={bar.label}>
                       <div className="flex justify-between font-mono text-[11px]">
                         <span className="text-ivory/75">{bar.label}</span>
-                        <span className="text-ivory/45">{bar.val}%</span>
+                        <span className="text-white/75">{bar.val}%</span>
                       </div>
                       <div className="mt-1.5 h-px w-full bg-hairline-light">
                         <div
@@ -139,7 +139,7 @@ export const StrainLabModal: React.FC = () => {
 
               {/* Dominant Terpenes */}
               <div className="mt-7">
-                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-ivory/45">
+                <p className="font-mono text-[10px] uppercase tracking-[0.28em] text-white/75">
                   DOMINANT TERPENE FRACTION
                 </p>
                 <div className="mt-3 divide-y divide-hairline-light border-y border-hairline-light">
@@ -150,7 +150,7 @@ export const StrainLabModal: React.FC = () => {
                     >
                       <div>
                         <span className="font-medium text-ivory">{t.name}</span>
-                        <span className="ml-2.5 text-ivory/45">{t.aroma}</span>
+                        <span className="ml-2.5 text-white/75">{t.aroma}</span>
                       </div>
                       <span className="font-mono text-copper">{t.percentage}</span>
                     </div>
@@ -162,7 +162,7 @@ export const StrainLabModal: React.FC = () => {
             {/* Footer Actions */}
             <div className="mt-8 flex flex-col gap-3 border-t border-hairline-light pt-6 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-ivory/40">
+                <span className="block font-mono text-[10px] uppercase tracking-[0.22em] text-white/70">
                   TARIFF
                 </span>
                 <span className="font-mono text-lg text-ivory">

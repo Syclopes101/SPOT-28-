@@ -115,7 +115,7 @@ export const StashDrawer: React.FC = () => {
               <p className="mt-5 font-serif text-2xl text-ivory">
                 No formulations reserved.
               </p>
-              <p className="mt-2 text-[13px] leading-relaxed text-ivory/50">
+              <p className="mt-2 text-[13px] leading-relaxed text-white/80">
                 Select whole flower, solventless extracts, or vessels from the
                 archive to prepare a consolidated WhatsApp collection request.
               </p>
@@ -142,7 +142,7 @@ export const StashDrawer: React.FC = () => {
                   <p className="truncate font-serif text-lg text-ivory">
                     {product.name}
                   </p>
-                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-white/80">
                     {product.formatTag}
                     {product.priceDisplay ? ` · ${product.priceDisplay}` : ''}
                   </p>
@@ -173,7 +173,7 @@ export const StashDrawer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => updateStashQty(product.id, 0)}
-                  className="p-2 text-ivory/40 transition-colors duration-500 hover:text-copper"
+                  className="p-2 text-white/70 transition-colors duration-500 hover:text-copper"
                   aria-label="Remove item"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -188,7 +188,7 @@ export const StashDrawer: React.FC = () => {
           <div className="mt-6 border-t border-hairline-light pt-6">
             {estimatedSubtotal > 0 && (
               <div className="mb-4 flex items-baseline justify-between">
-                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/45">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-white/75">
                   ESTIMATED TARIFF
                 </span>
                 <span className="font-mono text-lg text-ivory">
@@ -197,7 +197,7 @@ export const StashDrawer: React.FC = () => {
               </div>
             )}
 
-            <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/40">
+            <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-white/70">
               IN-STORE COLLECTION · {settings.address.street}, {settings.address.suburb}
             </p>
 
@@ -217,7 +217,7 @@ export const StashDrawer: React.FC = () => {
             <button
               type="button"
               onClick={clearStash}
-              className="mt-4 w-full py-1.5 text-center font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/45 transition-colors duration-500 hover:text-copper"
+              className="mt-4 w-full py-1.5 text-center font-mono text-[10px] uppercase tracking-[0.24em] text-white/75 transition-colors duration-500 hover:text-copper"
             >
               Clear Ledger
             </button>

@@ -225,10 +225,10 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
   // PIN Gate Screen for Owner Studio
   if (!unlocked) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center bg-[#0B0D0C] px-4 text-[#F5F3EE]">
-        <div className="w-full max-w-md rounded-2xl border border-[#C86D3B]/35 bg-[#121614] p-8 shadow-2xl">
+      <div className="flex min-h-screen flex-col items-center justify-center bg-[#060907] px-4 text-[#F5F3EE]">
+        <div className="w-full max-w-md rounded-2xl border border-[#22C55E]/35 bg-[#0C140F] p-8 shadow-2xl">
           <div className="flex items-center justify-between">
-            <span className="inline-flex items-center gap-2 rounded-full border border-[#C86D3B]/30 bg-[#143625]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#C86D3B]">
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#22C55E]/30 bg-[#143625]/40 px-3 py-1 text-[11px] font-semibold uppercase tracking-widest text-[#22C55E]">
               <Lock className="h-3 w-3" />
               Owner Studio
             </span>
@@ -252,7 +252,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
 
           <form onSubmit={handlePinSubmit} className="mt-6 space-y-4">
             <div>
-              <label className="block text-xs font-semibold uppercase tracking-wider text-[#C86D3B]">
+              <label className="block text-xs font-semibold uppercase tracking-wider text-[#22C55E]">
                 Studio Access PIN
               </label>
               <input
@@ -260,7 +260,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                 value={pinInput}
                 onChange={(e) => setPinInput(e.target.value)}
                 placeholder="Enter PIN (default: 2828)"
-                className="mt-2 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-3 text-sm text-[#F5F3EE] placeholder-[rgba(245,243,238,0.55)]/50 focus:border-[#C86D3B] focus:outline-none"
+                className="mt-2 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-3 text-sm text-[#F5F3EE] placeholder-[rgba(245,243,238,0.55)]/50 focus:border-[#22C55E] focus:outline-none"
                 autoFocus
               />
               {pinError && <p className="mt-2 text-xs text-rose-400">{pinError}</p>}
@@ -269,7 +269,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
             <div className="flex gap-3">
               <button
                 type="submit"
-                className="flex-1 rounded-lg bg-[#C86D3B] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0B0D0C] transition hover:bg-[#DB8A57]"
+                className="flex-1 rounded-lg bg-[#22C55E] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#060907] transition hover:bg-[#4ADE80]"
               >
                 Unlock Studio
               </button>
@@ -283,7 +283,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     // Ignore
                   }
                 }}
-                className="rounded-lg border border-white/15 bg-white/[0.03] px-4 py-3 text-xs font-medium text-[rgba(245,243,238,0.55)] transition hover:border-[#C86D3B]/40 hover:text-[#F5F3EE]"
+                className="rounded-lg border border-white/15 bg-white/[0.03] px-4 py-3 text-xs font-medium text-[rgba(245,243,238,0.55)] transition hover:border-[#22C55E]/40 hover:text-[#F5F3EE]"
               >
                 Quick Demo Unlock
               </button>
@@ -295,9 +295,9 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
   }
 
   return (
-    <div className="min-h-screen bg-[#0B0D0C] text-[#F5F3EE]">
+    <div className="min-h-screen bg-[#060907] text-[#F5F3EE]">
       {/* Sticky Studio Topbar */}
-      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#0B0D0C]/95 backdrop-blur-md">
+      <header className="sticky top-0 z-40 border-b border-white/10 bg-[#060907]/95 backdrop-blur-md">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-4 py-4 sm:px-6 lg:px-8">
           <div className="flex items-center gap-3">
             <div
@@ -311,7 +311,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                 <h1 className="font-display text-xl font-bold tracking-wider text-white">
                   THE DANKERY · OWNER STUDIO
                 </h1>
-                <span className="rounded-full border border-[#C86D3B]/40 bg-[#0E2819] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#DB8A57]">
+                <span className="rounded-full border border-[#22C55E]/40 bg-[#0E2819] px-2.5 py-0.5 text-[10px] font-semibold uppercase tracking-widest text-[#4ADE80]">
                   Live Sync Active
                 </span>
               </div>
@@ -325,7 +325,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="inline-flex items-center gap-2 rounded-lg border border-[#C86D3B]/50 bg-[#143625]/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#C86D3B] transition hover:bg-[#C86D3B] hover:text-[#0B0D0C]"
+              className="inline-flex items-center gap-2 rounded-lg border border-[#22C55E]/50 bg-[#143625]/40 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#22C55E] transition hover:bg-[#22C55E] hover:text-[#060907]"
             >
               <FileText className="h-4 w-4" />
               PDF Menu Preview
@@ -334,7 +334,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
             <button
               type="button"
               onClick={onBackToStore}
-              className="inline-flex items-center gap-2 rounded-lg bg-[#C86D3B] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B0D0C] transition hover:bg-[#DB8A57]"
+              className="inline-flex items-center gap-2 rounded-lg bg-[#22C55E] px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#060907] transition hover:bg-[#4ADE80]"
             >
               <Eye className="h-4 w-4" />
               View Live Storefront
@@ -360,7 +360,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                   onClick={() => setActiveTab(tab.id as typeof activeTab)}
                   className={`inline-flex shrink-0 items-center gap-2 rounded-lg px-4 py-2 text-xs font-semibold uppercase tracking-wider transition ${
                     active
-                      ? 'bg-[#C86D3B] text-[#0B0D0C]'
+                      ? 'bg-[#22C55E] text-[#060907]'
                       : 'text-[rgba(245,243,238,0.55)] hover:bg-white/5 hover:text-[#F5F3EE]'
                   }`}
                 >
@@ -375,8 +375,8 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
 
       {/* Toast Feedback */}
       {toast && (
-        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl border border-[#C86D3B] bg-[#121614] px-4 py-3 text-xs font-semibold text-[#F5F3EE] shadow-2xl">
-          <Check className="h-4 w-4 text-[#C86D3B]" />
+        <div className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-xl border border-[#22C55E] bg-[#0C140F] px-4 py-3 text-xs font-semibold text-[#F5F3EE] shadow-2xl">
+          <Check className="h-4 w-4 text-[#22C55E]" />
           <span>{toast}</span>
         </div>
       )}
@@ -385,7 +385,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
         {/* TAB 1: MERCHANDISE & MENU MANAGER */}
         {activeTab === 'merchandise' && (
           <div>
-            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#121614] p-6 sm:flex-row sm:items-center">
+            <div className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#0C140F] p-6 sm:flex-row sm:items-center">
               <div>
                 <h2 className="font-display text-2xl font-semibold text-[#F5F3EE] sm:text-3xl">
                   Merchandise &amp; Shelf Catalog ({products.length} items)
@@ -399,7 +399,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
               <button
                 type="button"
                 onClick={openNewProductModal}
-                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#C86D3B] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#0B0D0C] transition hover:bg-[#DB8A57]"
+                className="inline-flex shrink-0 items-center justify-center gap-2 rounded-lg bg-[#22C55E] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#060907] transition hover:bg-[#4ADE80]"
               >
                 <Plus className="h-4 w-4" />
                 Add New Merchandise
@@ -415,8 +415,8 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                   onClick={() => setFilterCat(cat)}
                   className={`shrink-0 rounded-full px-4 py-2 text-xs font-semibold uppercase tracking-wider transition ${
                     filterCat === cat
-                      ? 'bg-[#143625] border border-[#C86D3B] text-[#F5F3EE]'
-                      : 'border border-white/10 bg-[#121614] text-[rgba(245,243,238,0.55)] hover:text-[#F5F3EE]'
+                      ? 'bg-[#143625] border border-[#22C55E] text-[#F5F3EE]'
+                      : 'border border-white/10 bg-[#0C140F] text-[rgba(245,243,238,0.55)] hover:text-[#F5F3EE]'
                   }`}
                 >
                   {cat}
@@ -431,7 +431,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                 return (
                   <div
                     key={item.id}
-                    className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#121614] p-4 sm:flex-row sm:items-center"
+                    className="flex flex-col justify-between gap-4 rounded-2xl border border-white/10 bg-[#0C140F] p-4 sm:flex-row sm:items-center"
                   >
                     <div className="flex items-start gap-4">
                       <img
@@ -441,14 +441,14 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       />
                       <div>
                         <div className="flex flex-wrap items-center gap-2">
-                          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#C86D3B]">
+                          <span className="text-[10px] font-semibold uppercase tracking-widest text-[#22C55E]">
                             {item.category}
                           </span>
                           <span className="rounded bg-white/5 px-2 py-0.5 text-[10px] text-[rgba(245,243,238,0.55)]">
                             {item.strainType}
                           </span>
                           {item.priceDisplay && (
-                            <span className="rounded bg-[#0B0D0C] px-2 py-0.5 text-xs font-semibold text-[#C86D3B]">
+                            <span className="rounded bg-[#060907] px-2 py-0.5 text-xs font-semibold text-[#22C55E]">
                               {item.priceDisplay}
                             </span>
                           )}
@@ -491,7 +491,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           type="button"
                           onClick={() => moveProduct(item.id, 'up')}
                           title="Move Up"
-                          className="rounded-lg border border-white/10 bg-[#0B0D0C] p-2 text-[rgba(245,243,238,0.55)] hover:border-[#C86D3B]/50 hover:text-[#F5F3EE]"
+                          className="rounded-lg border border-white/10 bg-[#060907] p-2 text-[rgba(245,243,238,0.55)] hover:border-[#22C55E]/50 hover:text-[#F5F3EE]"
                         >
                           <ArrowUp className="h-3.5 w-3.5" />
                         </button>
@@ -499,7 +499,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           type="button"
                           onClick={() => moveProduct(item.id, 'down')}
                           title="Move Down"
-                          className="rounded-lg border border-white/10 bg-[#0B0D0C] p-2 text-[rgba(245,243,238,0.55)] hover:border-[#C86D3B]/50 hover:text-[#F5F3EE]"
+                          className="rounded-lg border border-white/10 bg-[#060907] p-2 text-[rgba(245,243,238,0.55)] hover:border-[#22C55E]/50 hover:text-[#F5F3EE]"
                         >
                           <ArrowDown className="h-3.5 w-3.5" />
                         </button>
@@ -509,7 +509,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                         <button
                           type="button"
                           onClick={() => openEditProductModal(item)}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#C86D3B]/40 bg-[#143625]/35 px-3 py-2 text-xs font-semibold text-[#C86D3B] hover:bg-[#C86D3B] hover:text-[#0B0D0C]"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#22C55E]/40 bg-[#143625]/35 px-3 py-2 text-xs font-semibold text-[#22C55E] hover:bg-[#22C55E] hover:text-[#060907]"
                         >
                           <Edit3 className="h-3.5 w-3.5" />
                           Edit
@@ -538,8 +538,8 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
         {activeTab === 'site' && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
             {/* WhatsApp & Contact Settings */}
-            <div className="rounded-2xl border border-white/10 bg-[#121614] p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C86D3B]">
+            <div className="rounded-2xl border border-white/10 bg-[#0C140F] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#22C55E]">
                 <MessageCircle className="h-4 w-4" />
                 Direct Contact &amp; Socials
               </div>
@@ -563,7 +563,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     onChange={(e) =>
                       updateSettings({ whatsappNumber: e.target.value.trim() })
                     }
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                   />
                 </div>
 
@@ -575,7 +575,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     type="text"
                     value={settings.phoneDisplay}
                     onChange={(e) => updateSettings({ phoneDisplay: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                   />
                 </div>
 
@@ -592,7 +592,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           socials: { ...settings.socials, instagram: e.target.value },
                         })
                       }
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -607,7 +607,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           socials: { ...settings.socials, tiktok: e.target.value },
                         })
                       }
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -620,15 +620,15 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     type="text"
                     value={settings.ownerPin}
                     onChange={(e) => updateSettings({ ownerPin: e.target.value })}
-                    className="mt-1.5 w-48 rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                    className="mt-1.5 w-48 rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                   />
                 </div>
               </div>
             </div>
 
             {/* Announcement Bar & Hero Messaging */}
-            <div className="rounded-2xl border border-white/10 bg-[#121614] p-6 sm:p-8">
-              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#C86D3B]">
+            <div className="rounded-2xl border border-white/10 bg-[#0C140F] p-6 sm:p-8">
+              <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-[#22C55E]">
                 <Sparkles className="h-4 w-4" />
                 Storefront Copy &amp; Drop Banner
               </div>
@@ -637,7 +637,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
               </h2>
 
               <div className="mt-6 space-y-4">
-                <div className="flex items-center justify-between rounded-xl border border-[#143625] bg-[#0B0D0C] p-4">
+                <div className="flex items-center justify-between rounded-xl border border-[#143625] bg-[#060907] p-4">
                   <div>
                     <p className="text-sm font-semibold text-[#F5F3EE]">
                       Show Top Announcement Banner
@@ -653,7 +653,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     onChange={(e) =>
                       updateSettings({ announcementEnabled: e.target.checked })
                     }
-                    className="h-5 w-5 accent-[#C86D3B]"
+                    className="h-5 w-5 accent-[#22C55E]"
                   />
                 </div>
 
@@ -667,7 +667,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     onChange={(e) =>
                       updateSettings({ announcementBanner: e.target.value })
                     }
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                   />
                 </div>
 
@@ -682,7 +682,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       onChange={(e) =>
                         updateSettings({ heroHeadlineLine1: e.target.value })
                       }
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                     />
                   </div>
                   <div>
@@ -695,7 +695,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       onChange={(e) =>
                         updateSettings({ heroHeadlineAccent: e.target.value })
                       }
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#C86D3B] focus:border-[#C86D3B] focus:outline-none"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#22C55E] focus:border-[#22C55E] focus:outline-none"
                     />
                   </div>
                 </div>
@@ -708,7 +708,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     rows={3}
                     value={settings.heroSubheadline}
                     onChange={(e) => updateSettings({ heroSubheadline: e.target.value })}
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#C86D3B] focus:outline-none"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE] focus:border-[#22C55E] focus:outline-none"
                   />
                 </div>
               </div>
@@ -719,7 +719,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
         {/* TAB 3: HOURS & LOCATION */}
         {activeTab === 'hours' && (
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-2">
-            <div className="rounded-2xl border border-white/10 bg-[#121614] p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/10 bg-[#0C140F] p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">
                 Trading Hours
               </h2>
@@ -731,7 +731,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                 {settings.tradingHours.map((slot, idx) => (
                   <div
                     key={idx}
-                    className="grid grid-cols-1 gap-3 rounded-xl border border-white/10 bg-[#0B0D0C] p-4 sm:grid-cols-2"
+                    className="grid grid-cols-1 gap-3 rounded-xl border border-white/10 bg-[#060907] p-4 sm:grid-cols-2"
                   >
                     <div>
                       <label className="block text-[10px] font-semibold uppercase tracking-wider text-[rgba(245,243,238,0.55)]">
@@ -745,7 +745,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           next[idx] = { ...next[idx], days: e.target.value };
                           updateSettings({ tradingHours: next });
                         }}
-                        className="mt-1 w-full rounded-md border border-white/10 bg-[#121614] px-3 py-2 text-sm text-[#F5F3EE]"
+                        className="mt-1 w-full rounded-md border border-white/10 bg-[#0C140F] px-3 py-2 text-sm text-[#F5F3EE]"
                       />
                     </div>
                     <div>
@@ -760,7 +760,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           next[idx] = { ...next[idx], hours: e.target.value };
                           updateSettings({ tradingHours: next });
                         }}
-                        className="mt-1 w-full rounded-md border border-white/10 bg-[#121614] px-3 py-2 text-sm text-[#C86D3B]"
+                        className="mt-1 w-full rounded-md border border-white/10 bg-[#0C140F] px-3 py-2 text-sm text-[#22C55E]"
                       />
                     </div>
                   </div>
@@ -768,7 +768,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-[#121614] p-6 sm:p-8">
+            <div className="rounded-2xl border border-white/10 bg-[#0C140F] p-6 sm:p-8">
               <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">
                 Dispensary Address
               </h2>
@@ -793,7 +793,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                         },
                       })
                     }
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE]"
                   />
                 </div>
                 <div className="grid grid-cols-2 gap-4">
@@ -813,7 +813,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           },
                         })
                       }
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE]"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE]"
                     />
                   </div>
                   <div>
@@ -832,7 +832,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                           },
                         })
                       }
-                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-4 py-2.5 text-sm text-[#F5F3EE]"
+                      className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-4 py-2.5 text-sm text-[#F5F3EE]"
                     />
                   </div>
                 </div>
@@ -843,7 +843,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
 
         {/* TAB 4: BACKUP, EXPORT & RESET */}
         {activeTab === 'backup' && (
-          <div className="rounded-2xl border border-white/10 bg-[#121614] p-6 sm:p-8">
+          <div className="rounded-2xl border border-white/10 bg-[#0C140F] p-6 sm:p-8">
             <h2 className="font-display text-2xl font-semibold text-[#F5F3EE]">
               Catalog Backup, Import &amp; Factory Reset
             </h2>
@@ -856,7 +856,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
               <button
                 type="button"
                 onClick={onOpenPdfPreview}
-                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0B0D0C] transition hover:bg-[#C86D3B]"
+                className="inline-flex items-center gap-2 rounded-lg bg-white px-5 py-3 text-xs font-extrabold uppercase tracking-wider text-[#060907] transition hover:bg-[#22C55E]"
               >
                 <FileText className="h-4 w-4 text-[#143625]" />
                 Open Printable PDF Menu
@@ -865,7 +865,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
               <button
                 type="button"
                 onClick={handleExportJson}
-                className="inline-flex items-center gap-2 rounded-lg border border-[#C86D3B]/50 bg-[#121614] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#DB8A57] transition hover:bg-[#C86D3B] hover:text-[#0B0D0C]"
+                className="inline-flex items-center gap-2 rounded-lg border border-[#22C55E]/50 bg-[#0C140F] px-5 py-3 text-xs font-semibold uppercase tracking-wider text-[#4ADE80] transition hover:bg-[#22C55E] hover:text-[#060907]"
               >
                 <Download className="h-4 w-4" />
                 Export Catalog Backup (.json)
@@ -874,9 +874,9 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
               <button
                 type="button"
                 onClick={() => jsonImportRef.current?.click()}
-                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#0E2819]/50 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#C86D3B]"
+                className="inline-flex items-center gap-2 rounded-lg border border-white/20 bg-[#0E2819]/50 px-5 py-3 text-xs font-semibold uppercase tracking-wider text-white transition hover:border-[#22C55E]"
               >
-                <Upload className="h-4 w-4 text-[#C86D3B]" />
+                <Upload className="h-4 w-4 text-[#22C55E]" />
                 Import Backup (.json)
               </button>
               <input
@@ -906,7 +906,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
       {/* ADD / EDIT PRODUCT MODAL */}
       {editorOpen && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/80 p-4 backdrop-blur-sm">
-          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#C86D3B]/40 bg-[#121614] p-6 shadow-2xl sm:p-8">
+          <div className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl border border-[#22C55E]/40 bg-[#0C140F] p-6 shadow-2xl sm:p-8">
             <div className="flex items-center justify-between border-b border-white/10 pb-4">
               <h3 className="font-display text-2xl font-semibold text-[#F5F3EE]">
                 {editingId ? 'Edit Merchandise Item' : 'Add New Merchandise Item'}
@@ -923,7 +923,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
             <form onSubmit={handleSaveProduct} className="mt-6 space-y-4">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#C86D3B]">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#22C55E]">
                     Product / Strain Name *
                   </label>
                   <input
@@ -934,12 +934,12 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       setFormState((p) => ({ ...p, name: e.target.value }))
                     }
                     placeholder="e.g. Lenasia Gold Reserve"
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
                   />
                 </div>
 
                 <div>
-                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#C86D3B]">
+                  <label className="block text-xs font-semibold uppercase tracking-wider text-[#22C55E]">
                     Price / Tier Tag (Optional)
                   </label>
                   <input
@@ -949,7 +949,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       setFormState((p) => ({ ...p, priceDisplay: e.target.value }))
                     }
                     placeholder="e.g. R 480 or Ask In-Store"
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
                   />
                 </div>
               </div>
@@ -967,7 +967,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                         category: e.target.value as Exclude<ProductCategory, 'All'>,
                       }))
                     }
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3 py-2.5 text-sm text-[#F5F3EE]"
                   >
                     {MENU_CATEGORIES.filter((c) => c !== 'All').map((c) => (
                       <option key={c} value={c}>
@@ -989,7 +989,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                         strainType: e.target.value as StrainType,
                       }))
                     }
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3 py-2.5 text-sm text-[#F5F3EE]"
                   >
                     {STRAIN_TYPES.map((s) => (
                       <option key={s} value={s}>
@@ -1010,7 +1010,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       setFormState((p) => ({ ...p, featuredBadge: e.target.value }))
                     }
                     placeholder="e.g. Top Shelf"
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3 py-2.5 text-sm text-[#F5F3EE]"
                   />
                 </div>
               </div>
@@ -1027,7 +1027,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       setFormState((p) => ({ ...p, potencyTag: e.target.value }))
                     }
                     placeholder="e.g. THC 26% · CBD <1%"
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
                   />
                 </div>
 
@@ -1042,7 +1042,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                       setFormState((p) => ({ ...p, formatTag: e.target.value }))
                     }
                     placeholder="e.g. 3.5g Indoor Cure"
-                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
+                    className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
                   />
                 </div>
               </div>
@@ -1056,7 +1056,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                   value={notesRaw}
                   onChange={(e) => setNotesRaw(e.target.value)}
                   placeholder="Earthy Pine, Warm Kush, Crushed Citrus"
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
+                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
                 />
               </div>
 
@@ -1072,20 +1072,20 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     setFormState((p) => ({ ...p, description: e.target.value }))
                   }
                   placeholder="Describe lineage, aroma, and experience..."
-                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#0B0D0C] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
+                  className="mt-1.5 w-full rounded-lg border border-white/15 bg-[#060907] px-3.5 py-2.5 text-sm text-[#F5F3EE]"
                 />
               </div>
 
               {/* Image Selector + Custom Upload */}
-              <div className="rounded-xl border border-white/10 bg-[#0B0D0C] p-4">
+              <div className="rounded-xl border border-white/10 bg-[#060907] p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <label className="text-xs font-semibold uppercase tracking-wider text-[#C86D3B]">
+                  <label className="text-xs font-semibold uppercase tracking-wider text-[#22C55E]">
                     Product Photography
                   </label>
                   <button
                     type="button"
                     onClick={() => fileUploadRef.current?.click()}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-[#C86D3B]/40 bg-[#143625]/40 px-3 py-1.5 text-xs font-semibold text-[#C86D3B] hover:bg-[#C86D3B] hover:text-[#0B0D0C]"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-[#22C55E]/40 bg-[#143625]/40 px-3 py-1.5 text-xs font-semibold text-[#22C55E] hover:bg-[#22C55E] hover:text-[#060907]"
                   >
                     <ImageIcon className="h-3.5 w-3.5" />
                     Upload Photo From Device
@@ -1116,7 +1116,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                         setFormState((p) => ({ ...p, image: e.target.value }));
                       }
                     }}
-                    className="flex-1 rounded-lg border border-white/15 bg-[#121614] px-3 py-2 text-xs text-[#F5F3EE]"
+                    className="flex-1 rounded-lg border border-white/15 bg-[#0C140F] px-3 py-2 text-xs text-[#F5F3EE]"
                   >
                     <option value="">— Or choose a The Dankery studio preset —</option>
                     {PRESET_PRODUCT_IMAGES.map((preset) => (
@@ -1136,7 +1136,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                     onChange={(e) =>
                       setFormState((p) => ({ ...p, inStock: e.target.checked }))
                     }
-                    className="h-4 w-4 accent-[#C86D3B]"
+                    className="h-4 w-4 accent-[#22C55E]"
                   />
                   Currently In Stock at 255 Rose Avenue
                 </label>
@@ -1151,7 +1151,7 @@ export const OwnerStudioPage: React.FC<OwnerStudioPageProps> = ({
                   </button>
                   <button
                     type="submit"
-                    className="rounded-lg bg-[#C86D3B] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#0B0D0C] hover:bg-[#DB8A57]"
+                    className="rounded-lg bg-[#22C55E] px-6 py-2.5 text-xs font-semibold uppercase tracking-wider text-[#060907] hover:bg-[#4ADE80]"
                   >
                     {editingId ? 'Save Changes' : 'Add to Live Menu'}
                   </button>
