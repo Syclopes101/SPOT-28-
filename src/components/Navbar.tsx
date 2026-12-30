@@ -12,11 +12,11 @@ import { useStore } from '../context/StoreContext';
 import { DankeryLeafCrest } from './CannabisIcons';
 
 const NAV_LINKS = [
-  { label: 'Terpene Matcher', href: '#vibe-dial' },
-  { label: 'Dispensary Menu', href: '#menu' },
-  { label: 'Strain Selector', href: '#wheel' },
-  { label: 'The Club', href: '#lounge' },
-  { label: 'Location', href: '#location' },
+  { label: 'Vibe Mixer', href: '#vibe-dial' },
+  { label: 'Live Menu', href: '#menu' },
+  { label: 'Spin & Match', href: '#wheel' },
+  { label: 'Club Perks', href: '#lounge' },
+  { label: 'Find Us', href: '#location' },
 ];
 
 interface NavbarProps {
@@ -60,16 +60,16 @@ export const Navbar: React.FC<NavbarProps> = ({
 
   return (
     <header className="sticky top-0 z-40 w-full">
-      {/* Crisp Botanical Green & White Announcement Bar */}
+      {/* Kinetic Botanical Pine Marquee Ribbon */}
       {settings.announcementEnabled && settings.announcementBanner.trim() && (
-        <div className="overflow-hidden border-b border-white/10 bg-[#113D1F] py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-white">
+        <div className="overflow-hidden border-b-2 border-[#0B0B0B] bg-[#24552A] py-2 font-mono text-[11px] font-bold uppercase tracking-[0.18em] text-[#FDFDFD]">
           <div className="flex w-max animate-marquee items-center gap-12 whitespace-nowrap">
             {[0, 1, 2, 3].map((idx) => (
               <span key={idx} className="inline-flex items-center gap-3">
-                <DankeryLeafCrest className="h-3.5 w-4 text-[#4ADE80]" />
+                <DankeryLeafCrest className="h-4 w-5 text-[#EDF4EE]" />
                 <span>{settings.announcementBanner}</span>
-                <span className="rounded bg-white px-2 py-0.5 text-[9px] font-extrabold tracking-widest text-[#070A08]">
-                  LENASIA · JHB
+                <span className="rounded-full border border-[#0B0B0B] bg-[#FDFDFD] px-2.5 py-0.5 text-[9px] font-extrabold tracking-widest text-[#0B0B0B]">
+                  168 HYDRANGEA AVE
                 </span>
               </span>
             ))}
@@ -77,41 +77,46 @@ export const Navbar: React.FC<NavbarProps> = ({
         </div>
       )}
 
-      {/* Architectural Glass Header */}
+      {/* Crisp White Header Bar Matching Official Logo Surface */}
       <div
-        className={`border-b transition-all duration-300 ${
+        className={`border-b-2 border-[#0B0B0B] transition-all duration-300 ${
           scrolled
-            ? 'border-white/15 bg-[#070A08]/95 shadow-2xl backdrop-blur-xl'
-            : 'border-white/10 bg-[#070A08]/85 backdrop-blur-md'
+            ? 'bg-[#FDFDFD]/95 shadow-xl backdrop-blur-xl'
+            : 'bg-[#FDFDFD]'
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3.5 sm:px-6 lg:px-8">
-          {/* Official Brand Lockup */}
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 py-3 sm:px-6 lg:px-8">
+          {/* Official Brand Lockup on Crisp White */}
           <a
             href="#top"
-            className="group flex items-center gap-3.5 focus:outline-none"
+            className="group flex items-center gap-3 focus:outline-none"
             aria-label="The Dankery Dispensary Home"
           >
-            <div
-              style={{ '--leaf-vein': '#FFFFFF' } as React.CSSProperties}
-              className="flex h-11 w-11 items-center justify-center rounded-xl border border-white/20 bg-white shadow-md transition duration-300 group-hover:border-[#22C55E]"
-            >
-              <DankeryLeafCrest className="h-7 w-8 text-[#1F6E37]" />
+            <div className="flex h-11 w-11 items-center justify-center rounded-xl border-2 border-[#0B0B0B] bg-[#EDF4EE] shadow-[3px_3px_0px_#24552A] transition duration-200 group-hover:-translate-y-0.5">
+              <DankeryLeafCrest className="h-7 w-8 text-[#24552A]" />
             </div>
 
             <div className="flex flex-col">
               <div className="flex items-center gap-2">
-                <span className="font-display text-2xl font-bold uppercase leading-none tracking-[0.06em] text-white">
+                <span className="font-display text-2xl font-bold uppercase leading-none tracking-[0.04em] text-[#0B0B0B]">
                   THE DANKERY
                 </span>
                 <span
-                  className={`h-2 w-2 rounded-full ${
-                    storeLiveStatus ? 'bg-[#22C55E]' : 'bg-white/40'
+                  className={`inline-flex items-center gap-1 rounded-full border border-[#0B0B0B]/15 px-2 py-0.5 font-mono text-[9px] font-extrabold uppercase ${
+                    storeLiveStatus
+                      ? 'bg-[#EDF4EE] text-[#24552A]'
+                      : 'bg-neutral-200 text-[#0B0B0B]/60'
                   }`}
-                  title={storeLiveStatus ? 'Open Now' : 'Check Hours'}
-                />
+                >
+                  <span
+                    className={`h-1.5 w-1.5 rounded-full ${
+                      storeLiveStatus ? 'animate-pulse bg-[#24552A]' : 'bg-neutral-500'
+                    }`}
+                  />
+                  {storeLiveStatus ? 'OPEN' : 'CLUB'}
+                </span>
               </div>
-              <span className="mt-0.5 font-serif text-[10px] font-semibold uppercase tracking-[0.34em] text-[#4ADE80]">
+              <span className="mt-0.5 font-serif text-[10px] font-semibold uppercase tracking-[0.3em] text-[#24552A]">
                 DISPENSARY
               </span>
             </div>
@@ -123,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
               <a
                 key={link.href}
                 href={link.href}
-                className="rounded-lg px-3.5 py-2 text-xs font-semibold uppercase tracking-[0.12em] text-white/80 transition hover:bg-white/[0.06] hover:text-white"
+                className="rounded-xl px-3.5 py-2 text-xs font-extrabold uppercase tracking-[0.1em] text-[#0B0B0B]/80 transition hover:bg-[#EDF4EE] hover:text-[#24552A]"
               >
                 {link.label}
               </a>
@@ -131,24 +136,24 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenPdfPreview}
-              className="ml-1 inline-flex items-center gap-1.5 rounded-lg border border-white/20 bg-white/[0.04] px-3.5 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white transition hover:border-[#22C55E] hover:text-[#4ADE80]"
+              className="ml-1 inline-flex items-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-[#EDF4EE] px-3.5 py-1.5 text-xs font-extrabold uppercase tracking-[0.08em] text-[#0B0B0B] transition hover:bg-[#24552A] hover:text-white"
             >
-              <FileText className="h-3.5 w-3.5 text-[#22C55E]" />
+              <FileText className="h-3.5 w-3.5" />
               Print Menu
             </button>
           </nav>
 
-          {/* Right Actions */}
+          {/* Right Interactive Buttons */}
           <div className="hidden items-center gap-2.5 md:flex">
             <button
               type="button"
               onClick={() => setStashOpen(true)}
-              className="inline-flex items-center gap-2 rounded-xl border border-white/20 bg-[#0E1410] px-4 py-2.5 text-xs font-bold uppercase tracking-wider text-white transition hover:border-[#22C55E]"
-              title="Open Reservation Bag"
+              className="dank-btn-pop inline-flex items-center gap-2 rounded-xl bg-[#FDFDFD] px-4 py-2 text-xs font-extrabold uppercase tracking-wider text-[#0B0B0B]"
+              title="Open Pickup Stash Bag"
             >
-              <ShoppingBag className="h-4 w-4 text-[#22C55E]" />
+              <ShoppingBag className="h-4 w-4 text-[#24552A]" />
               <span>Stash</span>
-              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-md bg-[#1F6E37] px-1.5 font-mono text-[11px] font-bold text-white">
+              <span className="flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#24552A] px-1.5 font-mono text-[11px] font-bold text-white">
                 {totalStashCount}
               </span>
             </button>
@@ -156,10 +161,10 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={onOpenOwnerPortal}
-              title="Owner Management Studio"
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-transparent px-3.5 py-2.5 text-xs font-semibold text-[#A3B3A7] transition hover:border-white hover:text-white"
+              title="Owner Studio (PIN: 2828)"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#0B0B0B]/20 bg-white px-3 py-2 text-xs font-bold text-[#0B0B0B]/75 transition hover:border-[#0B0B0B] hover:text-[#0B0B0B]"
             >
-              <Settings className="h-3.5 w-3.5 text-[#22C55E]" />
+              <Settings className="h-3.5 w-3.5 text-[#24552A]" />
               <span>Owner</span>
             </button>
 
@@ -167,10 +172,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               href={buildWhatsAppLink(undefined, settings.whatsappNumber)}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-xl bg-white px-5 py-2.5 text-xs font-extrabold uppercase tracking-[0.14em] text-[#070A08] transition hover:bg-[#22C55E]"
+              className="dank-btn-pop inline-flex items-center gap-2 rounded-xl bg-[#0B0B0B] px-5 py-2 text-xs font-extrabold uppercase tracking-[0.12em] text-white hover:bg-[#24552A]"
             >
-              <MessageCircle className="h-4 w-4 text-[#1F6E37]" />
-              WhatsApp
+              <MessageCircle className="h-4 w-4 text-[#7CC486]" />
+              Say High
             </a>
           </div>
 
@@ -179,17 +184,17 @@ export const Navbar: React.FC<NavbarProps> = ({
             <button
               type="button"
               onClick={() => setStashOpen(true)}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-white/20 bg-[#0E1410] px-3 py-2 text-xs font-bold text-white"
+              className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-[#EDF4EE] px-3 py-2 text-xs font-extrabold text-[#0B0B0B]"
               aria-label="Open Stash"
             >
-              <ShoppingBag className="h-4 w-4 text-[#22C55E]" />
+              <ShoppingBag className="h-4 w-4 text-[#24552A]" />
               <span className="font-mono">{totalStashCount}</span>
             </button>
 
             <button
               type="button"
               onClick={() => setMobileOpen((prev) => !prev)}
-              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-[#0E1410] text-white"
+              className="inline-flex h-10 w-10 items-center justify-center rounded-xl border-2 border-[#0B0B0B] bg-white text-[#0B0B0B]"
               aria-expanded={mobileOpen}
               aria-label="Toggle navigation menu"
             >
@@ -200,14 +205,14 @@ export const Navbar: React.FC<NavbarProps> = ({
 
         {/* Mobile Dropdown */}
         {mobileOpen && (
-          <div className="border-t border-white/10 bg-[#070A08] px-4 py-5 md:hidden">
+          <div className="border-t-2 border-[#0B0B0B] bg-[#FDFDFD] px-4 py-5 text-[#0B0B0B] md:hidden">
             <nav className="grid grid-cols-2 gap-2">
               {NAV_LINKS.map((link) => (
                 <a
                   key={link.href}
                   href={link.href}
                   onClick={() => setMobileOpen(false)}
-                  className="rounded-xl border border-white/10 bg-[#0E1410] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white hover:border-[#22C55E]"
+                  className="rounded-xl border-2 border-[#0B0B0B] bg-[#EDF4EE] px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0B0B0B]"
                 >
                   {link.label}
                 </a>
@@ -218,7 +223,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileOpen(false);
                   onOpenPdfPreview();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#0E1410] px-4 py-3 text-xs font-bold uppercase tracking-wider text-[#4ADE80]"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-white px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#24552A]"
               >
                 <FileText className="h-4 w-4" />
                 Print Menu
@@ -229,10 +234,10 @@ export const Navbar: React.FC<NavbarProps> = ({
                   setMobileOpen(false);
                   onOpenOwnerPortal();
                 }}
-                className="inline-flex items-center gap-1.5 rounded-xl border border-white/15 bg-[#0E1410] px-4 py-3 text-xs font-bold uppercase tracking-wider text-white"
+                className="inline-flex items-center gap-1.5 rounded-xl border-2 border-[#0B0B0B] bg-white px-4 py-3 text-xs font-extrabold uppercase tracking-wider text-[#0B0B0B]"
               >
-                <Settings className="h-4 w-4 text-[#22C55E]" />
-                Owner Portal
+                <Settings className="h-4 w-4 text-[#24552A]" />
+                Owner Studio
               </button>
             </nav>
 
@@ -241,10 +246,10 @@ export const Navbar: React.FC<NavbarProps> = ({
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => setMobileOpen(false)}
-              className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-[#070A08]"
+              className="dank-btn-pop mt-4 flex w-full items-center justify-center gap-2 rounded-xl bg-[#24552A] px-5 py-3.5 text-xs font-extrabold uppercase tracking-[0.16em] text-white"
             >
-              <MessageCircle className="h-4 w-4 text-[#1F6E37]" />
-              Enquire on WhatsApp
+              <MessageCircle className="h-4 w-4" />
+              Come Say High on WhatsApp
             </a>
           </div>
         )}

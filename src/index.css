@@ -4,51 +4,102 @@
 
 @layer base {
   html {
-    background-color: #070A08;
-    color: #FFFFFF;
+    background-color: #0B0B0B;
+    color: #FDFDFD;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #070A08;
+    background-color: #0B0B0B;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 9px;
+    height: 9px;
   }
   ::-webkit-scrollbar-track {
-    background: #070A08;
+    background: #0B0B0B;
   }
   ::-webkit-scrollbar-thumb {
-    background: #1F6E37;
+    background: #24552A;
     border-radius: 9999px;
+    border: 2px solid #0B0B0B;
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #22C55E;
+    background: #469D53;
   }
 }
 
-/* Crisp Architectural Grid */
+/* Signature Botanical Grid */
 .bg-dank-grid {
-  background-size: 48px 48px;
+  background-size: 44px 44px;
   background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(34, 197, 94, 0.035) 1px, transparent 1px);
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(102, 150, 110, 0.06) 1px, transparent 1px);
 }
 
-/* Clean Architectural Card Elevation */
+.bg-dank-light-grid {
+  background-size: 40px 40px;
+  background-image:
+    linear-gradient(to right, rgba(36, 85, 42, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(11, 11, 11, 0.04) 1px, transparent 1px);
+}
+
+/* Tactile Sticker & Club Card Shadows (Fun, Kinetic, Zero Cartoons) */
 .dank-card {
-  background: linear-gradient(165deg, rgba(16, 23, 18, 0.96) 0%, rgba(8, 12, 9, 0.98) 100%);
+  background: linear-gradient(165deg, #141B15 0%, #0B0E0C 100%);
   box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.08),
-    0 20px 44px -14px rgba(0, 0, 0, 0.85);
+    inset 0 1px 0 rgba(255, 255, 255, 0.09),
+    0 18px 40px -14px rgba(0, 0, 0, 0.85);
+}
+
+.dank-sticker-light {
+  background: #FDFDFD;
+  color: #0B0B0B;
+  border: 2px solid #0B0B0B;
+  box-shadow: 6px 6px 0px #24552A;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.dank-sticker-light:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 9px 9px 0px #357A3E;
+}
+
+.dank-sticker-dark {
+  background: #121813;
+  color: #FDFDFD;
+  border: 2px solid rgba(124, 196, 134, 0.35);
+  box-shadow: 6px 6px 0px #24552A;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+}
+
+.dank-sticker-dark:hover {
+  transform: translate(-3px, -3px);
+  border-color: #7CC486;
+  box-shadow: 9px 9px 0px #357A3E;
+}
+
+.dank-btn-pop {
+  border: 2px solid #0B0B0B;
+  box-shadow: 4px 4px 0px #24552A;
+  transition: transform 0.16s ease, box-shadow 0.16s ease, background-color 0.16s ease;
+}
+
+.dank-btn-pop:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #469D53;
+}
+
+.dank-btn-pop:active {
+  transform: translate(2px, 2px);
+  box-shadow: 1px 1px 0px #24552A;
 }
 
 .dank-white-badge {
-  box-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.55);
+  box-shadow: 8px 8px 0px #24552A, 0 18px 40px -10px rgba(0, 0, 0, 0.55);
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -59,7 +110,7 @@
   scrollbar-width: none;
 }
 
-/* Clean Botanical Green & White Range Slider */
+/* Tactile Botanical Green & Crisp White Range Slider */
 input[type='range'].dank-slider {
   -webkit-appearance: none;
   appearance: none;
@@ -68,24 +119,25 @@ input[type='range'].dank-slider {
 }
 
 input[type='range'].dank-slider::-webkit-slider-runnable-track {
-  height: 8px;
+  height: 10px;
   border-radius: 9999px;
-  background: linear-gradient(90deg, #1F6E37 0%, #22C55E 65%, #FFFFFF 100%);
+  border: 1px solid rgba(11, 11, 11, 0.2);
+  background: linear-gradient(90deg, #18391C 0%, #24552A 50%, #66966E 100%);
 }
 
 input[type='range'].dank-slider::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 24px;
-  width: 24px;
+  height: 26px;
+  width: 26px;
   border-radius: 9999px;
-  background: #FFFFFF;
-  border: 3px solid #1F6E37;
-  margin-top: -8px;
-  box-shadow: 0 0 16px rgba(34, 197, 94, 0.65);
+  background: #FDFDFD;
+  border: 3px solid #0B0B0B;
+  margin-top: -9px;
+  box-shadow: 3px 3px 0px #24552A;
   transition: transform 0.15s ease;
 }
 
 input[type='range'].dank-slider::-webkit-slider-thumb:hover {
-  transform: scale(1.15);
+  transform: scale(1.18);
 }

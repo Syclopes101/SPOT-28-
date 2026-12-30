@@ -7,16 +7,18 @@ export default {
   theme: {
     extend: {
       colors: {
-        obsidian: '#070A08',
-        charcoal: '#0E1410',
+        obsidian: '#0B0B0B',
+        charcoal: '#121713',
         dank: {
-          DEFAULT: '#1F6E37',
-          vivid: '#22C55E',
-          mint: '#4ADE80',
-          deep: '#113D1F',
+          DEFAULT: '#24552A',   // Exact logo leaf pine green
+          sage: '#66966E',      // Exact logo botanical sage
+          vivid: '#357A3E',     // Rich interactive dank green
+          mint: '#7CC486',      // Luminous sage-emerald highlight
+          mist: '#EDF4EE',      // Soft botanical sage-tinted white
+          deep: '#18391C',      // Deep forest club surface
         },
-        ivory: '#F8FAF8',
-        slate: '#A3B3A7',
+        ivory: '#FDFDFD',
+        slate: '#8FA392',
       },
       fontFamily: {
         display: ['"Oswald"', 'system-ui', 'sans-serif'],
@@ -25,9 +27,10 @@ export default {
         mono: ['"JetBrains Mono"', 'monospace'],
       },
       animation: {
-        marquee: 'marquee 28s linear infinite',
+        marquee: 'marquee 26s linear infinite',
         'spin-slow': 'spin 20s linear infinite',
-        floatSubtle: 'floatSubtle 6s ease-in-out infinite',
+        floatSubtle: 'floatSubtle 5s ease-in-out infinite',
+        pulseSoft: 'pulseSoft 3s ease-in-out infinite',
       },
       keyframes: {
         marquee: {
@@ -35,8 +38,12 @@ export default {
           '100%': { transform: 'translateX(-50%)' },
         },
         floatSubtle: {
-          '0%, 100%': { transform: 'translateY(0px)' },
-          '50%': { transform: 'translateY(-6px)' },
+          '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+          '50%': { transform: 'translateY(-8px) rotate(2deg)' },
+        },
+        pulseSoft: {
+          '0%, 100%': { opacity: '0.6', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.04)' },
         },
       },
     },

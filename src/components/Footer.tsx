@@ -23,50 +23,50 @@ export const Footer: React.FC<FooterProps> = ({
   const currentYear = new Date().getFullYear();
 
   return (
-    <footer className="bg-[#070A08] pt-16 text-[#A3B3A7]">
+    <footer className="bg-[#0B0B0B] pt-16 text-[#EDF4EE]/75">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 gap-10 pb-12 md:grid-cols-12">
-          {/* Brand Column with Crisp White Medallion */}
+          {/* Official White Logo Badge */}
           <div className="md:col-span-5">
-            <div className="dank-white-badge inline-flex rounded-2xl border border-white bg-white px-6 py-4">
+            <div className="inline-flex rounded-2xl border-2 border-[#0B0B0B] bg-[#FDFDFD] px-6 py-4 shadow-[5px_5px_0px_#24552A]">
               <DankeryLogoLockup theme="light" size="sm" />
             </div>
 
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#A3B3A7]">
-              Lenasia&apos;s private botanical cannabis club &amp; dispensary at{' '}
-              <strong className="text-white">{settings.address.street}</strong>. Small-batch
-              indoor cultivars, solventless extracts, and bespoke glassware.
+            <p className="mt-5 max-w-sm text-sm leading-relaxed text-[#EDF4EE]/75">
+              Come say high at Lenasia&apos;s private cannabis club &amp; dispensary —{' '}
+              <strong className="text-white">{settings.address.street}</strong>. Craft
+              indoor flower, solventless rosin edibles, and interactive terpene matching.
             </p>
           </div>
 
           {/* Quick Links */}
           <div className="md:col-span-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
-              Navigation
+            <h3 className="font-mono text-xs font-extrabold uppercase tracking-widest text-white">
+              Explore Club
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm">
+            <ul className="mt-4 space-y-2.5 text-sm font-medium">
               <li>
-                <a href="#vibe-dial" className="transition hover:text-[#4ADE80]">
-                  Terpene &amp; Effect Calibrator
+                <a href="#vibe-dial" className="transition hover:text-[#7CC486]">
+                  Interactive Vibe Mixer
                 </a>
               </li>
               <li>
-                <a href="#menu" className="transition hover:text-[#4ADE80]">
-                  Dispensary Menu
+                <a href="#menu" className="transition hover:text-[#7CC486]">
+                  Live Dispensary Menu
                 </a>
               </li>
               <li>
-                <a href="#wheel" className="transition hover:text-[#4ADE80]">
-                  Cultivar Selector
+                <a href="#wheel" className="transition hover:text-[#7CC486]">
+                  Strain Roulette Wheel
                 </a>
               </li>
               <li>
                 <button
                   type="button"
                   onClick={onOpenPdfPreview}
-                  className="inline-flex items-center gap-1.5 text-white transition hover:text-[#4ADE80]"
+                  className="inline-flex items-center gap-1.5 text-white transition hover:text-[#7CC486]"
                 >
-                  <FileText className="h-3.5 w-3.5 text-[#22C55E]" />
+                  <FileText className="h-3.5 w-3.5 text-[#7CC486]" />
                   Printable Menu PDF
                 </button>
               </li>
@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({
                 <button
                   type="button"
                   onClick={onOpenOwnerPortal}
-                  className="inline-flex items-center gap-1.5 text-[#4ADE80] transition hover:underline"
+                  className="inline-flex items-center gap-1.5 text-[#7CC486] transition hover:underline"
                 >
                   <Settings className="h-3.5 w-3.5" />
                   Owner Studio
@@ -85,23 +85,23 @@ export const Footer: React.FC<FooterProps> = ({
 
           {/* Contact */}
           <div className="md:col-span-4">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-widest text-white">
-              Club Location &amp; Desk
+            <h3 className="font-mono text-xs font-extrabold uppercase tracking-widest text-white">
+              Club Pin &amp; WhatsApp
             </h3>
             <ul className="mt-4 space-y-3 text-sm">
               <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#22C55E]" />
-                <span className="text-white">{settings.address.full}</span>
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7CC486]" />
+                <span className="font-semibold text-white">{settings.address.full}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageCircle className="h-4 w-4 shrink-0 text-[#22C55E]" />
+                <MessageCircle className="h-4 w-4 shrink-0 text-[#7CC486]" />
                 <a
                   href={buildWhatsAppLink(undefined, settings.whatsappNumber)}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="font-bold text-[#4ADE80] hover:underline"
+                  className="font-bold text-[#7CC486] hover:underline"
                 >
-                  Message Club Desk on WhatsApp
+                  Say High on WhatsApp
                 </a>
               </li>
             </ul>
@@ -109,23 +109,22 @@ export const Footer: React.FC<FooterProps> = ({
         </div>
 
         {/* 18+ Compliance Notice */}
-        <div className="rounded-2xl border border-white/10 bg-[#0E1410] p-4">
+        <div className="rounded-2xl border-2 border-white/15 bg-[#121813] p-4">
           <div className="flex flex-col items-start gap-3 sm:flex-row sm:items-center">
-            <div className="flex items-center gap-2 rounded-lg bg-[#113D1F] px-3 py-1 font-mono text-[11px] font-bold uppercase tracking-wider text-[#4ADE80]">
+            <div className="flex items-center gap-2 rounded-lg bg-[#24552A] px-3 py-1 font-mono text-[11px] font-extrabold uppercase tracking-wider text-white">
               <ShieldAlert className="h-3.5 w-3.5" />
-              18+ ADULTS ONLY
+              18+ MEMBERS ONLY
             </div>
-            <p className="text-xs leading-relaxed text-[#A3B3A7]">
-              Strictly no persons under 18 permitted. Valid identification is required
-              at {settings.address.street}, {settings.address.suburb}. Keep all botanical
-              products out of reach of children and pets.
+            <p className="text-xs leading-relaxed text-[#EDF4EE]/75">
+              Strictly no persons under 18 permitted. Valid ID required at{' '}
+              {settings.address.street}, {settings.address.suburb}. Enjoy responsibly.
             </p>
           </div>
         </div>
 
-        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 font-mono text-xs text-[#A3B3A7]/80 sm:flex-row">
-          <p>© {currentYear} THE DANKERY DISPENSARY · LENASIA, JOHANNESBURG</p>
-          <p className="text-white">BLACK · BOTANICAL GREEN · WHITE</p>
+        <div className="mt-8 flex flex-col items-center justify-between gap-3 border-t border-white/10 py-6 font-mono text-xs text-[#EDF4EE]/60 sm:flex-row">
+          <p>© {currentYear} THE DANKERY DISPENSARY · 168 HYDRANGEA AVE, LENASIA</p>
+          <p className="font-bold text-[#7CC486]">COME SAY HIGH</p>
         </div>
       </div>
     </footer>
