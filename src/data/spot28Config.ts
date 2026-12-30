@@ -48,12 +48,12 @@ export const STORE_CONFIG: StoreSettings = {
   ownerPin: '2828',
 
   announcementBanner:
-    'THE DANKERY DISPENSARY // PRIVATE CANNABIS CLUB · FRESH SMALL-BATCH INDOOR FLOWER, SOLVENTLESS ROSIN & LIVE EXTRACTS NOW IN STOCK',
+    'PRIVATE BOTANICAL DISPENSARY · 168 HYDRANGEA AVENUE, LENASIA · AUTUMN / WINTER SMALL-BATCH ARCHIVE NOW AVAILABLE IN STORE',
   announcementEnabled: true,
-  heroHeadlineLine1: 'CRAFT CULTIVARS.',
-  heroHeadlineAccent: 'PURE BOTANICAL GRADE.',
+  heroHeadlineLine1: 'Quietly composed.',
+  heroHeadlineAccent: 'Held to a botanical standard.',
   heroSubheadline:
-    "Lenasia's premier private cannabis club and craft dispensary at 168 Hydrangea Avenue. Precision-cured indoor flower, solventless rosin confections, live extracts, and bespoke budtender consultations.",
+    'A discreet private dispensary and consultation room at 168 Hydrangea Avenue, Lenasia. Small-batch indoor flower cured to 58% relative humidity, solventless rosin formulations, and measured guidance.',
 
   address: {
     street: '168 Hydrangea Avenue',

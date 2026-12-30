@@ -1,13 +1,5 @@
-import React, { useMemo } from 'react';
-import {
-  X,
-  ShoppingBag,
-  Trash2,
-  Plus,
-  Minus,
-  MessageCircle,
-  MapPin,
-} from 'lucide-react';
+import React, { useMemo, useEffect } from 'react';
+import { X, Plus, Minus, Trash2, ArrowUpRight } from 'lucide-react';
 import { useStore } from '../context/StoreContext';
 import { buildWhatsAppLink } from '../data/spot28Config';
 import { DankeryLeafCrest } from './CannabisIcons';
@@ -28,6 +20,21 @@ export const StashDrawer: React.FC = () => {
     updateStashQty,
     clearStash,
   } = useStore();
+
+  useEffect(() => {
+    if (!stashOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setStashOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener('keydown', onKeyDown);
+    };
+  }, [stashOpen, setStashOpen]);
 
   const detailedItems = useMemo(() => {
     return stash
@@ -53,7 +60,7 @@ export const StashDrawer: React.FC = () => {
   if (!stashOpen) return null;
 
   const whatsappCheckoutMessage = [
-    `Hi ${settings.name} Dispensary (${settings.address.street}, ${settings.address.suburb}) — I'd like to reserve this Stash for in-store collection:`,
+    `Good day ${settings.name} (${settings.address.street}, ${settings.address.suburb}) — I would like to request the following reservation for in-store collection:`,
     '',
     ...detailedItems.map(
       (item, idx) =>
@@ -61,106 +68,101 @@ export const StashDrawer: React.FC = () => {
           item.product.priceDisplay ? ` — ${item.product.priceDisplay}` : ''
         }`
     ),
-    estimatedSubtotal > 0 ? `\nEstimated Total: ~R${estimatedSubtotal.toFixed(0)}` : '',
-    '\nPlease confirm stock availability for pickup today. (Valid 18+ ID ready)',
+    estimatedSubtotal > 0
+      ? `\nEstimated Tariff: R${estimatedSubtotal.toFixed(0)}`
+      : '',
+    '\nPlease advise availability for collection today. Valid 18+ identification ready.',
   ]
     .filter(Boolean)
     .join('\n');
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-[#070A08]/85 backdrop-blur-md"
+      className="fixed inset-0 z-50 flex justify-end bg-obsidian/85 backdrop-blur-md animate-fade-in"
       role="dialog"
       aria-modal="true"
-      aria-label="The Dankery Pickup Stash"
+      aria-label="Private Reservation Drawer"
       onClick={() => setStashOpen(false)}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="flex h-full w-full max-w-md flex-col border-l border-white/15 bg-[#0E1410] p-6 shadow-2xl"
+        className="flex h-full w-full max-w-md flex-col border-l border-hairline-light bg-obsidian-100 p-7 sm:p-8"
       >
         {/* Header */}
-        <div className="flex items-center justify-between border-b border-white/10 pb-4">
-          <div className="flex items-center gap-3">
-            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-white/20 bg-white text-[#1F6E37]">
-              <ShoppingBag className="h-5 w-5" />
-            </div>
-            <div>
-              <h3 className="font-display text-xl font-bold uppercase tracking-wide text-white">
-                Club Pickup Stash
-              </h3>
-              <p className="font-mono text-[10px] font-bold uppercase tracking-widest text-[#4ADE80]">
-                IN-STORE COLLECTION · 168 HYDRANGEA AVE
-              </p>
-            </div>
+        <div className="flex items-center justify-between border-b border-hairline-light pb-6">
+          <div>
+            <p className="eyebrow">COLLECTION LEDGER</p>
+            <h3 className="mt-2 font-serif text-2xl font-medium text-ivory">
+              Private Reservation
+            </h3>
           </div>
 
           <button
             type="button"
             onClick={() => setStashOpen(false)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-white/15 bg-[#070A08] text-white hover:border-[#22C55E]"
-            aria-label="Close Stash Drawer"
+            className="flex h-9 w-9 items-center justify-center rounded-full border border-hairline-light text-ivory/70 transition-colors duration-500 hover:border-copper hover:text-copper"
+            aria-label="Close Reservation Drawer"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Items */}
-        <div className="mt-5 flex-1 space-y-3 overflow-y-auto pr-1">
+        {/* Body */}
+        <div className="mt-6 flex-1 space-y-4 overflow-y-auto pr-1">
           {detailedItems.length === 0 ? (
-            <div className="flex h-64 flex-col items-center justify-center rounded-2xl border border-dashed border-white/15 bg-[#070A08] p-6 text-center">
-              <DankeryLeafCrest className="h-12 w-14 text-[#1F6E37]" />
-              <p className="mt-4 font-display text-xl font-bold uppercase tracking-wide text-white">
-                Your Stash Is Empty
+            <div className="hairline flex h-64 flex-col items-center justify-center rounded-[2px] bg-obsidian/50 p-8 text-center">
+              <DankeryLeafCrest className="h-7 w-8 text-copper/75" />
+              <p className="mt-5 font-serif text-2xl text-ivory">
+                No formulations reserved.
               </p>
-              <p className="mt-1.5 text-xs text-[#A3B3A7]">
-                Select indoor cultivars, solventless edibles, or glassware from the
-                dispensary menu to send one consolidated reservation via WhatsApp.
+              <p className="mt-2 text-[13px] leading-relaxed text-ivory/50">
+                Select whole flower, solventless extracts, or vessels from the
+                archive to prepare a consolidated WhatsApp collection request.
               </p>
               <button
                 type="button"
                 onClick={() => setStashOpen(false)}
-                className="mt-5 rounded-xl bg-white px-6 py-2.5 text-xs font-extrabold uppercase tracking-wider text-[#070A08]"
+                className="btn-lux mt-6"
               >
-                Explore Menu
+                Return To Archive
               </button>
             </div>
           ) : (
             detailedItems.map(({ product, quantity }) => (
               <div
                 key={product.id}
-                className="flex items-center gap-3.5 rounded-2xl border border-white/10 bg-[#070A08] p-3"
+                className="hairline flex items-center gap-4 rounded-[2px] bg-obsidian/55 p-4"
               >
                 <img
                   src={product.image}
                   alt={product.name}
-                  className="h-16 w-16 shrink-0 rounded-xl border border-white/15 object-cover"
+                  className="h-16 w-16 shrink-0 rounded-[2px] border border-hairline-light object-cover"
                 />
                 <div className="min-w-0 flex-1">
-                  <p className="truncate font-display text-base font-bold uppercase tracking-wide text-white">
+                  <p className="truncate font-serif text-lg text-ivory">
                     {product.name}
                   </p>
-                  <p className="font-mono text-[11px] text-[#4ADE80]">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/50">
                     {product.formatTag}
                     {product.priceDisplay ? ` · ${product.priceDisplay}` : ''}
                   </p>
 
-                  <div className="mt-2 flex items-center gap-2">
+                  <div className="mt-3 flex items-center gap-2.5">
                     <button
                       type="button"
                       onClick={() => updateStashQty(product.id, quantity - 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-[#0E1410] text-white hover:border-[#22C55E]"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-hairline-light text-ivory/75 transition-colors duration-500 hover:border-copper hover:text-copper"
                       aria-label="Decrease quantity"
                     >
                       <Minus className="h-3 w-3" />
                     </button>
-                    <span className="w-6 text-center font-mono text-xs font-bold text-white">
+                    <span className="w-6 text-center font-mono text-xs text-ivory">
                       {quantity}
                     </span>
                     <button
                       type="button"
                       onClick={() => updateStashQty(product.id, quantity + 1)}
-                      className="flex h-7 w-7 items-center justify-center rounded-lg border border-white/15 bg-[#0E1410] text-white hover:border-[#22C55E]"
+                      className="flex h-7 w-7 items-center justify-center rounded-full border border-hairline-light text-ivory/75 transition-colors duration-500 hover:border-copper hover:text-copper"
                       aria-label="Increase quantity"
                     >
                       <Plus className="h-3 w-3" />
@@ -171,7 +173,7 @@ export const StashDrawer: React.FC = () => {
                 <button
                   type="button"
                   onClick={() => updateStashQty(product.id, 0)}
-                  className="rounded-lg p-2 text-[#A3B3A7] hover:bg-white/10 hover:text-white"
+                  className="p-2 text-ivory/40 transition-colors duration-500 hover:text-copper"
                   aria-label="Remove item"
                 >
                   <Trash2 className="h-4 w-4" />
@@ -183,21 +185,20 @@ export const StashDrawer: React.FC = () => {
 
         {/* Footer */}
         {detailedItems.length > 0 && (
-          <div className="mt-4 border-t border-white/10 pt-4">
+          <div className="mt-6 border-t border-hairline-light pt-6">
             {estimatedSubtotal > 0 && (
-              <div className="mb-3 flex items-center justify-between rounded-xl border border-white/10 bg-[#070A08] px-4 py-3">
-                <span className="text-xs font-semibold text-[#A3B3A7]">
-                  Estimated In-Store Total
+              <div className="mb-4 flex items-baseline justify-between">
+                <span className="font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/45">
+                  ESTIMATED TARIFF
                 </span>
-                <span className="font-mono text-lg font-extrabold text-white">
-                  ~R{estimatedSubtotal.toFixed(0)}
+                <span className="font-mono text-lg text-ivory">
+                  R {estimatedSubtotal.toFixed(0)}
                 </span>
               </div>
             )}
 
-            <p className="mb-3 flex items-center gap-1.5 font-mono text-[11px] text-[#A3B3A7]">
-              <MapPin className="h-3.5 w-3.5 shrink-0 text-[#22C55E]" />
-              Collection &amp; 18+ ID check at {settings.address.street}, {settings.address.suburb}
+            <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.2em] text-ivory/40">
+              IN-STORE COLLECTION · {settings.address.street}, {settings.address.suburb}
             </p>
 
             <a
@@ -207,18 +208,18 @@ export const StashDrawer: React.FC = () => {
               )}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex w-full items-center justify-center gap-2 rounded-xl bg-white px-5 py-4 text-xs font-extrabold uppercase tracking-[0.16em] text-[#070A08] transition hover:bg-[#22C55E]"
+              className="btn-lux-solid w-full"
             >
-              <MessageCircle className="h-4 w-4 text-[#1F6E37]" />
-              Reserve Stash via WhatsApp
+              Submit Reservation via WhatsApp
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
 
             <button
               type="button"
               onClick={clearStash}
-              className="mt-2.5 w-full py-2 text-center font-mono text-[11px] font-semibold uppercase tracking-wider text-[#A3B3A7] hover:text-white"
+              className="mt-4 w-full py-1.5 text-center font-mono text-[10px] uppercase tracking-[0.24em] text-ivory/45 transition-colors duration-500 hover:text-copper"
             >
-              Clear Stash
+              Clear Ledger
             </button>
           </div>
         )}

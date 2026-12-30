@@ -5,7 +5,6 @@ import { Navbar } from './components/Navbar';
 import { HeroSection } from './components/HeroSection';
 import { VibeSynthesizer } from './components/VibeSynthesizer';
 import { MenuShowcase } from './components/MenuShowcase';
-import { StrainRouletteWheel } from './components/StrainRouletteWheel';
 import { LoungeExperience } from './components/LoungeExperience';
 import { LocationHoursSection } from './components/LocationHoursSection';
 import { Footer } from './components/Footer';
@@ -95,7 +94,7 @@ export function App() {
           onOpenOwnerPortal={() => navigateTo('owner')}
         />
       ) : (
-        <div className="dank-grain min-h-screen bg-[#0B0B0B] text-white">
+        <div className="min-h-screen bg-obsidian text-ivory">
           {!ageVerified && <AgeGateModal onVerify={handleAgeVerify} />}
 
           <Navbar
@@ -107,7 +106,6 @@ export function App() {
             <HeroSection onOpenPdfPreview={() => navigateTo('pdf')} />
             <VibeSynthesizer />
             <MenuShowcase onOpenPdfPreview={() => navigateTo('pdf')} />
-            <StrainRouletteWheel />
             <LoungeExperience />
             <LocationHoursSection />
           </main>

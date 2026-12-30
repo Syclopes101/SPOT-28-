@@ -4,113 +4,141 @@
 
 @layer base {
   html {
-    background-color: #0B0B0B;
-    color: #FDFDFD;
+    background-color: #0B0D0C;
+    color: #F5F3EE;
     font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
   }
 
   body {
     overflow-x: hidden;
-    background-color: #0B0B0B;
+    background-color: #0B0D0C;
+    color: #F5F3EE;
+    font-size: 15px;
+    line-height: 1.65;
   }
 
   ::selection {
-    background-color: #24552A;
-    color: #FDFDFD;
+    background-color: rgba(200, 109, 59, 0.28);
+    color: #F5F3EE;
+  }
+
+  :focus-visible {
+    outline: 1px solid rgba(200, 109, 59, 0.7);
+    outline-offset: 3px;
   }
 
   ::-webkit-scrollbar {
-    width: 8px;
-    height: 8px;
+    width: 6px;
+    height: 6px;
   }
   ::-webkit-scrollbar-track {
-    background: #0B0B0B;
+    background: #0B0D0C;
   }
   ::-webkit-scrollbar-thumb {
-    background: #24552A;
-    border-radius: 0px;
+    background: rgba(245, 243, 238, 0.18);
   }
   ::-webkit-scrollbar-thumb:hover {
-    background: #66966E;
+    background: #C86D3B;
   }
 }
 
-/* Subtle Editorial Paper & Film Grain Overlay */
-.dank-grain {
-  position: relative;
-}
-.dank-grain::after {
-  content: '';
-  pointer-events: none;
-  position: fixed;
-  inset: 0;
-  z-index: 45;
-  opacity: 0.032;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+@layer components {
+  .shell {
+    @apply mx-auto max-w-editorial px-6 md:px-10 lg:px-14;
+  }
+
+  .hairline {
+    @apply border border-hairline-light;
+  }
+
+  .hairline-dark {
+    @apply border border-hairline-dark;
+  }
+
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-mega text-copper/85;
+  }
+
+  .display {
+    @apply font-serif font-medium leading-[0.98] tracking-tight text-ivory;
+  }
+
+  .btn-lux {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-copper/55 bg-transparent px-6 py-3 font-mono text-[11px] uppercase tracking-[0.22em] text-copper transition-colors duration-500 ease-editorial hover:border-copper hover:bg-copper hover:text-obsidian;
+  }
+
+  .btn-lux-solid {
+    @apply inline-flex items-center justify-center gap-2.5 rounded-full border border-copper bg-copper px-6 py-3 font-mono text-[11px] font-medium uppercase tracking-[0.22em] text-obsidian transition-colors duration-500 ease-editorial hover:border-copper-light hover:bg-copper-light;
+  }
+
+  .btn-ghost {
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-hairline-light bg-transparent px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.2em] text-ivory/80 transition-colors duration-500 ease-editorial hover:border-copper/55 hover:text-copper;
+  }
+
+  .input-lux {
+    @apply rounded-[2px] border border-hairline-light bg-obsidian/40 px-4 py-2.5 font-sans text-sm text-ivory placeholder-ivory/35 transition-colors duration-500 ease-editorial focus:border-copper/60 focus:outline-none;
+  }
+
+  .grid-lines {
+    background-size: 64px 64px;
+    background-image:
+      linear-gradient(to right, rgba(245, 243, 238, 0.045) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(245, 243, 238, 0.045) 1px, transparent 1px);
+  }
+
+  .grid-lines-dark {
+    background-size: 64px 64px;
+    background-image:
+      linear-gradient(to right, rgba(11, 13, 12, 0.055) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(11, 13, 12, 0.055) 1px, transparent 1px);
+  }
+
+  .underline-reveal {
+    position: relative;
+  }
+  .underline-reveal::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -3px;
+    width: 0%;
+    height: 1px;
+    background-color: #C86D3B;
+    transition: width 500ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .underline-reveal:hover::after {
+    width: 100%;
+  }
 }
 
-/* Perforated Club Ticket Cutouts */
-.ticket-notch-left,
-.ticket-notch-right {
-  position: relative;
-}
-
-/* Vertical Editorial Spine Text */
-.writing-vertical {
-  writing-mode: vertical-rl;
-  text-orientation: mixed;
-}
-
-/* Custom Botanical Dial Slider */
-input[type='range'].dank-slider {
+/* Minimal Apothecary Range Input */
+input[type='range'].lux-range {
   -webkit-appearance: none;
   appearance: none;
   background: transparent;
   cursor: pointer;
 }
 
-input[type='range'].dank-slider::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(90deg, #0B0B0B 0%, #24552A 55%, #66966E 100%);
+input[type='range'].lux-range::-webkit-slider-runnable-track {
+  height: 1px;
+  background: rgba(245, 243, 238, 0.22);
 }
 
-input[type='range'].dank-slider::-webkit-slider-thumb {
+input[type='range'].lux-range::-webkit-slider-thumb {
   -webkit-appearance: none;
   appearance: none;
-  height: 22px;
-  width: 14px;
-  background: #24552A;
-  border: 2px solid #FDFDFD;
-  margin-top: -9px;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.45);
-  transition: transform 0.15s ease, background-color 0.15s ease;
+  height: 13px;
+  width: 13px;
+  border-radius: 9999px;
+  background: #C86D3B;
+  border: 2px solid #0B0D0C;
+  margin-top: -6px;
+  transition: background-color 500ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-input[type='range'].dank-slider::-webkit-slider-thumb:hover {
-  transform: scaleY(1.2);
-  background: #0B0B0B;
-}
-
-/* Dark-surface slider variant */
-input[type='range'].dank-slider-dark::-webkit-slider-runnable-track {
-  height: 4px;
-  background: linear-gradient(90deg, #24552A 0%, #66966E 60%, #FDFDFD 100%);
-}
-
-input[type='range'].dank-slider-dark::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  height: 22px;
-  width: 14px;
-  background: #FDFDFD;
-  border: 2px solid #24552A;
-  margin-top: -9px;
-  transition: transform 0.15s ease;
-}
-
-input[type='range'].dank-slider-dark::-webkit-slider-thumb:hover {
-  transform: scaleY(1.2);
+input[type='range'].lux-range::-webkit-slider-thumb:hover {
+  background: #DB8A57;
 }
 
 .no-scrollbar::-webkit-scrollbar {
@@ -119,4 +147,13 @@ input[type='range'].dank-slider-dark::-webkit-slider-thumb:hover {
 .no-scrollbar {
   -ms-overflow-style: none;
   scrollbar-width: none;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  .print-only {
+    display: block !important;
+  }
 }
